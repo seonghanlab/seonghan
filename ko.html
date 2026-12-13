@@ -528,14 +528,9 @@ html:not([lang=en]) #pubList .note{font-size:16px;line-height:1.8}
 #about .talkTitle{margin-top:4px}
 }
 
-#home .area .specimen,#research .trio .specimen{
- background:url(assets/topics-pastel.webp) var(--tx) var(--ty)/300% 200% no-repeat;
- clip-path:none;aspect-ratio:1;height:auto;mix-blend-mode:normal;
- mask-image:radial-gradient(ellipse,black 64%,transparent 74%);
-}
-#home .area .specimen{--ty:0%;width:clamp(64px,6vw,94px)}
-#research .trio .specimen{--ty:100%}
-.specimen.mouse{--tx:0%}.specimen.bug{--tx:50%}.specimen.plant{--tx:100%}
+#home .area .specimen{width:clamp(64px,6vw,94px);height:auto;aspect-ratio:1;clip-path:none;background:url(assets/research.png) 1.9% 51%/300% auto no-repeat;filter:brightness(1.45)}
+#home .area .specimen.plant{background-position:100% 50%}
+#home .area .specimen.bug{background:center/contain no-repeat url(assets/riptortus.png)}
 </style>
 <link rel="alternate" hreflang="en" href="https://seonghan.org/"><link rel="alternate" hreflang="ja" href="https://seonghan.org/ja.html"><link rel="alternate" hreflang="ko" href="https://seonghan.org/ko.html"><link rel="alternate" hreflang="x-default" href="https://seonghan.org/"></head>
 <body>
