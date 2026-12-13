@@ -501,8 +501,17 @@ html:not([lang=en]) .lead h2{font-size:clamp(34px,3.8vw,56px);line-height:1.2}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 #noResults:not([hidden]){display:block} [hidden]{display:none!important}
-</style>
-</head>
+nav .brand:hover{text-decoration:none}
+ @media(min-width:1051px) and (max-width:1180px){nav ul{gap:14px}nav{padding-inline:4%}}
+ @media(min-width:841px){html:not([lang=en]) .trio h3{min-height:4.05em}}
+ html[lang=ja] .kicker,html[lang=ko] .kicker{letter-spacing:1.1px}
+ html:not([lang=en]) #home .intro>p{font-size:17px}
+ .lang a{display:inline-block}
+ #publications .note svg{min-width:0}
+ html:not([lang=en]) #about .entry .deg{display:block}
+ @media(max-width:620px){.lang{gap:10px}html:not([lang=en]) .area{font-size:16px}html:not([lang=en]) .trio p{font-size:16px}html:not([lang=en]) #home .intro>p{font-size:15px}}
+ nav .brand{text-decoration:none}#contact h2{font-family:Corbel,Humanist,sans-serif;font-size:clamp(28px,6.7vw,50px);letter-spacing:-.035em} #contact p{font-size:clamp(16px,2.5vw,19px)} .status{flex-wrap:wrap} .trio article:target .eyebrow{color:white} </style>
+<link rel="alternate" hreflang="en" href="https://seonghan.org/"><link rel="alternate" hreflang="ja" href="https://seonghan.org/ja.html"><link rel="alternate" hreflang="ko" href="https://seonghan.org/ko.html"><link rel="alternate" hreflang="x-default" href="https://seonghan.org/"></head>
 <body>
 
 <header>
@@ -515,7 +524,7 @@ html:not([lang=en]) .lead h2{font-size:clamp(34px,3.8vw,56px);line-height:1.2}
       <li><a href="#publications">Publications</a></li>
       <li><a href="#news">News</a></li>
     <li><a href="#contact">Contact</a></li></ul>
-  </nav>
+  <div class="lang" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a></div></nav>
 </header>
 
 <main>

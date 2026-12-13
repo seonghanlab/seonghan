@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seonghan Jang | 숙주와 미생물의 상호작용</title>
+<meta name="description" content="한국생명공학연구원 Seonghan Jang의 포유류·곤충·식물과 미생물의 공생, 면역 및 질병 연구.">
+<meta property="og:type" content="website"><meta property="og:title" content="Seonghan Jang | 숙주와 미생물의 상호작용">
+<meta property="og:description" content="공생과 숙주 면역, 마이크로바이옴 연구">
+<meta property="og:url" content="https://seonghan.org/ko.html"><meta property="og:image" content="https://seonghan.org/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg"><link rel="canonical" href="https://seonghan.org/ko.html">
+<style>
+  :root {
+    --bg: #1a1c20;
+    --bg-soft: #24262c;
+    --text: #eef1f4;
+    --muted: #b7bcc6;
+    --gold: #e0b66f;
+    --gold-bright: #f0cf8f;
+    --gold-soft: rgba(224,182,111,0.14);
+    --border: #393c44;
+    --maxw: 100%;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.7; font-size: 18.5px;
+  }
+  a { color: var(--gold); text-decoration: none; transition: color .15s; }
+  a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(20,30,52,0.93); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(224,182,111,0.40);
+  }
+  nav {
+    max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; padding: 14px 5%; flex-wrap: wrap; gap: 8px;
+  }
+  nav .brand { font-weight: 700; font-size: 18px; color: var(--gold); letter-spacing: .3px; cursor: pointer; }
+  nav ul { list-style: none; display: flex; gap: 22px; }
+  nav ul a {
+    color: var(--muted); font-size: 16.5px; font-weight: 500;
+    padding-bottom: 2px; border-bottom: 2px solid transparent;
+  }
+  nav ul a:hover, nav ul a.active { color: var(--gold); border-bottom-color: var(--gold); text-decoration: none; }
+
+  main { max-width: var(--maxw); margin: 0 auto; padding: 0 5%; }
+  section { padding: 56px 0 40px; scroll-margin-top: 70px; display: none; }
+  section.active-section { display: block; }
+  h1 { font-size: 36px; line-height: 1.2; margin-bottom: 10px; color: #fff; }
+  h2 { font-size: 28px; letter-spacing: .5px; color: var(--gold); margin-bottom: 22px; font-weight: 700; }
+  h3 { font-size: 21px; margin-bottom: 6px; color: var(--gold-bright); }
+  /* Section sub-headings (Education, Appointments, Grants, Awards…) */
+  #about h3, #publications h3 {
+    color: #ffd98a; font-size: 22px;
+    display: inline-block; padding-bottom: 4px;
+    border-bottom: 2px solid var(--gold);
+    margin-bottom: 14px;
+  }
+  p { margin-bottom: 14px; }
+  .muted { color: var(--muted); }
+
+  /* Home background image with dark overlay for readability */
+  #home {
+    position: relative;
+  }
+  #home::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: none center center / cover no-repeat;
+    opacity: 0.32;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero { display: flex; gap: 34px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .hero .photo {
+    width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold); flex-shrink: 0; background: var(--bg-soft);
+  }
+  .hero .photo-fallback {
+    width: 168px; height: 168px; border-radius: 50%; background: var(--bg-soft);
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
+    font-size: 13px; text-align: center; border: 2px solid var(--gold); flex-shrink: 0;
+  }
+  .hero .intro { flex: 1; min-width: 260px; }
+  #home h1 { font-size: 48px; }
+  .hero .role { color: var(--gold); font-size: 23px; margin-bottom: 4px; font-weight: 500; }
+  .hero .affil { color: var(--muted); font-size: 19px; margin-bottom: 16px; }
+  #home .intro > p { font-size: 20px; }
+
+  .social { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .social a {
+    display: inline-flex; align-items: center; gap: 7px; background: var(--gold-soft);
+    border: 1px solid var(--border); color: var(--text); font-size: 16px; font-weight: 500;
+    padding: 9px 16px; border-radius: 8px;
+  }
+  .social a:hover { border-color: var(--gold); color: var(--gold-bright); text-decoration: none; }
+  .social svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .gold-fill { fill: var(--gold); }
+
+  .stats { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
+  .stat { }
+  .stat .num { font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .research-item { margin-bottom: 26px; }
+  .tags { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { background: var(--gold-soft); color: var(--gold-bright); font-size: 13px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--border); }
+
+  .entry { margin-bottom: 16px; }
+  .entry .deg { font-weight: 600; color: #fff; }
+  .entry .meta { color: var(--muted); font-size: 15px; }
+  .entry .inst { color: #6ee29a; font-weight: 700; }
+
+  .pub-search {
+    width: 100%; padding: 11px 14px; margin-bottom: 18px; background: var(--bg-soft);
+    border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px;
+  }
+  .pub-search::placeholder { color: var(--muted); }
+  .pub-search:focus { outline: none; border-color: var(--gold); }
+  #pubList { counter-reset: pubnum 35; }
+  .pub { padding: 13px 0; border-bottom: 1px dashed var(--border); }
+  #pubList .pub { counter-increment: pubnum -1; }
+  .pub:last-child { border-bottom: none; }
+  .pub .title { font-weight: 600; color: #fff; }
+  .pub .title a { color: #fff; text-decoration: none; transition: color .15s; }
+  .pub .title a:hover { color: var(--gold-bright); text-decoration: underline; }
+  #pubList .pub .title::before {
+    content: counter(pubnum) ". ";
+    color: var(--gold); font-weight: 700;
+  }
+  .pub .authors { color: var(--muted); font-size: 15px; }
+  .pub .authors strong {
+    color: #6ee29a; font-weight: 800;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px;
+  }
+  .pub .venue { font-style: italic; color: var(--muted); font-size: 15px; }
+  .pub .star { color: var(--gold); font-size: 14px; }
+  a.star, .pub .title a.star { color: #e060b8; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.star:hover, .pub .title a.star:hover { color: #f47ccf; text-decoration: underline; }
+  a.news-badge, .pub .title a.news-badge { color: #4fc8d6; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.news-badge:hover, .pub .title a.news-badge:hover { color: #7adee9; text-decoration: underline; }
+  a.hanbitsa, .pub .title a.hanbitsa { color: #b79cff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.hanbitsa:hover, .pub .title a.hanbitsa:hover { color: #cdbcff; text-decoration: underline; }
+  a.kribb-badge, .pub .title a.kribb-badge { color: #f0913e; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  a.kribb-badge:hover, .pub .title a.kribb-badge:hover { color: #ffb066; text-decoration: underline; }
+  .pub .year-badge {
+    display: inline-block; background: var(--gold-soft); color: var(--gold-bright);
+    font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 10px; margin-left: 6px;
+  }
+  .no-results { color: var(--muted); padding: 14px 0; display: none; }
+
+  .news-item { display: flex; gap: 18px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .news-item:last-child { border-bottom: none; }
+  .news-item .date { color: var(--gold); font-size: 14px; white-space: nowrap; min-width: 80px; font-weight: 500; }
+  .role-tag {
+    display: inline-block; background: var(--gold-soft); color: var(--gold-bright);
+    font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px;
+    margin-right: 7px; border: 1px solid var(--border); white-space: nowrap;
+  }
+  .talk-tag { color: #6ee29a; border-color: rgba(110,226,154,0.35); background: rgba(110,226,154,0.10); }
+  .award-tag { color: #e7a3c8; border-color: rgba(231,163,200,0.40); background: rgba(231,163,200,0.12); }
+
+  .award-item { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 15.5px; }
+  .award-item:last-child { border-bottom: none; }
+  .award-item .yr { color: var(--gold); font-weight: 600; margin-right: 8px; }
+
+  footer { max-width: var(--maxw); margin: 0 auto; padding: 30px 5% 50px; color: var(--muted); font-size: 14px; }
+
+  /* clickable news (with photo) */
+  .news-item.has-photo { cursor: pointer; }
+  .photo-badge {
+    display: inline-block; font-size: 15px; margin-left: 7px; white-space: nowrap;
+  }
+  .news-item.has-photo:hover span { color: var(--gold-bright); }
+
+  /* lightbox modal */
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox .box {
+    background: var(--bg-soft); border: 1px solid var(--gold);
+    border-radius: 12px; max-width: 760px; width: 100%;
+    max-height: 90vh; overflow-y: auto; padding: 0;
+  }
+  #lightbox img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px 12px 0 0; background:#000; display:block; }
+  #lightbox .caption { padding: 18px 22px 24px; }
+  #lightbox .caption .lb-date { color: var(--gold); font-size: 14px; font-weight: 600; }
+  #lightbox .caption .lb-title { color: #fff; font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
+  #lightbox .caption .lb-body { color: var(--muted); font-size: 16px; }
+  #lightbox .close {
+    position: absolute; top: 18px; right: 24px; color: #fff; font-size: 30px;
+    cursor: pointer; line-height: 1; background: none; border: none;
+  }
+  #lightbox .close:hover { color: var(--gold-bright); }
+
+  @media (max-width: 600px) {
+    nav { justify-content: center; }
+    h1 { font-size: 29px; }
+    .news-item { flex-direction: column; gap: 2px; }
+  }
+
+:root{--bg:#080b0e;--bg-soft:#10171c;--text:#edf2f4;--muted:#adb9c3;--gold:#74edcd;--gold-bright:#afffea;--border:#253036;--gold-soft:#122822;--maxw:1420px}
+body{font:17px/1.65 Arial,sans-serif}
+header{background:#080b0ef5;border-color:#ffffff17}
+nav,main,footer{padding-inline:7%}
+nav{height:82px;padding-block:0}
+nav .brand{display:flex;align-items:center;gap:12px;font-size:19px;color:white;letter-spacing:-.6px}
+nav ul{gap:34px}nav ul a{font-size:15px;padding-bottom:9px}
+#home{padding:0}#home:before{display:none}
+.hero{min-height:580px;padding:76px 0;display:block}
+.hero .intro{width:55%;position:relative}
+.art{position:absolute;right:-7%;width:58%;top:50%;transform:translateY(-50%);mask-image:radial-gradient(ellipse closest-side,black 69%,transparent);pointer-events:none}
+.kicker{font:600 11px Arial;letter-spacing:2.3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:13px}
+.kicker:before{content:'';width:30px;height:1px;background:currentColor}
+#home h1,h2{font:normal clamp(49px,5.8vw,86px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;margin:20px 0;color:white}
+h2{font-size:54px;margin:0 0 28px}
+h1 small{font-size:.39em;color:var(--gold);letter-spacing:-.025em;font-style:italic}
+#home .intro>p{font-size:18px;line-height:1.64;color:#c3cdd4;max-width:550px}
+.identity{display:flex;align-items:center;gap:15px;margin:26px 0 32px}
+.hero .photo{width:55px;height:55px;border:1px solid #ffffff45}
+.hero .affil{font-size:14px;margin:0;line-height:1.55}
+.affil strong{color:white;font-size:15px}
+.social a{background:transparent;border-radius:30px;font-size:14px;padding:11px 19px;border-color:#38454e;gap:10px}
+.social a:first-child{background:var(--gold);color:#071813;border-color:transparent;font-weight:bold}
+.gold-fill{fill:currentColor}
+.social a:after,.area:after{content:'↗';font-size:17px;margin-left:4px}
+.social a:hover{background:#c6ffef;color:#071813}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--border);padding:32px 0}
+.area{display:flex;align-items:center;gap:16px;color:white;justify-content:center;padding:0 6%;font-size:clamp(15px,1.38vw,20px);letter-spacing:-.4px}
+.area+.area{border-left:1px solid var(--border)}
+.area img{width:25%;height:80px;object-fit:contain}
+.area small{display:block;color:var(--gold);text-transform:uppercase;font-size:10px;letter-spacing:1.9px;font-weight:bold}
+.area:after{color:#91a7ad;margin-left:auto}
+.area:hover{text-decoration:none;color:var(--gold)}
+footer{font-size:12px;color:#92a1ab}
+#about h3,#publications h3{color:var(--gold);font-size:20px;border:0}
+#about,#news,#publications{max-width:990px;margin:auto}
+.pub,.news-item{padding:22px 0;border-bottom:1px solid var(--border)}
+.pub .venue{color:var(--gold)}
+@media(max-width:970px){
+nav,main,footer{padding-inline:5%}nav ul{gap:19px}.area{padding:0 3%;gap:9px}.area:after{display:none}.hero{min-height:0;padding:54px 0}
+}
+@media(max-width:750px){
+nav{height:auto;justify-content:center;padding-block:13px;gap:12px}nav ul{width:100%;justify-content:space-between;gap:0}nav ul a{font-size:clamp(11px,3.4vw,15px);padding:0 0 5px}
+.hero{padding:37px 0 32px}.hero .intro{width:100%}
+.art{width:100%;right:0;top:101px;transform:none;height:228px;object-fit:contain}
+#home h1{font-size:clamp(38px,10.9vw,66px);margin:14px 0 240px}
+#home .intro>p{font-size:16px}.kicker{font-size:9px}
+.identity{margin:20px 0 24px}.hero .affil{font-size:12px}.affil strong{font-size:13px}
+.social{gap:8px}.social a{font-size:13px;padding:9px 13px;gap:6px}
+.areas{display:block;padding:0}.area{padding:14px 0;justify-content:start;gap:20px;font-size:18px}.area img{height:58px;width:75px}.area+.area{border:0;border-top:1px solid var(--border)}.area:after{display:block}
+section{padding-top:34px}h2{font-size:42px}body{font-size:16px}
+}
+body{overflow-x:clip;font-family:Arial,'Liberation Sans',sans-serif}
+#home h1{font-family:Georgia,'Times New Roman','Liberation Serif',serif;white-space:nowrap;font-size:min(5.55vw,79px)}
+@media(max-width:750px){#home h1{font-size:min(10.6vw,63px)}}
+@media(min-width:751px) and (max-width:970px){.art{right:-5%}}
+.specimen{display:block;background-image:url(assets/home-topics.png);background-repeat:no-repeat;mix-blend-mode:screen;flex-shrink:0}
+.mouse{--tone:#82ccff;}.specimen.mouse{background-size:280% auto;background-position:0 50%;clip-path:polygon(0 0,100% 0,100% 90%,97% 100%,0 100%)}
+.bug{--tone:#72efd6;}.specimen.bug{background-size:300% auto;background-position:53.2% 46%;clip-path:polygon(0 0,100% 0,100% 27%,89% 34%,89% 100%,0 100%)}
+.plant{--tone:#a0ed82;}.specimen.plant{background-size:307% auto;background-position:100% 51%;clip-path:polygon(11% 0,100% 0,100% 100%,0 100%,0 38%,11% 29%)}
+.area .specimen{width:24%;aspect-ratio: .74}
+.area small{color:var(--tone)}
+#research{padding-top:clamp(38px,5vw,80px)}
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--border)}
+.lead h2{font-size:clamp(42px,4.5vw,66px);line-height:1.02;margin:18px 0 0}
+.lead h2 em{color:var(--gold);font-weight:400}
+.lead p{font-size:clamp(17px,1.4vw,21px);line-height:1.58;color:#c5cfd5;margin:0;text-wrap:pretty}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 48px}
+.trio article{min-width:0;display:flex;flex-direction:column;padding-inline:clamp(20px,2.6vw,40px)}
+.trio article:first-child{padding-left:0}
+.trio article:last-child{padding-right:0}
+.trio article+article{border-left:1px solid var(--border)}
+.trio .specimen{height:clamp(200px,18vw,292px);margin:0 auto 22px;aspect-ratio:.73}
+.trio .mouse.specimen{aspect-ratio:1.16}
+.eyebrow{color:var(--tone);text-transform:uppercase;letter-spacing:2px;font:600 11px Arial;letter-spacing:2px}
+.trio h3{font:400 clamp(25px,2.12vw,34px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.036em;color:white;margin:14px 0 18px;min-height:2.32em;text-wrap:balance}
+.trio p{font-size:16px;line-height:1.65;color:#b9c5cd;margin-bottom:26px;text-wrap:pretty}
+.trio a{margin-top:auto;border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--tone);font-size:14px}
+.trio a b{font-size:20px;font-weight:400}
+.methods{border-block:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 0}
+.methods p{margin:0;font-size:15px;color:#b9c5cd}
+.methods .kicker{flex-shrink:0}
+@media(max-width:1050px){.trio h3{min-height:3.48em}.trio p{font-size:15px}.trio .mouse.specimen{width:100%;background-size:280% auto}}
+@media(max-width:840px){
+.lead,.trio,.methods{display:block}.lead p,.methods p{margin-top:20px}.lead{padding-bottom:25px}.trio{margin:0}
+.trio article{padding:30px 0 32px;display:grid;grid-template-columns:30% 1fr;gap:0 5%;align-content:center}
+.trio article+article{border-left:0;border-top:1px solid var(--border)}
+.trio .specimen,.trio .mouse.specimen{grid-row:1/5;width:100%;height:auto;margin:auto}
+.trio h3{min-height:0;font-size:30px}
+}
+@media(max-width:580px){
+.trio article{display:flex}.trio .specimen,.trio .mouse.specimen{height:216px;width:auto;margin:0 auto 18px}
+.trio h3{font-size:29px;margin:12px 0}.trio p{font-size:16px;margin-bottom:18px}
+.area .specimen{height:76px;width:64px}.area .mouse.specimen{height:62px}
+}
+.trio article{scroll-margin-top:103px}.trio article,.area{background-color:var(--bg)}.trio .specimen{flex-shrink:0}/*Copyright 2013 The Carlito Project Authors (https://github.com/googlefonts/carlito), with Reserved Font Name "Carlito"
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:Humanist;src:url(assets/carlito-regular.woff);font-weight:400;font-style:normal}
+@font-face{font-family:Humanist;src:url(assets/carlito-italic.woff);font-weight:400;font-style:italic}
+@font-face{font-family:Humanist;src:url(assets/carlito-bold.woff);font-weight:700;font-style:normal}
+@font-face{font-family:Humanist;src:url(assets/carlito-bold-italic.woff);font-weight:700;font-style:italic}
+
+
+:is(#research,#about,#publications,#news),:is(#research,#about,#publications,#news) *{font-family:Corbel,Humanist,sans-serif!important}
+#research{padding-top:48px}
+.lead h2{letter-spacing:-.042em;font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:400;margin-top:13px}
+.lead h2 em{font-style:normal}
+.lead p{font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.lead{padding-bottom:32px}
+.trio{margin:30px 0 40px}
+.trio article{--tone:#84e8cf;background:var(--bg)}
+.trio .mouse{--tone:#92d5fc}
+.trio .plant{--tone:#ace4ab}
+#research .specimen{background-image:url(assets/research.png);width:min(100%,218px);height:auto;aspect-ratio:1;clip-path:none;background-size:300% auto;margin:0 auto 25px;background-position:52.1% 49%;mix-blend-mode:screen}
+#research .specimen.mouse{background-position:1.9% 51%}
+#research .specimen.plant{background-position:100% 50%}
+.trio h3{font-weight:400;font-size:clamp(27px,2.3vw,35px);line-height:1.1;letter-spacing:-.028em;min-height:2.2em;margin:14px 0}
+.trio p{font-size:17px;line-height:1.52;color:#bcc7d0}
+.trio a{font-size:16px;line-height:1.32;padding-top:14px}
+.trio a small{display:block;font-size:12px;color:#a4b2bf;margin-bottom:4px;letter-spacing:.04em}
+.eyebrow{font-size:12px}
+.methods p{font-size:16px}
+@media(max-width:840px){#research .specimen{margin:auto}.trio h3{min-height:0}.trio{margin:0}}
+@media(max-width:580px){#research{padding-top:32px}#research .specimen{width:174px;margin:0 auto 20px}.trio h3{font-size:29px}.trio article{padding:24px 0}.trio p{margin-bottom:16px}}
+#research .specimen.bug{background:center/contain no-repeat url(assets/riptortus.png)}html{scroll-behavior:auto}
+nav{gap:18px;padding-inline:5%;max-width:1380px}
+nav ul{gap:clamp(14px,2vw,32px)}
+nav .brand{white-space:nowrap}
+.lang{display:flex;gap:12px;align-items:center;font-size:13px}
+.lang a{color:#abbac5;padding-block:9px}
+.lang [aria-current]{color:var(--gold);font-weight:bold}
+#contact,button,input,select,summary{font-family:Corbel,Humanist,Arial,sans-serif;color:inherit}
+button,summary,select{cursor:pointer}
+button,select,.pub-search{background:#10171b;border:1px solid #324047;border-radius:9px;font-size:16px;padding:10px 12px}
+button:hover,select:hover,summary:hover{color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#081511;border-color:var(--gold);font-weight:bold}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav a[aria-current]{color:var(--gold)}
+#about,#publications,#news,#contact{max-width:1020px;margin:auto}
+details{border-top:1px solid var(--border);padding:0 0 4px}
+summary{font-size:22px;list-style:none;padding:18px 0;color:#e8f3ef;display:flex;align-items:center;gap:14px;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;color:var(--gold)}
+details[open]>summary:after{content:'−'}
+summary small,.subtle{font-size:15px;color:var(--muted);font-weight:400}
+#about>p{max-width:840px;font-size:18px;color:#c8d3db}
+#about details:first-of-type{margin-top:34px}
+#about details[open]{padding-bottom:24px}
+#about .entry{margin:0 0 0 7px;padding:4px 0 24px 25px;border-left:1px solid #334748;position:relative}
+#about .entry:before{content:'';width:7px;height:7px;position:absolute;top:14px;left:-4px;border-radius:50%;background:var(--gold)}
+#about .entry:last-child{padding-bottom:6px}#about .deg,#about .yr{color:var(--gold)}
+#about .deg{display:inline-block;margin-right:7px}
+#about .award-item{margin-bottom:12px}
+#news details[open] summary{color:var(--gold)}
+#news .news-item{padding:14px 0}
+#news .role-tag{color:#aedcd0;background:#132824;border:0;font-size:13px}
+#contact .social{margin-top:32px}
+#contact p{font-size:19px;max-width:600px;color:#bdcbd2}
+#contact .addr{display:inline-block;font-size:clamp(22px,4.5vw,50px);letter-spacing:-.03em;border-bottom:1px solid #45675e;margin:10px 0 28px}
+#contact h2{margin-top:18px}
+#publications h2{margin-bottom:16px}
+.switch,.filters{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.switch button{border-radius:30px;padding-inline:19px}
+.filters{display:grid;grid-template-columns:repeat(5,1fr)}
+.filters>*{width:100%;min-width:0}
+#pubSearch{grid-column:1/-1;color:white;max-width:none;margin:0;background:#0f161a}
+.status{display:flex;justify-content:space-between;align-items:center;margin:18px 0;gap:14px}
+.status button{color:var(--gold);padding:2px 8px;border:0;background:none}
+#pubList .pub .title:before{content:none}
+#pubList .pub{padding:26px 0;border-top:1px solid var(--border);border-bottom:0;scroll-margin-top:115px}
+.pub .title{font-size:20px;line-height:1.3;margin:8px 0}
+.pub .authors,.pub .venue{margin:3px 0;line-height:1.48;font-size:16px}
+.pub .authors strong{color:#effefa;text-decoration-color:var(--gold);text-underline-offset:3px}
+.pub .venue{color:#9ae2cf;font-style:normal}
+.pub .paperMeta{font-size:14px;letter-spacing:.02em;color:#9db5be}
+.links{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:13px}
+.pub .links a,.links span.star{font-size:13px;color:#c4dadd;border:1px solid #314148;border-radius:20px;padding:3px 10px;font-weight:400}
+.links a:hover{border-color:var(--gold);color:white}
+.pub .links a:first-child{color:var(--gold)}
+.note{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:22px;margin:15px 0 12px;color:#cfdbdf;font-size:16px;line-height:1.48}
+.note svg{width:100%;color:#85e3cf}
+#pubList:not(.selected) .note{display:none}
+#pubList.selected .pub{padding:30px 0}
+#pubList.selected .title{font-size:23px}
+.discoveries{padding:48px 0 8px}
+.discoveries h3{font-size:30px;color:white;font-weight:400;letter-spacing:-.6px;margin:14px 0 24px}
+.find{display:grid;grid-template-columns:165px 1fr 235px;gap:22px;align-items:baseline;padding:19px 0;border-top:1px solid var(--border);color:#cbd5dc;font-size:17px}
+.find small{color:var(--gold);font-size:14px}
+.find a{text-align:right;font-size:15px}
+.trio article{scroll-margin-top:115px}
+@media(min-width:841px){.trio h3{min-height:3.3em}}
+@media(max-width:1050px){nav{height:auto;padding:12px 5%;justify-content:space-between;gap:5px}nav ul{order:3;width:100%;justify-content:space-between;gap:0}nav ul a{font-size:clamp(11px,3.1vw,15px);padding-bottom:5px}.find{grid-template-columns:120px 1fr}.find a{grid-column:2;text-align:left}.filters{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){nav .brand{font-size:16px;gap:6px}nav .brand svg{width:25px}.lang{font-size:12px;gap:9px}#home .social{gap:6px}#home .social a{font-size:13px;padding:8px 10px;gap:5px}#home .social a:after{display:none}.find{display:flex;flex-direction:column;gap:6px}.filters{grid-template-columns:repeat(2,1fr)}.filters>*:last-child{grid-column:1/-1}select{padding:8px;font-size:15px}.switch button{font-size:15px;padding:9px 12px}.note{display:block}.note svg{width:110px;display:block;margin:6px 0 10px}.pub .title,#pubList.selected .title{font-size:19px}.status{margin:8px 0}.trio h3{min-height:0}#contact .addr{font-size:clamp(20px,6.5vw,30px)}}
+:lang(ko) body,:lang(ja) body{line-break:strict}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+html:not([lang=en]) .intro>p,html:not([lang=en]) .trio p,html:not([lang=en]) .find{font-size:16px;line-height:1.75}
+html:not([lang=en]) .trio h3{font-size:clamp(22px,2vw,30px);line-height:1.35}
+html:not([lang=en]) .lead h2{font-size:clamp(34px,3.8vw,56px);line-height:1.2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#noResults:not([hidden]){display:block} [hidden]{display:none!important}
+nav .brand:hover{text-decoration:none}
+ @media(min-width:1051px) and (max-width:1180px){nav ul{gap:14px}nav{padding-inline:4%}}
+ @media(min-width:841px){html:not([lang=en]) .trio h3{min-height:4.05em}}
+ html[lang=ja] .kicker,html[lang=ko] .kicker{letter-spacing:1.1px}
+ html:not([lang=en]) #home .intro>p{font-size:17px}
+ .lang a{display:inline-block}
+ #publications .note svg{min-width:0}
+ html:not([lang=en]) #about .entry .deg{display:block}
+ @media(max-width:620px){.lang{gap:10px}html:not([lang=en]) .area{font-size:16px}html:not([lang=en]) .trio p{font-size:16px}html:not([lang=en]) #home .intro>p{font-size:15px}}
+ nav .brand{text-decoration:none}#contact h2{font-family:Corbel,Humanist,sans-serif;font-size:clamp(28px,6.7vw,50px);letter-spacing:-.035em} #contact p{font-size:clamp(16px,2.5vw,19px)} .status{flex-wrap:wrap} .trio article:target .eyebrow{color:white} </style>
+<link rel="alternate" hreflang="en" href="https://seonghan.org/"><link rel="alternate" hreflang="ja" href="https://seonghan.org/ja.html"><link rel="alternate" hreflang="ko" href="https://seonghan.org/ko.html"><link rel="alternate" hreflang="x-default" href="https://seonghan.org/"></head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#74edcd" stroke-width="3.7" stroke-linecap="round"><path d="M4 18L17 5M8 26L26 8M17 29L30 16"/><circle cx="5" cy="7" r="2" fill="#74edcd" stroke="none"/></svg>Seonghan Jang</a>
+    <ul>
+      <li><a href="#home" class="active">홈</a></li>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#research">연구</a></li>
+      <li><a href="#publications">논문</a></li>
+      <li><a href="#news">소식</a></li>
+    <li><a href="#contact">연락처</a></li></ul>
+  <div class="lang" aria-label="Language"><a href="index.html" lang="en" hreflang="en">EN</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a><a href="ko.html" lang="ko" hreflang="ko" aria-current="true">한국어</a></div></nav>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="active-section">
+    <div class="hero">
+      <img class="art" alt="" src="assets/microbes.webp">
+      <div class="intro">
+        <div class="kicker">숙주와 미생물의 상호작용</div>
+<h1>Seonghan Jang <small>Ph.D.</small></h1>
+<p><strong style="color:white">숙주의 생명 현상을 빚어내는 미생물</strong><br>미생물이 포유류의 면역과 질병, 곤충의 공생관계 유지, 식물의 건강과 토양 생태에 어떤 영향을 미치는지 연구합니다.</p>
+<div class="identity"><img src="assets/portrait.webp" alt="Seonghan Jang" class="photo"
+           onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;Add assets/portrait.webp&lt;br&gt;to this folder&lt;/div&gt;'"><p class="affil"><strong>감염병연구센터</strong><br>한국생명공학연구원 (KRIBB)<br>대한민국 대전</p></div><div class="social">
+          <a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ&hl=ko&oi=ao" target="_blank" rel="noopener" aria-label="Google Scholar">
+            <svg viewBox="0 0 24 24" class="gold-fill"><path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zM5 13.18v3.5L12 20l7-3.32v-3.5L12 17l-7-3.82z"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://orcid.org/0000-0002-0486-3351" target="_blank" rel="noopener" aria-label="ORCID">
+            <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="128" cy="128" r="128" fill="#A6CE39"/>
+              <g fill="#fff">
+                <path d="M86.3 186.2H70.9V79.1h15.4v107.1z"/>
+                <path d="M108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4z"/>
+                <path d="M88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/>
+              </g>
+            </svg>
+            ORCID
+          </a>
+        <a href="mailto:burkholderiaj@gmail.com">이메일</a></div>
+      </div>
+    </div>
+  <div class="areas"><a href="#topic-mouse" data-topic="mouse" class="area mouse"><span class="specimen mouse" aria-hidden="true"></span><span><small>포유류</small>면역과 질병</span></a><a href="#topic-bug" data-topic="bug" class="area bug"><span class="specimen bug" aria-hidden="true"></span><span><small>곤충</small>공생과 진화</span></a><a href="#topic-plant" data-topic="plant" class="area plant"><span class="specimen plant" aria-hidden="true"></span><span><small>식물</small>생리와 생태</span></a></div></section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about"><h2>소개</h2><p>한국생명공학연구원 감염병연구센터에서 숙주와 미생물이 어떻게 안정적인 공생관계를 형성하고, 어떤 조건에서 이러한 관계가 질병으로 이어지는지 연구하고 있습니다.</p><p>한국에서 시작한 곤충 장내 공생 연구를 일본학술진흥회(JSPS)의 지원으로 홋카이도대학교와 산업기술종합연구소(AIST)에서 이어갔습니다. 지금은 이 연구에서 얻은 관점을 포유류의 면역과 식물 관련 미생물 군집 연구로 확장하고 있습니다.</p><details open><summary>연구 경력 <small>4</small></summary>
+<div class="entry"><span class="deg">2023–현재</span> 한국생명공학연구원 감염병연구센터 연구원 · 대전</div>
+    <div class="entry"><span class="deg">2021–2023</span> 극지연구소 생명과학연구본부 박사후연구원 · 인천</div>
+    <div class="entry"><span class="deg">2021</span> 일본학술진흥회(JSPS) 특별연구원 PD · 산업기술종합연구소(AIST) 홋카이도센터, 삿포로</div>
+    <div class="entry"><span class="deg">2019–2021</span> 일본학술진흥회(JSPS) 특별연구원 DC2 · 홋카이도대학교, 삿포로</div>
+</details>
+<details><summary>학력 <small>3</small></summary>
+<div class="entry"><span class="deg">2018–2021</span> 박사 · 홋카이도대학교 대학원 농학원, 삿포로</div>
+    <div class="entry"><span class="deg">2016–2018</span> 석사 · 부산대학교 제약학, 부산</div>
+    <div class="entry"><span class="deg">2010–2016</span> 학사 · 한양대학교 ERICA 분자생명과학, 안산</div>
+</details>
+<details open><summary>연구비 수주 <small>4</small></summary>
+<div class="entry"><span class="deg">세종과학펠로우십 · 연구책임자</span> 홀로오믹스 기반 곤충·공생균·식물 상호작용 연구. 연 105,210,000원, 3+2년.</div>
+    <div class="entry"><span class="deg">JSPS 특별연구원 PD · 연구책임자</span> 장내 세균이 유도하는 곤충 장의 형태 변화와 호메오박스 유전자의 역할. 연 5,544,400엔, 2년.</div>
+    <div class="entry"><span class="deg">JSPS 특별연구원 DC2 · 연구책임자</span> 곤충과 세균의 내부공생을 뒷받침하는 분자 기전. 연 3,300,000엔, 2년.</div>
+    <div class="entry"><span class="deg">공동이용·공동연구 과제 · 연구책임자</span> 노린재류 장내 공생계의 다양성과 진화. 류큐대학교 열대생물권연구센터.</div>
+</details>
+<details><summary>수상 경력 <small>11</small></summary>
+<div class="award-item"><span class="yr">2026</span>국가과학기술연구회(NST) 출연연 박사후연구원 연구성과 경진대회 2위</div>
+    <div class="award-item"><span class="yr">2025</span>한국생명공학연구원 우수연구자상</div>
+    <div class="award-item"><span class="yr">2025</span>국제식물미생물상호작용학회(IS-MPMI) 여행지원상</div>
+    <div class="award-item"><span class="yr">2023</span>한국응용곤충학회 구두발표상</div>
+    <div class="award-item"><span class="yr">2023</span>한국식물병리학회 포스터발표상 · 공생균을 모방하는 세균과 해충, 경주</div>
+    <div class="award-item"><span class="yr">2021</span>제23회 일본진화학회 최우수포스터상 · 공생기관의 형태 변화와 호메오박스 유전자</div>
+    <div class="award-item"><span class="yr">2021</span>제65회 일본응용동물곤충학회 포스터발표상 · 공생기관의 형태 변화와 호메오박스 유전자</div>
+    <div class="award-item"><span class="yr">2019</span>제21회 일본진화학회 우수영어구두발표상 · DUOX와 기관망</div>
+    <div class="award-item"><span class="yr">2018</span>부산대학교 우수학위논문상</div>
+    <div class="award-item"><span class="yr">2017</span>한국응용곤충학회 최우수구두발표상 · PhaR과 공생균 정착</div>
+    <div class="award-item"><span class="yr">2016</span>한양대학교 학업우수상</div>
+</details>
+<details><summary>초청 강연 <small>10</small></summary>
+<div class="award-item"><span class="yr">2026</span>한양대학교 ERICA 약학·생명과학 분야 초청 강연 · 공생에서 질병 조절까지, 숙주의 생명 현상을 빚어내는 미생물</div>
+<div class="award-item"><span class="yr">2026</span>일본 산업기술종합연구소 홋카이도센터 초청 강연 · 공생에서 질병까지, 미생물이 숙주 생리와 면역에 미치는 영향</div>
+
+    <div class="award-item"><span class="yr">2024</span>서울대학교 생명과학부 신진연구자 세미나 · 곤충과 미생물의 공생 모델인 톱다리개미허리노린재</div>
+    <div class="award-item"><span class="yr">2024</span>서울대학교 생명과학부 초청 강연 · 톱다리개미허리노린재를 이용한 공생 연구</div>
+    <div class="award-item"><span class="yr">2023</span>한국생명공학연구원 감염병연구센터 초청 강연 · 노린재와 세균의 공생, 대전</div>
+    <div class="award-item"><span class="yr">2022</span>극지연구소 초청 강연 · 곤충과 미생물의 공생 모델인 톱다리개미허리노린재</div>
+    <div class="award-item"><span class="yr">2021</span>대한기생충학·열대의학회 온라인 초청 강연 · 노린재를 활용한 공생 연구</div>
+    <div class="award-item"><span class="yr">2020</span>경북대학교 의과대학 초청 강연 · 공생 연구 모델로서의 노린재</div>
+    <div class="award-item"><span class="yr">2019</span>프랑스 CNRS 초청 강연 · 곤충과 세균의 공생 이해</div>
+    <div class="award-item"><span class="yr">2018</span>류큐대학교 열대생물권연구센터 초청 강연 · 노린재와 Burkholderia의 공생에서 DUOX의 역할</div>
+</details>
+<details><summary>구두 발표 <small>7</small></summary>
+<div class="award-item"><span class="yr">2023</span>한국응용곤충학회 구두발표상 · 곤충과 미생물의 공생에 숨어든 트로이 목마, 평창</div>
+    <div class="award-item"><span class="yr">2022</span>제10회 국제공생학회 구두 발표 · 토양 세균의 장 상피 통과와 면역, 리옹</div>
+    <div class="award-item"><span class="yr">2019</span>한국응용곤충학회 구두 발표 · 숙주와 공생균의 특이성, 평창</div>
+    <div class="award-item"><span class="yr">2019</span>제21회 일본진화학회 우수영어구두발표상 · DUOX와 기관망</div>
+    <div class="award-item"><span class="yr">2019</span>제63회 일본응용동물곤충학회 구두 발표 · 장내 공생균과 기관망, 쓰쿠바</div>
+    <div class="award-item"><span class="yr">2017</span>한국응용곤충학회 최우수구두발표상 · PhaR과 공생균 정착</div>
+    <div class="award-item"><span class="yr">2017</span>부산대학교·AIST 공동연구실 연례회의 구두 발표 · AprA와 숙주 곤충, 부산</div>
+</details>
+<details><summary>포스터 발표 <small>19</small></summary>
+<div class="award-item"><span class="yr">2026</span>한국미생물·생명공학회 포스터 발표 · 곤충 장내의 트로이 목마형 공생 위장균, 경주</div>
+
+    <div class="award-item"><span class="yr">2026</span>ASM Microbe 포스터 발표 · 장내 공생균과 패혈증 초기 사이토카인 폭풍</div>
+    <div class="award-item"><span class="yr">2025</span>한국미생물학회 포스터 발표 · 곤충 장내의 트로이 목마형 공생 위장균</div>
+    <div class="award-item"><span class="yr">2025</span>제20회 IS-MPMI 국제학회 포스터 발표 및 여행지원상 · 근권 Burkholderia와 메탄산화균</div>
+    <div class="award-item"><span class="yr">2024</span>제14회 아시아 미생물생태학 심포지엄 포스터 발표 · 근권 Burkholderia와 메탄 저감, 청주</div>
+    <div class="award-item"><span class="yr">2024</span>제27회 국제곤충학회 포스터 발표 · 섭취한 토양 세균과 노린재의 전신 면역, 교토</div>
+    <div class="award-item"><span class="yr">2024</span>제39회 국제화학생태학회 포스터 발표 · 토양 세균에 의한 전신 면역 프라이밍, 프라하</div>
+    <div class="award-item"><span class="yr">2023</span>한국응용곤충학회 포스터 발표 · 장내 Enterococcus와 꿀벌부채명나방의 변태, 평창</div>
+    <div class="award-item"><span class="yr">2023</span>한국미생물·생명공학회 포스터 발표 · 토양 세균에 의한 전신 면역 활성화, 경주</div>
+    <div class="award-item"><span class="yr">2023</span>한국식물병리학회 포스터발표상 · 공생균을 모방하는 세균과 해충, 경주</div>
+    <div class="award-item"><span class="yr">2022</span>제10회 국제공생학회 포스터 발표 · 극지 지의류의 세균 군집, 리옹</div>
+    <div class="award-item"><span class="yr">2022</span>제12회 아시아 미생물생태학 심포지엄 포스터 발표 · 극지 지의류의 세균 군집, 제주</div>
+    <div class="award-item"><span class="yr">2021</span>제23회 일본진화학회 최우수포스터상 · 공생기관의 형태 변화와 호메오박스 유전자</div>
+    <div class="award-item"><span class="yr">2021</span>제65회 일본응용동물곤충학회 포스터발표상 · 공생기관의 형태 변화와 호메오박스 유전자</div>
+    <div class="award-item"><span class="yr">2020</span>제64회 일본응용동물곤충학회 포스터 발표 · DUOX와 기관망, 나고야</div>
+    <div class="award-item"><span class="yr">2019</span>한국응용곤충학회 포스터 발표 · 장내 공생균과 곤충 면역, 평창</div>
+    <div class="award-item"><span class="yr">2018</span>제46회 나이토 콘퍼런스 포스터 발표 · 노린재의 장내 공생과 DUOX, 삿포로</div>
+    <div class="award-item"><span class="yr">2017</span>고든 연구 콘퍼런스 포스터 발표 · PhaR과 장내 공생균 정착, 미국 버몬트</div>
+    <div class="award-item"><span class="yr">2016</span>제2회 아시아 무척추동물 면역학 심포지엄 포스터 발표 · PhaR과 공생균 정착, 항저우</div>
+</details>
+</section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research"><div class="lead"><div><div class="kicker">연구</div><h2>숙주와 미생물의<br><em>상호작용</em></h2></div><p>어떤 미생물이 숙주의 공생 파트너가 되며, 그 관계는 언제 숙주에게 이로울까요? 포유류와 곤충의 장, 식물 뿌리 주변의 토양에서 그 답을 찾고 있습니다.</p></div><div class="trio"><article class="mouse" id="topic-mouse"><span class="specimen mouse" aria-hidden="true"></span><div class="eyebrow">01 &nbsp; / &nbsp; 포유류</div><h3>장내 미생물은 면역을 어떻게 조절할까?</h3><p>일부 장내 세균은 질병을 막는 반면 다른 세균은 염증을 증폭시키는 이유를 연구합니다. 패혈증, 대장염, 암에서 개별 균주와 미생물 군집이 면역 반응을 어떻게 바꾸는지 살펴봅니다.</p><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener" title="A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent Acinetobacter baumannii-induced hyperinflammatory sepsis"><span><small>대표 논문</small>Nature Communications · 2026</span> <b>↗</b></a></article><article class="bug" id="topic-bug"><span class="specimen bug" role="img" aria-label="톱다리개미허리노린재 성충, Riptortus pedestris"></span><div class="eyebrow">02 &nbsp; / &nbsp; 곤충</div><h3>곤충과 미생물은 어떻게 상리공생 관계를 유지할까?</h3><p>톱다리개미허리노린재(<i>Riptortus pedestris</i>)가 장내 공생균의 서식 공간을 어떻게 유지하고, 공생균은 자신이 살아가는 공생기관의 발달을 어떻게 돕는지 연구합니다.</p><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener" title="A Trojan horse pathogen breaking through partner choice barriers in the insect gut"><span><small>대표 논문</small>PNAS · 2026</span> <b>↗</b></a></article><article class="plant" id="topic-plant"><span class="specimen plant" aria-hidden="true"></span><div class="eyebrow">03 &nbsp; / &nbsp; 식물</div><h3>미생물은 식물 건강과 생태계에 어떤 영향을 미칠까?</h3><p>뿌리 주변 미생물이 식물의 면역과 스트레스 내성에 미치는 영향을 연구합니다. 논에서는 같은 세균이 벼의 병 저항성을 높이면서 메탄 배출도 줄일 수 있는지 살펴봅니다.</p><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener" title="Silicate fertilizer mitigates methane emissions from rice paddies by enriching Burkholderia to modulate microbial interactions"><span><small>대표 논문</small>The ISME Journal · 2026</span> <b>↗</b></a></article></div><div class="discoveries"><div class="kicker">주요 연구 성과</div><h3>연구에서 밝혀낸 것들</h3><div class="find"><small>포유류</small><span>마우스 패혈증 모델에서 장내 미생물 군집의 조성이 염증의 강도에 영향을 미쳤습니다.</span><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">Nature Communications · 2026 ↗</a></div><div class="find"><small>곤충</small><span>곤충 장내에서 세균 간 경쟁이 어떤 공생균이 정착해 살아남는지를 결정하는 요인으로 작용했습니다.</span><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">PNAS · 2019 ↗</a></div><div class="find"><small>곤충</small><span>Dual oxidase는 숙주의 기관망 형성을 도와 곤충과 세균의 공생을 뒷받침했습니다.</span><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">PNAS · 2021 ↗</a></div><div class="find"><small>곤충</small><span>숙주와 공생균이 살충제 해독 과정에서 서로 다른 단계를 담당했습니다.</span><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Nature Communications · 2021 ↗</a></div><div class="find"><small>식물</small><span>규산질 비료에 따른 벼 근권 미생물 군집의 변화가 논의 메탄 배출 감소와 연결됐습니다.</span><a href="https://doi.org/10.1093/ismejo/wrag255" target="_blank" rel="noopener">The ISME Journal · 2026 ↗</a></div></div><div class="methods"><span class="kicker">연구 방법</span><p>분자생물학·미생물학·면역학 실험과 미생물 생태학, 다중오믹스, 생물정보학 분석을 결합합니다.</p></div></section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <h2>논문</h2><div class="switch"><button aria-pressed="true">대표 논문 · 16</button><button aria-pressed="false">전체 · 35</button></div><p id="scope" class="subtle">2025년 저널 영향력 지수(JIF) 8.0 초과 · 논문 유형과 저자 역할 무관</p><div class="filters"><input type="search" class="pub-search" id="pubSearch" aria-label="논문 검색" placeholder="제목, 저자, 저널, DOI, 연도 검색"><select aria-label="연구 분야"><option value="">모든 분야</option><option value="m">포유류</option><option value="i">곤충</option><option value="p">식물</option><option value="o">기타</option></select><select aria-label="저자 역할"><option value="">모든 저자 역할</option><option value="f">제1·공동 제1저자</option><option value="c">교신저자</option><option value="a">공동저자</option></select><select aria-label="출판 유형"><option value="">모든 유형</option><option value="r">연구 논문</option><option value="v">리뷰·논평 등</option><option value="b">책 챕터</option></select><select aria-label="연도"><option value="">모든 연도</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select><select aria-label="연도순 정렬"><option value="desc">최신순</option><option value="asc">오래된 순</option></select></div><div class="status"><span class="subtle">* 공동 제1저자 · † 교신저자</span><output id="count" aria-live="polite"></output><button id="reset">초기화</button></div><p id="noResults" hidden>조건에 맞는 출판물이 없습니다.</p><div id="pubList" class="selected"><article class="pub" id="paper-0" data-year="2026" data-area="p" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · 제1저자</div><p class="title"><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M17 29V12Q3 14 3 3Q17 3 17 13Q18 2 31 3Q31 13 17 14M17 20L8 25L6 31M17 22L24 26L27 31M3 18H11M23 18H31"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/></svg><span>규산질 비료를 처리한 논에서 벼 뿌리 주변의 Burkholderia가 증가했습니다. 이 세균과 메탄을 산화하는 세균의 상호작용이 메탄 배출 감소에 기여했습니다.</span></div><p class="authors"><strong>S Jang</strong>, H Yang, SY Lee, PJ Kim, BS Yun, D Kim†, CM Ryu†</p><p class="venue">The ISME Journal, 20(1), wrag255</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ismejo/wrag255">DOI ↗</a> </div></article>
+<article class="pub" id="paper-1" data-year="2026" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · 공동저자</div><p class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2090123226004194" target="_blank" rel="noopener">Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <em>Zophobas atratus</em></a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M2 15l6 -5 6 5 6 -5 6 5 6 -5M2 24l6 -5 6 5 6 -5 6 5 6 -5"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M30 10A14 14 0 1 0 30 24L21 18Z M6 17q2 -7 8 -8M29 16h.1"/></svg><span>딱정벌레 유충은 두 종류의 플라스틱을 어떻게 산화할까요? 폴리에틸렌과 폴리스타이렌의 산화에 숙주와 미생물의 효소가 각각 어떻게 기여하는지 분석했습니다.</span></div><p class="authors">JS Son*, GD Chang*, <strong>S Jang</strong>, S Lee, Y Sim, JH Song†, J Jeong†, CM Ryu†</p><p class="venue">Journal of Advanced Research</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jare.2026.05.024">DOI ↗</a> </div></article>
+<article class="pub" id="paper-2" data-year="2026" data-area="m" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>Acinetobacter baumannii</em>-induced hyperinflammatory sepsis</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M4 17C4 1 22 0 26 8S35 30 17 30Q3 31 4 17M11 18C10 9 19 9 21 14S14 27 11 18M24 22h.1"/></svg><span>마우스에서 Muribaculaceae가 풍부한 장내 미생물 군집은 Acinetobacter baumannii 패혈증의 염증 반응을 증폭했습니다. 이 반응은 TLR4에 의존했습니다.</span></div><p class="authors"><strong>S Jang*</strong>, YJ Kim*, J Park, D Kim, TH Kim, S Lee, DJ Kim†, CM Ryu†, HW Seo†</p><p class="venue">Nature Communications, 17, 5985</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-026-72435-3">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">↗ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB 성과</a></div></article>
+<article class="pub" id="paper-3" data-year="2026" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener">A Trojan horse pathogen breaking through partner choice barriers in the insect gut</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 2V11L14 16L6 22V32M28 2V11L20 16L28 22V32M12 7H22M12 27H22"/></svg><span>노린재는 토양에서 특정 세균을 공생 파트너로 선택합니다. 이때 작동하는 숙주의 선별 장벽을 병원균이 통과할 수 있음을 밝혔습니다.</span></div><p class="authors">K Ishigami*†, <strong>S Jang*</strong>, A Yoshioka*, H Morimura, A Yokota, L Moulin, AO Lirette, K Takeshita, D Nakane, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 123(18), e2533244123</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2533244123">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-4" data-year="2026" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2026 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1016/j.xplc.2026.101871" target="_blank" rel="noopener">Digital twins for plant–microbe interactions: gap finding and filling</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M17 29V12Q3 14 3 3Q17 3 17 13Q18 2 31 3Q31 13 17 14M17 20L8 25L6 31M17 22L24 26L27 31M3 18H11M23 18H31"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 2L31 10V24L17 32L3 24V10ZM3 10L17 18L31 10M17 18V32M17 2V10L24 14"/></svg><span>식물과 미생물의 관계가 변하는 과정을 디지털 모델로 재현할 수 있을까요? 디지털 트윈이 아직 반영하지 못하는 요소들을 논의했습니다.</span></div><p class="authors"><strong>S Jang*</strong>, SK Kim*, JS Son, CM Ryu</p><p class="venue">Plant Communications, 101871</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.xplc.2026.101871">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-5" data-year="2026" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · 공동저자</div><p class="title"><a href="https://link.springer.com/article/10.1186/s40168-026-02402-z" target="_blank" rel="noopener">Soil pH as an external filter shaping insect-microbe gut symbiosis</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M2 10Q9 5 17 10T32 10M2 18Q9 13 17 18T32 18M2 26Q9 21 17 26T32 26"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/></svg><span>공생균의 선별은 곤충의 몸 밖에서 시작됩니다. 토양의 pH가 곤충이 획득할 수 있는 세균의 구성을 바꿉니다.</span></div><p class="authors">H Itoh†, H Shimoji, D Nakane, <strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Microbiome, 14, 129</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1186/s40168-026-02402-z">DOI ↗</a>  <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260507/pr20260507.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-6" data-year="2026" data-area="m" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · 공동저자</div><p class="title"><a href="https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00024-1/fulltext" target="_blank" rel="noopener">Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M4 17C4 1 22 0 26 8S35 30 17 30Q3 31 4 17M11 18C10 9 19 9 21 14S14 27 11 18M24 22h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 2L30 7V15Q29 26 17 32Q5 26 4 15V7ZM11 16L16 21L24 11"/></svg><span>알킬 말토사이드가 마우스의 선천면역을 준비시키는 과정을 연구했습니다. 세균과 바이러스 감염 모델에서 보호 효과를 비교했습니다.</span></div><p class="authors">J Park, J Yang, <strong>S Jang</strong>, TW Kim, S Heo, J Seo, S Byun, CM Ryu†, HW Seo†</p><p class="venue">EBioMedicine, 124</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.ebiom.2026.106143">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">↗ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB 성과</a></div></article>
+<article class="pub" id="paper-7" data-year="2025" data-area="p" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2025 · 공동저자</div><p class="title"><a href="https://doi.org/10.1016/j.stress.2025.101174" target="_blank" rel="noopener">Dual functionality of <em>Peribacillus frigoritolerans</em> in methane mitigation and rice immunity</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M17 29V12Q3 14 3 3Q17 3 17 13Q18 2 31 3Q31 13 17 14M17 20L8 25L6 31M17 22L24 26L27 31M3 18H11M23 18H31"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 2L30 7V15Q29 26 17 32Q5 26 4 15V7ZM11 16L16 21L24 11"/></svg><span>벼에서 Peribacillus frigoritolerans의 두 가지 기능을 연구했습니다. 이 세균은 메탄 배출 감소와 벼의 면역 증진에 기여했습니다.</span></div><p class="authors">H Yang, <strong>S Jang</strong>, SY Lee, SH Park, SG Lee, D Kim, CM Ryu†</p><p class="venue">Plant Stress, 101174</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.stress.2025.101174">DOI ↗</a> </div></article>
+<article class="pub" id="paper-8" data-year="2025" data-area="m i p" data-kind="v" data-role="f" hidden><div class="paperMeta">2025 · 제1저자</div><p class="title"><a href="https://doi.org/10.3389/fmicb.2025.1638634" target="_blank" rel="noopener">Beyond reductionism: the emerging holistic paradigm in indirect control of pathogen infection</a> </p><p class="authors"><strong>S Jang</strong>, D Kim, HW Seo†, CM Ryu†</p><p class="venue">Frontiers in Microbiology, 16, 1638634</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fmicb.2025.1638634">DOI ↗</a> </div></article>
+<article class="pub" id="paper-9" data-year="2025" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2025 · 제1저자</div><p class="title"><a href="https://doi.org/10.1093/ismeco/ycaf060" target="_blank" rel="noopener">A new role for an old actor: plant small RNAs orchestrate the phytobiome</a> </p><p class="authors"><strong>S Jang</strong>, CM Ryu†</p><p class="venue">ISME Communications, ycaf060</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ismeco/ycaf060">DOI ↗</a> </div></article>
+<article class="pub" id="paper-10" data-year="2024" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2024 · 공동저자</div><p class="title"><a href="https://doi.org/10.1016/j.jhazmat.2024.136264" target="_blank" rel="noopener">Enzymatic oxidation of polyethylene by <em>Galleria mellonella</em> intestinal cytochrome P450s</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M30 10A14 14 0 1 0 30 24L21 18Z M6 17q2 -7 8 -8M29 16h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M2 15l6 -5 6 5 6 -5 6 5 6 -5M2 24l6 -5 6 5 6 -5 6 5 6 -5"/></svg><span>꿀벌부채명나방 유충은 폴리에틸렌을 화학적으로 변형합니다. 이 산화 반응에 유충 장내의 사이토크롬 P450 효소가 관여함을 밝혔습니다.</span></div><p class="authors">JS Son*, S Lee*, S Hwang, J Jeong, <strong>S Jang</strong>, J Gong, JY Choi, YH Je, CM Ryu†</p><p class="venue">Journal of Hazardous Materials, 480, 136264</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jhazmat.2024.136264">DOI ↗</a> </div></article>
+<article class="pub" id="paper-11" data-year="2024" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2024 · 제1저자</div><p class="title"><a href="https://doi.org/10.1080/15592324.2024.2404808" target="_blank" rel="noopener">Novel weapon-aided plant protection in the underground battlefield</a> </p><p class="authors"><strong>S Jang</strong>, JS Son, AE Schmelz, CM Ryu†</p><p class="venue">Plant Signaling &amp; Behavior, 19(1), 2404808</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1080/15592324.2024.2404808">DOI ↗</a> </div></article>
+<article class="pub" id="paper-12" data-year="2024" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2024 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.3389/fpls.2024.1411837" target="_blank" rel="noopener">Plant-induced bacterial gene silencing: a novel control method for bacterial wilt disease</a> </p><p class="authors"><strong>S Jang*</strong>, D Kim*, S Lee, CM Ryu†</p><p class="venue">Frontiers in Plant Science, 5, 1411837</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fpls.2024.1411837">DOI ↗</a> </div></article>
+<article class="pub" id="paper-13" data-year="2024" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2024 · 공동저자</div><p class="title"><a href="https://doi.org/10.1073/pnas.2401802121" target="_blank" rel="noopener">Hundreds of antimicrobial peptides create a selective barrier for insect gut symbionts</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 2V11L14 16L6 22V32M28 2V11L20 16L28 22V32M12 7H22M12 27H22"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/></svg><span>곤충의 장은 수백 종의 항균 펩타이드를 만듭니다. 이들은 함께 선택적 장벽을 형성해 어떤 세균이 공생균으로 정착할지를 결정하는 데 기여합니다.</span></div><p class="authors">J Lachat*, G Lextrait*, R Jouan*, A Boukherissa, A Yokota, <strong>S Jang</strong>, K Ishigami, et al., Y Kikuchi†, P Mergaert†</p><p class="venue">PNAS, 121(25), e2401802121</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2401802121">DOI ↗</a> </div></article>
+<article class="pub" id="paper-14" data-year="2024" data-area="i" data-kind="r" data-role="f c" data-pick="1"><div class="paperMeta">2024 · 제1저자 · 교신저자</div><p class="title"><a href="https://doi.org/10.1073/pnas.2315540121" target="_blank" rel="noopener">Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 2L30 7V15Q29 26 17 32Q5 26 4 15V7ZM11 16L16 21L24 11"/></svg><span>노린재가 섭취한 토양 세균이 장 상피를 통과했습니다. 이 과정이 장 밖의 전신 면역 반응을 준비시키는 것으로 나타났습니다.</span></div><p class="authors"><strong>S Jang†</strong>, K Ishigami, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 121(11), e2315540121</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2315540121">DOI ↗</a>  <span class="star">↗ PNAS highlight</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-15" data-year="2024" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2024 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1111/nph.19648" target="_blank" rel="noopener">Is plant acoustic communication fact or fiction?</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M3 15V19M8 10V24M14 3V31M20 12V22M26 7V27M31 15V19"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 29V12Q3 14 3 3Q17 3 17 13Q18 2 31 3Q31 13 17 14M17 20L8 25L6 31M17 22L24 26L27 31M3 18H11M23 18H31"/></svg><span>식물은 소리로 의사소통할까요? 진동에 대한 반응과 식물 간 의사소통을 구분하려면 어떤 증거가 필요한지 검토했습니다.</span></div><p class="authors">JS Son*, <strong>S Jang*</strong>, N Mathevon†, CM Ryu†</p><p class="venue">New Phytologist, 242(5), 1876-1880</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1111/nph.19648">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-16" data-year="2023" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2023 · 제1저자</div><p class="title"><a href="https://doi.org/10.3389/fpls.2023.1279896" target="_blank" rel="noopener">History of a model plant growth-promoting rhizobacterium, <em>Bacillus velezensis</em> GB03: from isolation to commercialization</a> </p><p class="authors"><strong>S Jang</strong>, SK Choi, H Zhang, S Zhang†, CM Ryu†, J Kloepper†</p><p class="venue">Frontiers in Plant Science, 14, 1279896</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fpls.2023.1279896">DOI ↗</a> </div></article>
+<article class="pub" id="paper-17" data-year="2023" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2023 · 공동저자</div><p class="title"><a href="https://doi.org/10.1099/ijsem.0.005913" target="_blank" rel="noopener">Hymenobacter canadensis sp. nov., isolated from freshwater of the pond in Cambridge Bay, Canada</a> </p><p class="authors">W Kim, <strong>S Jang</strong>, N Chae, M Kim, JY Yeh, S Kim, YM Lee†</p><p class="venue">Int. Journal of Systematic and Evolutionary Microbiology, 73(6), 005913</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1099/ijsem.0.005913">DOI ↗</a> </div></article>
+<article class="pub" id="paper-18" data-year="2023" data-area="i" data-kind="r" data-role="f c" hidden><div class="paperMeta">2023 · 제1저자 · 교신저자</div><p class="title"><a href="https://doi.org/10.3389/fphys.2022.1071987" target="_blank" rel="noopener">Symbiont coordinates stem cell proliferation, apoptosis, and morphogenesis of gut symbiotic organ in the stinkbug–<em>Caballeronia</em> symbiosis</a> </p><p class="authors"><strong>S Jang†</strong>, Y Matsuura, K Ishigami, P Mergaert, Y Kikuchi†</p><p class="venue">Frontiers in Physiology, 13, 1071987</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fphys.2022.1071987">DOI ↗</a> </div></article>
+<article class="pub" id="paper-19" data-year="2022" data-area="i" data-kind="r" data-role="c" hidden><div class="paperMeta">2022 · 교신저자</div><p class="title"><a href="https://doi.org/10.1007/s00248-022-02117-2" target="_blank" rel="noopener">Obligate gut symbiotic association with <em>Caballeronia</em> in the mulberry seed bug <em>Paradieuches dissimilis</em></a> </p><p class="authors">K Ishigami, <strong>S Jang†</strong>, H Itoh, Y Kikuchi</p><p class="venue">Microbial Ecology, 86, 1307-1318</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1007/s00248-022-02117-2">DOI ↗</a> </div></article>
+<article class="pub" id="paper-20" data-year="2022" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2022 · 공동저자</div><p class="title"><a href="https://www.microbiologyresearch.org/content/journal/ijsem/10.1099/ijsem.0.005535" target="_blank" rel="noopener">Polymorphobacter megasporae sp. nov., isolated from an Antarctic lichen</a> </p><p class="authors">HJ Noh, Y Park, J Yang, <strong>S Jang</strong>, H Lee, YM Lee†</p><p class="venue">Int. Journal of Systematic and Evolutionary Microbiology, 72(9), 00553</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1099/ijsem.0.005535">DOI ↗</a> </div></article>
+<article class="pub" id="paper-21" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Insecticide resistance by a host-symbiont reciprocal detoxification</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M30 10A14 14 0 1 0 30 24L21 18Z M6 17q2 -7 8 -8M29 16h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 2L30 7V15Q29 26 17 32Q5 26 4 15V7ZM11 16L16 21L24 11"/></svg><span>곤충과 공생균은 각각 해독 작용의 일부를 담당합니다. 서로를 보완하는 두 생물의 기능이 숙주의 살충제 저항성에 기여합니다.</span></div><p class="authors">Y Sato*, <strong>S Jang*</strong>, K Takeshita, H Itoh, H Koike, K Tago, M Hayatsu, T Hori, Y Kikuchi†</p><p class="venue">Nature Communications, 12, 6432</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-021-26649-2">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-22" data-year="2021" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2021 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1098/rsbl.2020.0780" target="_blank" rel="noopener">Insecticide resistance governed by gut symbiosis in a rice pest, <em>Cletus punctiger</em>, under laboratory conditions</a> </p><p class="authors">K Ishigami*, <strong>S Jang*</strong>, H Itoh, Y Kikuchi†</p><p class="venue">Biology Letters, 18, 20200780</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1098/rsbl.2020.0780">DOI ↗</a> </div></article>
+<article class="pub" id="paper-23" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · 제1저자</div><p class="title"><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">Dual oxidase enables insect gut symbiosis by mediating respiratory network formation</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M30 10A14 14 0 1 0 30 24L21 18Z M6 17q2 -7 8 -8M29 16h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M17 32V19L7 12V4M7 12L2 10M17 19L27 12V4M27 12L32 10M17 20V7L13 3"/></svg><span>Dual oxidase는 공생기관 주변의 기관망 형성을 돕습니다. 이 기관망은 곤충 장내에서 세균과의 공생을 뒷받침합니다.</span></div><p class="authors"><strong>S Jang</strong>, P Mergaert†, T Ohbayashi, K Ishigami, S Shigenobu, H Itoh, Y Kikuchi†</p><p class="venue">PNAS, 118(10), e2020922118</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2020922118">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-24" data-year="2020" data-area="i" data-kind="r" data-role="f c" hidden><div class="paperMeta">2020 · 제1저자 · 교신저자</div><p class="title"><a href="https://doi.org/10.1016/j.aspen.2020.09.005" target="_blank" rel="noopener">Re-opening of the symbiont sorting organ with aging in <em>Riptortus pedestris</em></a> </p><p class="authors"><strong>S Jang†</strong>, Y Kikuchi</p><p class="venue">Journal of Asia-Pacific Entomology, 23, 1089-1095</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.aspen.2020.09.005">DOI ↗</a> </div></article>
+<article class="pub" id="paper-25" data-year="2020" data-area="i" data-kind="v" data-role="f" hidden><div class="paperMeta">2020 · 제1저자</div><p class="title"><a href="https://doi.org/10.1016/j.cois.2020.06.004" target="_blank" rel="noopener">Impact of the insect gut microbiota on ecology, evolution, and industry</a> </p><p class="authors"><strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Current Opinion in Insect Science, 41, 33-39</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cois.2020.06.004">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-26" data-year="2020" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2020 · 공동저자</div><p class="title"><a href="https://doi.org/10.1038/s41396-020-0633-3" target="_blank" rel="noopener"><em>Burkholderia insecticola</em> triggers midgut closure in the bean bug <em>Riptortus pedestris</em> to prevent secondary bacterial infections</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 2V11L14 16L6 22V32M28 2V11L20 16L28 22V32M12 7H22M12 27H22"/></svg><span>먼저 정착한 공생균이 노린재 중장의 통로를 닫히게 합니다. 그 결과 다른 세균이 뒤이어 들어오는 것이 제한됩니다.</span></div><p class="authors">Y Kikuchi†, T Ohbayashi, <strong>S Jang</strong>, P Mergaert</p><p class="venue">The ISME Journal, 14, 1627-1638</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41396-020-0633-3">DOI ↗</a>  <span class="star">↗ F1000</span></div></article>
+<article class="pub" id="paper-27" data-year="2020" data-area="i" data-kind="r" data-role="a" hidden><div class="paperMeta">2020 · 공동저자</div><p class="title"><a href="https://doi.org/10.1128/MRA.00041-20" target="_blank" rel="noopener">Complete genome sequence of <em>Burkholderia</em> sp. strain THE68, a bacterial symbiont isolated from midgut crypts of the seed bug <em>Togo hemipterus</em></a> </p><p class="authors">K Takeshita, <strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Microbiology Resource Announcements, 9(10), e00041-20</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/MRA.00041-20">DOI ↗</a> </div></article>
+<article class="pub" id="paper-28" data-year="2019" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2019 · 공동저자</div><p class="title"><a href="https://doi.org/10.1128/IAI.00674-19" target="_blank" rel="noopener">In <em>Staphylococcus aureus</em>, the particulate state of cell envelope is required for the efficient induction of host defense responses</a> </p><p class="authors">B Kim, TT Jiang, JH Bae, HS Yun, <strong>SH Jang</strong>, et al., BL Lee†</p><p class="venue">Infection and Immunity, 87(12), e00674-19</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/IAI.00674-19">DOI ↗</a> </div></article>
+<article class="pub" id="paper-29" data-year="2019" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2019 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">Host-symbiont specificity determined by microbe-microbe competition in an insect gut</a> </p><div class="note"><svg viewBox="0 0 116 52" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(5 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/><path stroke="#67888b" d="M46 26H70" stroke-dasharray="2 4"/><path stroke="#a8c9fc" transform="translate(77 9)" d="M6 13l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M16 24l8 -8q6 -4 7 3l-9 10q-8 3 -6 -5M4 5h.1M7 27h.1"/></svg><span>곤충 장내에서 세균들은 서로 경쟁합니다. 이 경쟁은 어떤 세균이 오래 남는지에 영향을 주며 숙주와 공생균의 특이성을 부분적으로 설명합니다.</span></div><p class="authors">H Itoh*, <strong>S Jang*</strong>, K Takeshita, T Ohbayashi, N Ohnishi, XY Meng, Y Mitani, Y Kikuchi†</p><p class="venue">PNAS, 116(45), 22673-22682</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1912397116">DOI ↗</a>  <span class="star">↗ F1000</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">↗ AIST 보도자료</a></div></article>
+<article class="pub" id="paper-30" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2017.11.014" target="_blank" rel="noopener">Insecticidal activity of the metalloprotease AprA occurs through suppression of host cellular and humoral immunity</a> </p><p class="authors">SA Lee*, <strong>SH Jang*</strong>, BH Kim, T Shibata, J Yoo, Y Jung, SI Kawabata, BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 81, 116-126</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2017.11.014">DOI ↗</a> </div></article>
+<article class="pub" id="paper-31" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · 공동 제1저자</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2017.09.009" target="_blank" rel="noopener">The roles of antimicrobial peptide, rip-thanatin, in the midgut of <em>Riptortus pedestris</em></a> </p><p class="authors">KE Park*, <strong>SH Jang*</strong>, J Lee, SA Lee, Y Kikuchi, YS Seo, BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 78, 83-90</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2017.09.009">DOI ↗</a> </div></article>
+<article class="pub" id="paper-32" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · 제1저자</div><p class="title"><a href="https://doi.org/10.1128/AEM.00459-17" target="_blank" rel="noopener">PhaR, a negative regulator of PhaP, modulates the colonization of a <em>Burkholderia</em> gut symbiont in the midgut of the host insect, <em>Riptortus pedestris</em></a> </p><p class="authors"><strong>SH Jang</strong>, HA Jang, J Lee, JU Kim, SA Lee, KE Park, BH Kim, YH Jo, BL Lee†</p><p class="venue">Applied and Environmental Microbiology, 83(11), e00459-17</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/AEM.00459-17">DOI ↗</a>  <span class="star">↗ AEM spotlight</span></div></article>
+<article class="pub" id="paper-33" data-year="2016" data-area="i" data-kind="r" data-role="a" hidden><div class="paperMeta">2016 · 공동저자</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2016.11.019" target="_blank" rel="noopener">Gut symbiotic bacteria stimulate insect growth and egg production by modulating hexamerin and vitellogenin gene expression</a> </p><p class="authors">JB Lee, KE Park, SA Lee, <strong>SH Jang</strong>, HJ Eo, HA Jang, et al., BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 69, 12-22</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2016.11.019">DOI ↗</a> </div></article>
+<article class="pub" id="paper-34" data-year="2026" data-area="p" data-kind="b" data-role="a" hidden><div class="paperMeta">2026 · 공동저자 · 책 챕터</div><p class="title">Chemical Dialogues Between Plants and the Rhizosphere Microbiome </p><p class="authors">JS Son, <strong>S Jang</strong>, CM Ryu</p><p class="venue">The Microbiome (Vol. 1-6), CRC Press, In Press</p><div class="links"></div></article>
+</div><p style="margin-top:22px"><a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></p></section>
+
+  <!-- ============ NEWS ============ -->
+  <section id="news">
+    <h2>소식</h2><details open><summary>2026 <small>12</small></summary>
+<div class="news-item"><span class="date">2026</span><span>국가과학기술연구회(NST) 출연연 박사후연구원 연구성과 경진대회 2위</span></div>
+<div class="news-item"><span class="date">2026.10</span><span><span class="role-tag">제1저자</span> “<a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a>” · <strong>The ISME Journal</strong> 게재</span></div>
+<div class="news-item"><span class="date">2026.09</span><span>한양대학교 ERICA 약학·생명과학 분야 초청 강연 · 공생에서 질병 조절까지, 숙주의 생명 현상을 빚어내는 미생물</span></div>
+<div class="news-item"><span class="date">2026.08</span><span>일본 산업기술종합연구소 홋카이도센터 초청 강연 · 공생에서 질병까지, 미생물이 숙주 생리와 면역에 미치는 영향</span></div>
+<div class="news-item"><span class="date">2026.06</span><span>한국미생물·생명공학회 포스터 발표 · 곤충 장내의 트로이 목마형 공생 위장균, 경주</span></div>
+<div class="news-item"><span class="date">2026.06</span><span>ASM Microbe 포스터 발표 · 장내 공생균과 패혈증 초기 사이토카인 폭풍</span></div>
+<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">공동저자</span> “Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <em>Zophobas atratus</em>” · <strong>Journal of Advanced Research</strong> 게재</span></div>
+<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">공동저자</span> “Soil pH as an external filter shaping insect-microbe gut symbiosis” · <strong>Microbiome</strong> 게재 <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260507/pr20260507.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">공동 제1저자</span> “A Trojan horse pathogen breaking through partner choice barriers in the insect gut” · <strong>PNAS</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">공동 제1저자</span> “A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>A. baumannii</em>-induced hyperinflammatory sepsis” · <strong>Nature Communications</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">★ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">★ KRIBB 성과</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">공동 제1저자</span> “Digital twins for plant–microbe interactions: gap finding and filling” · <strong>Plant Communications</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
+<div class="news-item"><span class="date">2026.02</span><span><span class="role-tag">공동저자</span> “Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection” · <strong>EBioMedicine</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">★ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">★ KRIBB 성과</a></span></div>
+</details>
+<details><summary>2025 <small>6</small></summary>
+<div class="news-item"><span class="date">2025.12</span><span>한국생명공학연구원 우수연구자상</span></div>
+<div class="news-item"><span class="date">2025.12</span><span><span class="role-tag">공동저자</span> “Dual functionality of <em>Peribacillus frigoritolerans</em> in methane mitigation and rice immunity” · <strong>Plant Stress</strong> 게재</span></div>
+<div class="news-item"><span class="date">2025.10</span><span>한국미생물학회 포스터 발표 · 곤충 장내의 트로이 목마형 공생 위장균</span></div>
+<div class="news-item"><span class="date">2025.09</span><span><span class="role-tag">제1저자</span> “Beyond reductionism — the emerging holistic paradigm in indirect control of pathogen infection” · <strong>Frontiers in Microbiology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2025.07</span><span>제20회 IS-MPMI 국제학회 포스터 발표 및 여행지원상 · 근권 Burkholderia와 메탄산화균</span></div>
+<div class="news-item"><span class="date">2025.04</span><span><span class="role-tag">제1저자</span> “A new role for an old actor — plant small RNAs orchestrate the phytobiome” · <strong>ISME Communications</strong> 게재</span></div>
+</details>
+<details><summary>2024 <small>12</small></summary>
+<div class="news-item"><span class="date">2024.11</span><span>서울대학교 생명과학부 신진연구자 세미나 · 곤충과 미생물의 공생 모델인 톱다리개미허리노린재</span></div>
+<div class="news-item"><span class="date">2024.10</span><span><span class="role-tag">공동저자</span> “Enzymatic oxidation of polyethylene by <em>Galleria mellonella</em> intestinal cytochrome P450s” · <strong>Journal of Hazardous Materials</strong> 게재</span></div>
+<div class="news-item"><span class="date">2024.10</span><span>서울대학교 생명과학부 초청 강연 · 톱다리개미허리노린재를 이용한 공생 연구</span></div>
+<div class="news-item"><span class="date">2024.09</span><span><span class="role-tag">제1저자</span> “Novel weapon-aided plant protection in the underground battlefield” · <strong>Plant Signaling &amp; Behavior</strong> 게재</span></div>
+<div class="news-item"><span class="date">2024.09</span><span>제14회 아시아 미생물생태학 심포지엄 포스터 발표 · 근권 Burkholderia와 메탄 저감, 청주</span></div>
+<div class="news-item"><span class="date">2024.08</span><span><span class="role-tag">공동 제1저자</span> “Plant-induced bacterial gene silencing — a novel control method for bacterial wilt disease” · <strong>Frontiers in Plant Science</strong> 게재</span></div>
+<div class="news-item"><span class="date">2024.08</span><span>제27회 국제곤충학회 포스터 발표 · 섭취한 토양 세균과 노린재의 전신 면역, 교토</span></div>
+<div class="news-item"><span class="date">2024.07</span><span>제39회 국제화학생태학회 포스터 발표 · 토양 세균에 의한 전신 면역 프라이밍, 프라하</span></div>
+<div class="news-item"><span class="date">2024.06</span><span><span class="role-tag">공동저자</span> “Hundreds of antimicrobial peptides create a selective barrier for insect gut symbionts” · <strong>PNAS</strong> 게재</span></div>
+<div class="news-item"><span class="date">2024.05</span><span>한국생명공학연구원 감염병연구센터에서 세종과학펠로우십 연구책임자로 연구 시작</span></div>
+<div class="news-item"><span class="date">2024.03</span><span><span class="role-tag">제1·교신저자</span> “Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect — selected as a <strong>highlight</strong> and featured in a commentary” · <strong>PNAS</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2024.02</span><span><span class="role-tag">공동 제1저자</span> “Is plant acoustic communication fact or fiction?” · <strong>New Phytologist</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
+</details>
+<details><summary>2023 <small>8</small></summary>
+<div class="news-item"><span class="date">2023.10</span><span><span class="role-tag">제1저자</span> “History of a model plant growth-promoting rhizobacterium, <em>Bacillus velezensis</em> GB03” · <strong>Frontiers in Plant Science</strong> 게재</span></div>
+<div class="news-item"><span class="date">2023.10</span><span>한국응용곤충학회 구두발표상 · 곤충과 미생물의 공생에 숨어든 트로이 목마, 평창</span></div>
+<div class="news-item"><span class="date">2023.06</span><span><span class="role-tag">공동저자</span> “<em>Hymenobacter canadensis</em> sp. nov” · <strong>Int. J. of Systematic and Evolutionary Microbiology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2023.06</span><span>한국미생물·생명공학회 포스터 발표 · 토양 세균에 의한 전신 면역 활성화, 경주</span></div>
+<div class="news-item"><span class="date">2023.04</span><span>한국식물병리학회 포스터발표상 · 공생균을 모방하는 세균과 해충, 경주</span></div>
+<div class="news-item"><span class="date">2023.02</span><span>한국생명공학연구원 감염병연구센터 박사후연구원으로 합류</span></div>
+<div class="news-item"><span class="date">2023.01</span><span><span class="role-tag">제1·교신저자</span> “Symbiont coordinates stem cell proliferation, apoptosis, and morphogenesis of the gut symbiotic organ” · <strong>Frontiers in Physiology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2023.01</span><span>한국생명공학연구원 감염병연구센터 초청 강연 · 노린재와 세균의 공생, 대전</span></div>
+</details>
+<details><summary>2022 <small>6</small></summary>
+<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">교신저자</span> “Obligate gut symbiotic association with <em>Caballeronia</em> in the mulberry seed bug” · <strong>Microbial Ecology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">공동저자</span> “<em>Polymorphobacter megasporae</em> sp. nov., from an Antarctic lichen” · <strong>Int. J. of Systematic and Evolutionary Microbiology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2022.07</span><span>제10회 국제공생학회 구두 발표 · 토양 세균의 장 상피 통과와 면역, 리옹</span></div>
+<div class="news-item"><span class="date">2022.07</span><span>제10회 국제공생학회 포스터 발표 · 극지 지의류의 세균 군집, 리옹</span></div>
+<div class="news-item"><span class="date">2022.04</span><span>제12회 아시아 미생물생태학 심포지엄 포스터 발표 · 극지 지의류의 세균 군집, 제주</span></div>
+<div class="news-item"><span class="date">2022.01</span><span>극지연구소 초청 강연 · 곤충과 미생물의 공생 모델인 톱다리개미허리노린재</span></div>
+</details>
+<details><summary>2021 <small>8</small></summary>
+<div class="news-item"><span class="date">2021.11</span><span>극지연구소 박사후연구원으로 합류</span></div>
+<div class="news-item"><span class="date">2021.11</span><span><span class="role-tag">공동 제1저자</span> “Insecticide resistance by a host–symbiont reciprocal detoxification” · <strong>Nature Communications</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2021.10</span><span>대한기생충학·열대의학회 온라인 초청 강연 · 노린재를 활용한 공생 연구</span></div>
+<div class="news-item"><span class="date">2021.08</span><span>제23회 일본진화학회 최우수포스터상 · 공생기관의 형태 변화와 호메오박스 유전자</span></div>
+<div class="news-item"><span class="date">2021.03</span><span>제65회 일본응용동물곤충학회 포스터발표상 · 공생기관의 형태 변화와 호메오박스 유전자</span></div>
+<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">공동 제1저자</span> “Insecticide resistance governed by gut symbiosis in a rice pest, <em>Cletus punctiger</em>” · <strong>Biology Letters</strong> 게재</span></div>
+<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">제1저자</span> “Dual oxidase enables insect gut symbiosis by mediating respiratory network formation” · <strong>PNAS</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2021.03</span><span>홋카이도대학교 박사학위 취득</span></div>
+</details>
+<details><summary>2020 <small>6</small></summary>
+<div class="news-item"><span class="date">2020.09</span><span><span class="role-tag">제1·교신저자</span> “Re-opening of the symbiont sorting organ with aging in <em>Riptortus pedestris</em>” · <strong>J. of Asia-Pacific Entomology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2020.06</span><span><span class="role-tag">제1저자</span> “Impact of the insect gut microbiota on ecology, evolution, and industry” · <strong>Current Opinion in Insect Science</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
+<div class="news-item"><span class="date">2020.05</span><span>경북대학교 의과대학 초청 강연 · 공생 연구 모델로서의 노린재</span></div>
+<div class="news-item"><span class="date">2020.03</span><span>제64회 일본응용동물곤충학회 포스터 발표 · DUOX와 기관망, 나고야</span></div>
+<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">공동저자</span> “<em>Burkholderia insecticola</em> triggers midgut closure in the bean bug — recommended by <strong>F1000</strong>” · <strong>The ISME Journal</strong> 게재</span></div>
+<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">공동저자</span> “Complete genome sequence of <em>Burkholderia</em> sp. strain THE68” · <strong>Microbiology Resource Announcements</strong> 게재</span></div>
+</details>
+<details><summary>2019 <small>8</small></summary>
+<div class="news-item"><span class="date">2019.12</span><span>프랑스 CNRS 초청 강연 · 곤충과 세균의 공생 이해</span></div>
+<div class="news-item"><span class="date">2019.11</span><span><span class="role-tag">공동저자</span> “Particulate state of the cell envelope in <em>Staphylococcus aureus</em> and host defense responses” · <strong>Infection and Immunity</strong> 게재</span></div>
+<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag">공동 제1저자</span> “Host–symbiont specificity determined by microbe–microbe competition — recommended by <strong>F1000</strong>” · <strong>PNAS</strong> 게재 <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">★ AIST 보도자료</a></span></div>
+<div class="news-item"><span class="date">2019.10</span><span>한국응용곤충학회 구두 발표 · 숙주와 공생균의 특이성, 평창</span></div>
+<div class="news-item"><span class="date">2019.10</span><span>한국응용곤충학회 포스터 발표 · 장내 공생균과 곤충 면역, 평창</span></div>
+<div class="news-item"><span class="date">2019.08</span><span>제21회 일본진화학회 우수영어구두발표상 · DUOX와 기관망</span></div>
+<div class="news-item"><span class="date">2019.04</span><span>홋카이도대학교에서 JSPS 특별연구원 DC2 선정</span></div>
+<div class="news-item"><span class="date">2019.03</span><span>제63회 일본응용동물곤충학회 구두 발표 · 장내 공생균과 기관망, 쓰쿠바</span></div>
+</details>
+<details><summary>2018 <small>5</small></summary>
+<div class="news-item"><span class="date">2018.10</span><span>류큐대학교 열대생물권연구센터 초청 강연 · 노린재와 Burkholderia의 공생에서 DUOX의 역할</span></div>
+<div class="news-item"><span class="date">2018.04</span><span>홋카이도대학교 대학원 농학원 박사과정 진학</span></div>
+<div class="news-item"><span class="date">2018.02</span><span>부산대학교 석사학위 취득</span></div>
+<div class="news-item"><span class="date">2018</span><span>제46회 나이토 콘퍼런스 포스터 발표 · 노린재의 장내 공생과 DUOX, 삿포로</span></div>
+<div class="news-item"><span class="date">2018</span><span>부산대학교 우수학위논문상</span></div>
+</details>
+<details><summary>2017 <small>6</small></summary>
+<div class="news-item"><span class="date">2017.11</span><span><span class="role-tag">공동 제1저자</span> “Insecticidal activity of the metalloprotease AprA via suppression of host immunity” · <strong>Developmental &amp; Comparative Immunology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2017.10</span><span>한국응용곤충학회 최우수구두발표상 · PhaR과 공생균 정착</span></div>
+<div class="news-item"><span class="date">2017.09</span><span><span class="role-tag">공동 제1저자</span> “The roles of antimicrobial peptide rip-thanatin in the midgut of <em>Riptortus pedestris</em>” · <strong>Developmental &amp; Comparative Immunology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2017.07</span><span>고든 연구 콘퍼런스 포스터 발표 · PhaR과 장내 공생균 정착, 미국 버몬트</span></div>
+<div class="news-item"><span class="date">2017.05</span><span><span class="role-tag">제1저자</span> “PhaR modulates colonization of a <em>Burkholderia</em> gut symbiont — selected as an <strong>AEM spotlight</strong> paper” · <strong>Applied and Environmental Microbiology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2017.04</span><span>부산대학교·AIST 공동연구실 연례회의 구두 발표 · AprA와 숙주 곤충, 부산</span></div>
+</details>
+<details><summary>2016 <small>5</small></summary>
+<div class="news-item"><span class="date">2016.12</span><span><span class="role-tag">공동저자</span> “Gut symbiotic bacteria stimulate insect growth and egg production” · <strong>Developmental &amp; Comparative Immunology</strong> 게재</span></div>
+<div class="news-item"><span class="date">2016.10</span><span>제2회 아시아 무척추동물 면역학 심포지엄 포스터 발표 · PhaR과 공생균 정착, 항저우</span></div>
+<div class="news-item"><span class="date">2016.03</span><span>부산대학교 제약학 석사과정 진학</span></div>
+<div class="news-item"><span class="date">2016.02</span><span>한양대학교 ERICA 학사학위 취득</span></div>
+<div class="news-item"><span class="date">2016</span><span>한양대학교 학업우수상</span></div>
+</details>
+</section>
+
+<section id="contact"><div class="kicker">연락처</div><h2>Seonghan Jang, Ph.D.</h2><p>공동연구 제안, 세미나 초청, 논문 관련 문의는 이메일로 부탁드립니다.</p><a class="addr" href="mailto:burkholderiaj@gmail.com">burkholderiaj@gmail.com</a><p>감염병연구센터<br>한국생명공학연구원 (KRIBB)<br>대한민국 대전</p><div class="social">
+          <a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ&hl=ko&oi=ao" target="_blank" rel="noopener" aria-label="Google Scholar">
+            <svg viewBox="0 0 24 24" class="gold-fill"><path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zM5 13.18v3.5L12 20l7-3.32v-3.5L12 17l-7-3.82z"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://orcid.org/0000-0002-0486-3351" target="_blank" rel="noopener" aria-label="ORCID">
+            <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="128" cy="128" r="128" fill="#A6CE39"/>
+              <g fill="#fff">
+                <path d="M86.3 186.2H70.9V79.1h15.4v107.1z"/>
+                <path d="M108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4z"/>
+                <path d="M88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/>
+              </g>
+            </svg>
+            ORCID
+          </a>
+        </div></section></main>
+<footer>
+  © <span id="year"></span> Seonghan Jang · 감염병연구센터, 한국생명공학연구원 (KRIBB)
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+const title=document.title, list=$('#pubList'), records=[...list.children], fields=$$('.filters>*');
+let selected=true;
+function filter(){
+ const [q,area,role,type,year,order]=fields.map(x=>x.value.trim().toLowerCase());
+ const visible=records.filter(el=>{
+  const d=el.dataset;
+  el.hidden=!!((selected&&!d.pick)||(area&&!d.area.split(' ').includes(area))||(role&&!d.role.split(' ').includes(role))||(type&&d.kind!==type)||(year&&d.year!==year)||!(el.textContent+' '+(el.querySelector('.links a')?.href||'')).toLowerCase().includes(q));
+  return !el.hidden
+ });
+ [...records].sort((a,b)=>(a.dataset.year-b.dataset.year)*(order==='asc'?1:-1)).forEach(el=>list.append(el));
+ list.classList.toggle('selected',selected);
+ $('#count').textContent=visible.length+' / '+(selected?records.filter(e=>e.dataset.pick).length:records.length);
+ $('#noResults').hidden=!!visible.length;
+ $('#scope').hidden=!selected;
+ $$('.switch button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0?selected:!selected)));
+}
+function reset(sel){selected=sel;fields.forEach(e=>e.tagName==='SELECT'?e.selectedIndex=0:e.value='');filter()}
+$$('.switch button').forEach((b,i)=>b.onclick=()=>reset(!i));
+$('#reset').onclick=()=>reset(selected);
+fields.forEach(e=>e.addEventListener('input',filter));filter();
+function route(){
+ const key=location.hash.slice(1),target=document.getElementById(key),section=target?.closest('main section')||$('#home');
+ $$('main section').forEach(e=>e.classList.toggle('active-section',e===section));
+ $$('nav ul a').forEach(a=>{const on=a.hash==='#'+section.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=section.id==='home'?title:document.querySelector('nav ul a[href="#'+section.id+'"]').textContent+' | Seonghan Jang';
+ $$('.lang a').forEach(a=>a.hash=location.hash);
+ if(target?.classList.contains('pub'))reset(false);
+ if(target&&target!==section&&section.contains(target))target.scrollIntoView({block:'start'});else window.scrollTo(0,0)
+}
+addEventListener('hashchange',route);
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();route()}}));
+route();
+</script>
+
+</body></html>
