@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Seonghan Jang | 宿主と微生物の相互作用">
 <meta property="og:description" content="共生と宿主免疫、マイクロバイオームの研究">
 <meta property="og:url" content="https://seonghan.org/ja.html"><meta property="og:image" content="https://seonghan.org/assets/share.jpg">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg"><link rel="canonical" href="https://seonghan.org/ja.html">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg?v=sj"><link rel="canonical" href="https://seonghan.org/ja.html">
 <style>
   :root {
     --bg: #1a1c20;
@@ -531,13 +531,24 @@ html:not([lang=en]) #pubList .note{font-size:16px;line-height:1.8}
 #home .area .specimen{width:clamp(64px,6vw,94px);height:auto;aspect-ratio:1;clip-path:none;background:url(assets/research.png) 1.9% 51%/300% auto no-repeat;filter:brightness(1.45)}
 #home .area .specimen.plant{background-position:100% 50%}
 #home .area .specimen.bug{background:center/contain no-repeat url(assets/riptortus.png)}
+
+nav .brand{gap:9px;letter-spacing:-.035em}
+nav .brand svg{width:36px;height:36px}
+#home .social a:after{content:none}
+#home .social a{min-height:44px;justify-content:center}
+#home .social a[href="#contact"] svg{width:17px;height:17px}
+#home .area:after{content:"";width:7px;height:7px;flex:none;border:solid #82959b;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 3px 0 auto}
+#home .area:is(:hover,:focus-visible):after{border-color:var(--tone);transform:translateX(3px) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){#home .area:after{transition:transform .18s ease,border-color .18s ease}}
+@media(max-width:620px){nav .brand{gap:7px}nav .brand svg{width:28px;height:28px}#home .social a{min-height:40px}}
+@media(max-width:370px){#home .social a{padding:7px 8px;font-size:12px}#home .social a[href="#contact"] svg{display:none}}
 </style>
 <link rel="alternate" hreflang="en" href="https://seonghan.org/"><link rel="alternate" hreflang="ja" href="https://seonghan.org/ja.html"><link rel="alternate" hreflang="ko" href="https://seonghan.org/ko.html"><link rel="alternate" hreflang="x-default" href="https://seonghan.org/"></head>
 <body>
 
 <header>
   <nav>
-    <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#74edcd" stroke-width="3.7" stroke-linecap="round"><path d="M4 18L17 5M8 26L26 8M17 29L30 16"/><circle cx="5" cy="7" r="2" fill="#74edcd" stroke="none"/></svg>Seonghan Jang</a>
+    <a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="#75ebcc" d="M22.5 8.7C18 4.9 6.5 5.1 6.5 12.3C6.5 19.9 22.1 15.8 22.1 23.2C22.1 30.6 10 31.2 4.6 26.1"/><path stroke="#edf9f7" d="M31.8 14.2V24C31.8 31.3 27 35 19.6 35"/></g><circle cx="31.8" cy="6.9" r="2.45" fill="#75ebcc"/></svg>Seonghan Jang</a>
     <ul>
       <li><a href="#home" class="active">ホーム</a></li>
       <li><a href="#about">略歴</a></li>
@@ -575,7 +586,7 @@ html:not([lang=en]) #pubList .note{font-size:16px;line-height:1.8}
             </svg>
             ORCID
           </a>
-        <a href="#contact">メール</a></div>
+        <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="m3 6.5 9 7 9-7"/></svg>メール</a></div>
       </div>
     </div>
   <div class="areas"><a href="#topic-mouse" data-topic="mouse" class="area mouse"><span class="specimen mouse" aria-hidden="true"></span><span><small>哺乳類</small>免疫と疾患</span></a><a href="#topic-bug" data-topic="bug" class="area bug"><span class="specimen bug" aria-hidden="true"></span><span><small>昆虫</small>共生と進化</span></a><a href="#topic-plant" data-topic="plant" class="area plant"><span class="specimen plant" aria-hidden="true"></span><span><small>植物</small>生理と生態</span></a></div></section>
