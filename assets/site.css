@@ -263,6 +263,38 @@ article { scroll-margin-top: 3.5rem; }
   to { opacity: 1; transform: none; }
 }
 
+/* A single, decorative SVG for the short outbound links. */
+a.outbound {
+  --icon-size: 1.12em;
+  display: inline-grid;
+  grid-template-columns: minmax(0, auto) var(--icon-size);
+  align-items: center;
+  column-gap: .38em;
+  max-width: 100%;
+  vertical-align: baseline;
+  text-decoration: none;
+  font-weight: 470;
+}
+a.outbound::after {
+  content: "";
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background-color: var(--rose);
+  -webkit-mask: url("outbound.svg") center / contain no-repeat;
+  mask: url("outbound.svg") center / contain no-repeat;
+  transition: transform .2s ease, background-color .2s ease;
+}
+a.outbound:is(:hover, :focus-visible)::after {
+  background-color: currentColor;
+  transform: translate(.08em, -.08em);
+}
+@media (forced-colors: active) {
+  a.outbound::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
 /* Profile and archives */
 .profile { margin-bottom: 1.75rem; }
 .identity { display: flex; align-items: center; gap: 1.4rem; }
@@ -351,9 +383,8 @@ details[open] summary::after { content: "−"; content: "−" / ""; }
   font-weight: 500;
 }
 .trio p, .methods p { margin-top: .65rem; }
-.trio article > a { display: inline-block; margin-top: .75rem; font-size: .98rem; }
-.trio small { display: block; color: var(--dim); }
-.trio b { font-weight: 400; }
+.trio article > a { margin-top: .75rem; font-size: .98rem; }
+.trio small { grid-column: 1 / -1; color: var(--dim); font-weight: 380; }
 .methods, .discoveries { margin-top: 2rem; }
 .find { margin-top: 1.3rem; }
 .find small, .find span { display: block; }
@@ -400,6 +431,7 @@ button[aria-pressed="true"] { color: #19191e; background: #eceaf0; }
 .authors strong { text-decoration: underline; text-underline-offset: .14em; }
 .venue { color: white; margin-top: .25rem; }
 .links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .93rem; margin-top: .9rem; }
+.links > span.star { color: var(--soft); }
 .more { border-top: 1px solid var(--rule); padding-top: 1.4rem; }
 #noResults { padding: 1.2rem 0; }
 #contact h3 { margin-bottom: 1rem; }
@@ -455,7 +487,6 @@ button[aria-pressed="true"] { color: #19191e; background: #eceaf0; }
   .identity h3 { font-size: 1.1rem; }
   .affil { font-size: .89rem; }
   .social { gap: .6rem 1rem; }
-  .trio article > a { text-decoration: none; }
   .area { font-size: .83rem; padding: 0 .3rem; }
   .area small { font-size: .95rem; }
   .specimen { width: min(100%, 4.25rem); }
