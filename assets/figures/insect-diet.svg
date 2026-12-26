@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 216" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica Neue, Arial, sans-serif">
+<title id="title">How can an insect live on wood?</title>
+<desc id="desc">Microbes help different insects digest wood fibers or deal with defensive chemicals in leaves.</desc>
+<defs>
+<linearGradient id="ground" x2=".86" y2="1"><stop stop-color="#161725"/><stop offset="1" stop-color="#0c0c18"/></linearGradient>
+<radialGradient id="mist-amber"><stop stop-color="#af6a40" stop-opacity=".4"/><stop offset="1" stop-color="#af6a40" stop-opacity="0"/></radialGradient>
+<linearGradient id="amber" x1=".15" x2=".76" y2=".94"><stop stop-color="#ffda9d" stop-opacity=".6"/><stop offset="1" stop-color="#af6a40" stop-opacity=".24"/></linearGradient>
+<linearGradient id="teal" x1=".15" x2=".76" y2=".94"><stop stop-color="#8de6de" stop-opacity=".6"/><stop offset="1" stop-color="#237a85" stop-opacity=".24"/></linearGradient>
+<g id="rod-teal"><rect x="-24" y="-11" width="48" height="22" rx="11" stroke="#8de6de" stroke-width="1.7" fill="url(#teal)"/><path d="M-19 -4Q-17 -8 -12 -8L6 -8" fill="none" stroke="#8de6de" stroke-width="1.1" opacity="0.78"/><path d="M-12 2Q-7 -5 -3 0T7 1T13 -1" fill="none" stroke="#8de6de" stroke-width="1.6" opacity="0.78"/><circle cx="-16" cy="-1" r="1.8" fill="#8de6de"/><circle cx="17" cy="2" r="1.7" fill="#8de6de"/><circle cx="-7" cy="5" r="1.3" fill="#8de6de"/><circle cx="6" cy="-5" r="1" fill="#8de6de"/></g>
+<g id="leaf"><path d="M0 0Q-2 -22 13 -29T42 -43Q47 -2 0 0Z" fill="url(#teal)" stroke="#8de6de" stroke-width="1.55"/><path d="M0 0L36 -36M11 -11L12 -23M17 -17L29 -18M23 -23L24 -31" fill="none" stroke="#8de6de" stroke-width="1.25" opacity="0.84"/></g>
+</defs>
+<rect width="336" height="216" fill="url(#ground)"/>
+<text x="168" y="30" text-anchor="middle" fill="#f5eff8" font-size="16.7" font-weight="600">How gut microbes help insects</text>
+<path d="M168 54L168 183" fill="none" stroke="#8e90aa" stroke-width="1" opacity="0.28"/><ellipse cx="86" cy="102" rx="80" ry="80" stroke="none" stroke-width="0" fill="url(#mist-amber)" opacity="0.8"/><g transform="translate(77 100) rotate(-17) scale(0.96)"><path d="M-29 -23H26Q45 -22 45 0T26 23H-29" fill="url(#amber)" stroke="#ffda9d" stroke-width="1.6"/><path d="M-29 -15H13M-15 -9H29M2 0H39M-17 5H12M-6 15H28" fill="none" stroke="#ffda9d" stroke-width="1.3" opacity="0.76"/><ellipse cx="-27" cy="0" rx="16" ry="23" stroke="#ffda9d" stroke-width="1.7" fill="#583b38"/><ellipse cx="-27" cy="0" rx="11" ry="16" stroke="#ffda9d" stroke-width="1.45" fill="none"/><ellipse cx="-27" cy="1" rx="5" ry="9" stroke="#ffda9d" stroke-width="1.3" fill="none"/></g>
+<use href="#rod-teal" transform="translate(108 122) rotate(-26) scale(0.77)"/><use href="#leaf" transform="translate(207 125) scale(1.44)"/><use href="#rod-teal" transform="translate(268 119) rotate(28) scale(0.74)"/><g transform="translate(275 83) rotate(39) scale(0.86)"><circle cx="-12" cy="-3" r="2.2" fill="#ffda9d"/><circle cx="-5" cy="5" r="1.7" fill="#ffda9d"/><circle cx="2" cy="-4" r="2.7" fill="#ffda9d"/><circle cx="9" cy="3" r="2" fill="#ffda9d"/><circle cx="15" cy="-3" r="1.4" fill="#ffda9d"/></g>
+<text x="82" y="165" text-anchor="middle" fill="#ffda9d" font-size="16" font-weight="500">Digesting</text>
+<text x="82" y="183" text-anchor="middle" fill="#ffda9d" font-size="16" font-weight="500">wood fibers</text>
+<text x="250" y="165" text-anchor="middle" fill="#8de6de" font-size="16" font-weight="500">Handling</text>
+<text x="250" y="183" text-anchor="middle" fill="#8de6de" font-size="16" font-weight="500">plant toxins</text>
+
+</svg>

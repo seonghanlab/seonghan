@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 216" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica Neue, Arial, sans-serif">
+<title id="title">Why can the same infection be more severe?</title>
+<desc id="desc">Mice with different gut communities show a milder or stronger inflammatory response to the same infection.</desc>
+<defs>
+<linearGradient id="ground" x2=".86" y2="1"><stop stop-color="#161725"/><stop offset="1" stop-color="#0c0c18"/></linearGradient>
+<radialGradient id="mist-iris"><stop stop-color="#4c5cbd" stop-opacity=".4"/><stop offset="1" stop-color="#4c5cbd" stop-opacity="0"/></radialGradient>
+<radialGradient id="mist-rose"><stop stop-color="#b8477a" stop-opacity=".4"/><stop offset="1" stop-color="#b8477a" stop-opacity="0"/></radialGradient>
+<linearGradient id="rose" x1=".15" x2=".76" y2=".94"><stop stop-color="#ffb1ca" stop-opacity=".6"/><stop offset="1" stop-color="#b8477a" stop-opacity=".24"/></linearGradient>
+<linearGradient id="iris" x1=".15" x2=".76" y2=".94"><stop stop-color="#a6baff" stop-opacity=".6"/><stop offset="1" stop-color="#4c5cbd" stop-opacity=".24"/></linearGradient>
+<g id="mouse"><path d="M-41 18Q-63 34 -78 18Q-91 2 -76 -4Q-66 -8 -66 3" fill="none" stroke="#ffb1ca" stroke-width="2.4"/><path d="M-38 21L-40 30H-23L-26 20M19 17L21 29H35L28 14" fill="url(#rose)" stroke="#ffb1ca" stroke-width="1.8"/><path d="M-49 10Q-46 -21 -20 -26C-10 -31 8 -25 22 -23Q36 -26 46 -13L64 3Q64 8 42 12Q29 24 13 22L-23 26Q-50 27 -49 10Z" fill="url(#iris)" stroke="#a6baff" stroke-width="2.1"/><path d="M21 -15C4 -16 7 -38 22 -39Q38 -39 34 -22" fill="#624262" stroke="#ffb1ca" stroke-width="2.1"/><path d="M20 -21C11 -26 18 -38 27 -32M-31 23Q-12 15 -23 1M51 7L66 13M53 6L70 8" fill="none" stroke="#ffb1ca" stroke-width="1.45"/><circle cx="41" cy="-7" r="3" fill="#131320"/><circle cx="42" cy="-8" r="1.25" fill="#f5eff8"/><circle cx="63" cy="3" r="2.7" fill="#ffb1ca"/></g>
+<g id="seed-teal"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#8de6de"/><path d="M-3 -1L2 -1" fill="none" stroke="#f5eff8" stroke-width="0.9" opacity="0.55"/></g>
+<g id="seed-rose"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#ffb1ca"/><path d="M-3 -1L2 -1" fill="none" stroke="#f5eff8" stroke-width="0.9" opacity="0.55"/></g>
+<g id="seed-amber"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#ffda9d"/><path d="M-3 -1L2 -1" fill="none" stroke="#f5eff8" stroke-width="0.9" opacity="0.55"/></g>
+</defs>
+<rect width="336" height="216" fill="url(#ground)"/>
+<text x="168" y="28" text-anchor="middle" fill="#f5eff8" font-size="17" font-weight="600">Same infection</text>
+<path d="M168 50L168 190" fill="none" stroke="#8e90aa" stroke-width="1" opacity="0.28"/><ellipse cx="86" cy="95" rx="84" ry="84" stroke="none" stroke-width="0" fill="url(#mist-iris)" opacity="0.8"/><ellipse cx="250" cy="92" rx="92" ry="92" stroke="none" stroke-width="0" fill="url(#mist-rose)" opacity="0.8"/><use href="#mouse" transform="translate(92 87) scale(0.89)"/><use href="#mouse" transform="translate(258 87) scale(0.89)"/><ellipse cx="76" cy="111" rx="44.800000000000004" ry="44.800000000000004" stroke="none" stroke-width="0" fill="url(#mist-iris)" opacity="0.8"/><ellipse cx="76" cy="111" rx="28" ry="28" stroke="#a6baff" stroke-width="1.55" fill="#191b2e"/><g transform="translate(76 111) scale(0.83)"><use href="#seed-teal" transform="translate(-16 -6) rotate(32)"/><use href="#seed-teal" transform="translate(3 -11) rotate(-22)"/><use href="#seed-teal" transform="translate(-2 4) rotate(63)"/><use href="#seed-teal" transform="translate(15 8) rotate(22)"/><use href="#seed-teal" transform="translate(-15 11) rotate(-14)"/><use href="#seed-teal" transform="translate(19 -7) rotate(74)"/></g>
+<use href="#seed-rose" transform="translate(66 108) rotate(20) scale(0.9)"/><use href="#seed-amber" transform="translate(88 108) rotate(-18) scale(0.8)"/><g transform="translate(241 111)"><g transform="translate(0 0)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(24)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(48)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(72)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(96)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(120)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(144)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(168)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(192)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(216)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(240)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(264)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(288)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(312)"><path d="M0 -34L0 -38" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+<g transform="translate(0 0) rotate(336)"><path d="M0 -34L0 -44" fill="none" stroke="#ffb1ca" stroke-width="2.3"/></g>
+</g>
+<ellipse cx="241" cy="111" rx="44.800000000000004" ry="44.800000000000004" stroke="none" stroke-width="0" fill="url(#mist-rose)" opacity="0.8"/><ellipse cx="241" cy="111" rx="28" ry="28" stroke="#ffb1ca" stroke-width="1.55" fill="#191b2e"/><g transform="translate(241 111) scale(0.83)"><use href="#seed-rose" transform="translate(-16 -6) rotate(32)"/><use href="#seed-rose" transform="translate(3 -11) rotate(-22)"/><use href="#seed-rose" transform="translate(-2 4) rotate(63)"/><use href="#seed-rose" transform="translate(15 8) rotate(22)"/><use href="#seed-rose" transform="translate(-15 11) rotate(-14)"/><use href="#seed-rose" transform="translate(19 -7) rotate(74)"/></g>
+<use href="#seed-teal" transform="translate(231 108) rotate(20) scale(0.85)"/><use href="#seed-amber" transform="translate(253 108) rotate(-19) scale(0.8)"/><text x="84" y="172" text-anchor="middle" fill="#a6baff" font-size="16" font-weight="500">Milder</text>
+<text x="84" y="190" text-anchor="middle" fill="#a6baff" font-size="16" font-weight="500">inflammation</text>
+<text x="251" y="172" text-anchor="middle" fill="#ffb1ca" font-size="16" font-weight="600">Severe</text>
+<text x="251" y="190" text-anchor="middle" fill="#ffb1ca" font-size="16" font-weight="600">inflammation</text>
+
+</svg>

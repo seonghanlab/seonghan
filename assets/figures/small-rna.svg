@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 216" role="img" aria-labelledby="title desc" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica Neue, Arial, sans-serif">
+<title id="title">Can a plant send a message to bacteria?</title>
+<desc id="desc">Short RNA molecules move from a plant to bacteria and can change which genes are active.</desc>
+<defs>
+<linearGradient id="ground" x2=".86" y2="1"><stop stop-color="#161725"/><stop offset="1" stop-color="#0c0c18"/></linearGradient>
+<radialGradient id="mist-teal"><stop stop-color="#237a85" stop-opacity=".4"/><stop offset="1" stop-color="#237a85" stop-opacity="0"/></radialGradient>
+<linearGradient id="teal" x1=".15" x2=".76" y2=".94"><stop stop-color="#8de6de" stop-opacity=".6"/><stop offset="1" stop-color="#237a85" stop-opacity=".24"/></linearGradient>
+<g id="leaf"><path d="M0 0Q-2 -22 13 -29T42 -43Q47 -2 0 0Z" fill="url(#teal)" stroke="#8de6de" stroke-width="1.55"/><path d="M0 0L36 -36M11 -11L12 -23M17 -17L29 -18M23 -23L24 -31" fill="none" stroke="#8de6de" stroke-width="1.25" opacity="0.84"/></g>
+<g id="sprout"><path d="M0 2Q-22 5 -30 42M-4 9L-18 13 -26 24M-20 19L-32 21M-10 6L-28 5M-4 3Q-16 18 -10 39L-13 51M-12 25L-21 35M-12 32L-5 41M1 1Q-3 19 4 36L1 56M-1 14L-7 23M4 27L13 40M2 2Q14 15 15 25L26 50M14 20L22 24M19 34L16 45M3 2Q26 8 32 34M17 9L28 11 37 18M27 21L37 25" fill="none" stroke="#ffda9d" stroke-width="1.55" opacity="0.88"/><path d="M0 5Q4 -26 -3 -65M1 -15L-14 -28M1 -32L11 -40M-2 -53L-6 -60" fill="none" stroke="#8de6de" stroke-width="2.6"/><use href="#leaf" transform="translate(-13 -27) rotate(1) scale(-0.82 0.82)"/><use href="#leaf" transform="translate(10 -39) rotate(8) scale(0.76)"/><use href="#leaf" transform="translate(-4 -55) rotate(17) scale(-0.58 0.58)"/><use href="#leaf" transform="translate(4 -8) rotate(16) scale(0.67)"/></g>
+<radialGradient id="mist-iris"><stop stop-color="#4c5cbd" stop-opacity=".4"/><stop offset="1" stop-color="#4c5cbd" stop-opacity="0"/></radialGradient>
+<linearGradient id="iris" x1=".15" x2=".76" y2=".94"><stop stop-color="#a6baff" stop-opacity=".6"/><stop offset="1" stop-color="#4c5cbd" stop-opacity=".24"/></linearGradient>
+<g id="rod-iris"><rect x="-24" y="-11" width="48" height="22" rx="11" stroke="#a6baff" stroke-width="1.7" fill="url(#iris)"/><path d="M-19 -4Q-17 -8 -12 -8L6 -8" fill="none" stroke="#a6baff" stroke-width="1.1" opacity="0.78"/><path d="M-12 2Q-7 -5 -3 0T7 1T13 -1" fill="none" stroke="#a6baff" stroke-width="1.6" opacity="0.78"/><circle cx="-16" cy="-1" r="1.8" fill="#a6baff"/><circle cx="17" cy="2" r="1.7" fill="#a6baff"/><circle cx="-7" cy="5" r="1.3" fill="#a6baff"/><circle cx="6" cy="-5" r="1" fill="#a6baff"/></g>
+<g id="seed-teal"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#8de6de"/><path d="M-3 -1L2 -1" fill="none" stroke="#f5eff8" stroke-width="0.9" opacity="0.55"/></g>
+<g id="seed-rose"><rect x="-6.5" y="-3" width="13" height="6" rx="3" fill="#ffb1ca"/><path d="M-3 -1L2 -1" fill="none" stroke="#f5eff8" stroke-width="0.9" opacity="0.55"/></g>
+</defs>
+<rect width="336" height="216" fill="url(#ground)"/>
+<ellipse cx="65" cy="102" rx="85" ry="85" stroke="none" stroke-width="0" fill="url(#mist-teal)" opacity="0.8"/><use href="#sprout" transform="translate(66 121) scale(0.96)"/><text x="61" y="194" text-anchor="middle" fill="#8de6de" font-size="16" font-weight="600">Plant</text>
+<text x="173" y="42" text-anchor="middle" fill="#ffda9d" font-size="17" font-weight="600">Small RNA</text>
+<g transform="translate(148 82) rotate(19) scale(0.8)"><path d="M-25 4C-16 -13 -5 -7 2 1S16 13 25 -4" fill="none" stroke="#ffda9d" stroke-width="2.8"/><path d="M-21 -1L-26 -6M-15 -6L-17 -12M-8 -6L-5 -12M-2 -3L2 -8M4 3L9 -2M11 7L13 1M18 6L15 0M24 0L19 -4" fill="none" stroke="#ffda9d" stroke-width="1.65"/></g>
+<g transform="translate(185 109) rotate(19) scale(0.72)"><path d="M-25 4C-16 -13 -5 -7 2 1S16 13 25 -4" fill="none" stroke="#ffda9d" stroke-width="2.8"/><path d="M-21 -1L-26 -6M-15 -6L-17 -12M-8 -6L-5 -12M-2 -3L2 -8M4 3L9 -2M11 7L13 1M18 6L15 0M24 0L19 -4" fill="none" stroke="#ffda9d" stroke-width="1.65"/></g>
+<path d="M112 111Q158 143 214 133" fill="none" stroke="#ffda9d" stroke-width="1.65"/><g transform="translate(214 133) rotate(-9)"><path d="M-6 -4.800000000000001L0 0 -6 4.800000000000001" fill="none" stroke="#ffda9d" stroke-width="1.65"/></g>
+<ellipse cx="270" cy="109" rx="81" ry="81" stroke="none" stroke-width="0" fill="url(#mist-iris)" opacity="0.8"/><use href="#rod-iris" transform="translate(269 103) rotate(-30) scale(1.95)"/><g transform="translate(273 107) rotate(-27) scale(0.8)"><path d="M-25 4C-16 -13 -5 -7 2 1S16 13 25 -4" fill="none" stroke="#ffda9d" stroke-width="2.8"/><path d="M-21 -1L-26 -6M-15 -6L-17 -12M-8 -6L-5 -12M-2 -3L2 -8M4 3L9 -2M11 7L13 1M18 6L15 0M24 0L19 -4" fill="none" stroke="#ffda9d" stroke-width="1.65"/></g>
+<use href="#seed-teal" transform="translate(249 154) rotate(14) scale(1.26)"/><use href="#seed-rose" transform="translate(298 140) rotate(-22) scale(1.2)"/><text x="261" y="177" text-anchor="middle" fill="#a6baff" font-size="16" font-weight="600">Bacterial</text>
+<text x="261" y="195" text-anchor="middle" fill="#a6baff" font-size="16" font-weight="600">gene activity</text>
+
+</svg>
