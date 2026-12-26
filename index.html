@@ -1,576 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seonghan Jang | Host–microbe interactions</title>
-<meta name="description" content="Seonghan Jang studies microbial symbiosis, immunity and disease across mammals, insects and plants at KRIBB in Daejeon, Korea.">
-<meta property="og:type" content="website"><meta property="og:title" content="Seonghan Jang | Host–microbe interactions">
-<meta property="og:description" content="Research on symbiosis, host immunity and the microbiome.">
-<meta property="og:url" content="https://seonghan.org/"><meta property="og:image" content="https://seonghan.org/assets/share.jpg">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg?v=sj"><link rel="canonical" href="https://seonghan.org/">
-<style>
-  :root {
-    --bg: #1a1c20;
-    --bg-soft: #24262c;
-    --text: #eef1f4;
-    --muted: #b7bcc6;
-    --gold: #e0b66f;
-    --gold-bright: #f0cf8f;
-    --gold-soft: rgba(224,182,111,0.14);
-    --border: #393c44;
-    --maxw: 100%;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    color: var(--text); background: var(--bg); line-height: 1.7; font-size: 18.5px;
-  }
-  a { color: var(--gold); text-decoration: none; transition: color .15s; }
-  a:hover { color: var(--gold-bright); text-decoration: underline; }
-
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(20,30,52,0.93); backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(224,182,111,0.40);
-  }
-  nav {
-    max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center;
-    justify-content: space-between; padding: 14px 5%; flex-wrap: wrap; gap: 8px;
-  }
-  nav .brand { font-weight: 700; font-size: 18px; color: var(--gold); letter-spacing: .3px; cursor: pointer; }
-  nav ul { list-style: none; display: flex; gap: 22px; }
-  nav ul a {
-    color: var(--muted); font-size: 16.5px; font-weight: 500;
-    padding-bottom: 2px; border-bottom: 2px solid transparent;
-  }
-  nav ul a:hover, nav ul a.active { color: var(--gold); border-bottom-color: var(--gold); text-decoration: none; }
-
-  main { max-width: var(--maxw); margin: 0 auto; padding: 0 5%; }
-  section { padding: 56px 0 40px; scroll-margin-top: 70px; display: none; }
-  section.active-section { display: block; }
-  h1 { font-size: 36px; line-height: 1.2; margin-bottom: 10px; color: #fff; }
-  h2 { font-size: 28px; letter-spacing: .5px; color: var(--gold); margin-bottom: 22px; font-weight: 700; }
-  h3 { font-size: 21px; margin-bottom: 6px; color: var(--gold-bright); }
-  /* Section sub-headings (Education, Appointments, Grants, Awards…) */
-  #about h3, #publications h3 {
-    color: #ffd98a; font-size: 22px;
-    display: inline-block; padding-bottom: 4px;
-    border-bottom: 2px solid var(--gold);
-    margin-bottom: 14px;
-  }
-  p { margin-bottom: 14px; }
-  .muted { color: var(--muted); }
-
-  /* Home background image with dark overlay for readability */
-  #home {
-    position: relative;
-  }
-  #home::before {
-    content: "";
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: none center center / cover no-repeat;
-    opacity: 0.32;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .hero { display: flex; gap: 34px; align-items: center; flex-wrap: wrap; position: relative; z-index: 1; }
-  .hero .photo {
-    width: 168px; height: 168px; border-radius: 50%; object-fit: cover;
-    border: 2px solid var(--gold); flex-shrink: 0; background: var(--bg-soft);
-  }
-  .hero .photo-fallback {
-    width: 168px; height: 168px; border-radius: 50%; background: var(--bg-soft);
-    display: flex; align-items: center; justify-content: center; color: var(--muted);
-    font-size: 13px; text-align: center; border: 2px solid var(--gold); flex-shrink: 0;
-  }
-  .hero .intro { flex: 1; min-width: 260px; }
-  #home h1 { font-size: 48px; }
-  .hero .role { color: var(--gold); font-size: 23px; margin-bottom: 4px; font-weight: 500; }
-  .hero .affil { color: var(--muted); font-size: 19px; margin-bottom: 16px; }
-  #home .intro > p { font-size: 20px; }
-
-  .social { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
-  .social a {
-    display: inline-flex; align-items: center; gap: 7px; background: var(--gold-soft);
-    border: 1px solid var(--border); color: var(--text); font-size: 16px; font-weight: 500;
-    padding: 9px 16px; border-radius: 8px;
-  }
-  .social a:hover { border-color: var(--gold); color: var(--gold-bright); text-decoration: none; }
-  .social svg { width: 18px; height: 18px; flex-shrink: 0; }
-  .gold-fill { fill: var(--gold); }
-
-  .stats { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
-  .stat { }
-  .stat .num { font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; }
-  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
-
-  .research-item { margin-bottom: 26px; }
-  .tags { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag { background: var(--gold-soft); color: var(--gold-bright); font-size: 13px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--border); }
-
-  .entry { margin-bottom: 16px; }
-  .entry .deg { font-weight: 600; color: #fff; }
-  .entry .meta { color: var(--muted); font-size: 15px; }
-  .entry .inst { color: #6ee29a; font-weight: 700; }
-
-  .pub-search {
-    width: 100%; padding: 11px 14px; margin-bottom: 18px; background: var(--bg-soft);
-    border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 15px;
-  }
-  .pub-search::placeholder { color: var(--muted); }
-  .pub-search:focus { outline: none; border-color: var(--gold); }
-  #pubList { counter-reset: pubnum 35; }
-  .pub { padding: 13px 0; border-bottom: 1px dashed var(--border); }
-  #pubList .pub { counter-increment: pubnum -1; }
-  .pub:last-child { border-bottom: none; }
-  .pub .title { font-weight: 600; color: #fff; }
-  .pub .title a { color: #fff; text-decoration: none; transition: color .15s; }
-  .pub .title a:hover { color: var(--gold-bright); text-decoration: underline; }
-  #pubList .pub .title::before {
-    content: counter(pubnum) ". ";
-    color: var(--gold); font-weight: 700;
-  }
-  .pub .authors { color: var(--muted); font-size: 15px; }
-  .pub .authors strong {
-    color: #6ee29a; font-weight: 800;
-    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px;
-  }
-  .pub .venue { font-style: italic; color: var(--muted); font-size: 15px; }
-  .pub .star { color: var(--gold); font-size: 14px; }
-  a.star, .pub .title a.star { color: #e060b8; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  a.star:hover, .pub .title a.star:hover { color: #f47ccf; text-decoration: underline; }
-  a.news-badge, .pub .title a.news-badge { color: #4fc8d6; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  a.news-badge:hover, .pub .title a.news-badge:hover { color: #7adee9; text-decoration: underline; }
-  a.hanbitsa, .pub .title a.hanbitsa { color: #b79cff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  a.hanbitsa:hover, .pub .title a.hanbitsa:hover { color: #cdbcff; text-decoration: underline; }
-  a.kribb-badge, .pub .title a.kribb-badge { color: #f0913e; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  a.kribb-badge:hover, .pub .title a.kribb-badge:hover { color: #ffb066; text-decoration: underline; }
-  .pub .year-badge {
-    display: inline-block; background: var(--gold-soft); color: var(--gold-bright);
-    font-size: 13px; font-weight: 600; padding: 2px 9px; border-radius: 10px; margin-left: 6px;
-  }
-  .no-results { color: var(--muted); padding: 14px 0; display: none; }
-
-  .news-item { display: flex; gap: 18px; padding: 12px 0; border-bottom: 1px dashed var(--border); }
-  .news-item:last-child { border-bottom: none; }
-  .news-item .date { color: var(--gold); font-size: 14px; white-space: nowrap; min-width: 80px; font-weight: 500; }
-  .role-tag {
-    display: inline-block; background: var(--gold-soft); color: var(--gold-bright);
-    font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px;
-    margin-right: 7px; border: 1px solid var(--border); white-space: nowrap;
-  }
-  .talk-tag { color: #6ee29a; border-color: rgba(110,226,154,0.35); background: rgba(110,226,154,0.10); }
-  .award-tag { color: #e7a3c8; border-color: rgba(231,163,200,0.40); background: rgba(231,163,200,0.12); }
-
-  .award-item { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 15.5px; }
-  .award-item:last-child { border-bottom: none; }
-  .award-item .yr { color: var(--gold); font-weight: 600; margin-right: 8px; }
-
-  footer { max-width: var(--maxw); margin: 0 auto; padding: 30px 5% 50px; color: var(--muted); font-size: 14px; }
-
-  /* clickable news (with photo) */
-  .news-item.has-photo { cursor: pointer; }
-  .photo-badge {
-    display: inline-block; font-size: 15px; margin-left: 7px; white-space: nowrap;
-  }
-  .news-item.has-photo:hover span { color: var(--gold-bright); }
-
-  /* lightbox modal */
-  #lightbox {
-    display: none; position: fixed; inset: 0; z-index: 100;
-    background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
-    align-items: center; justify-content: center; padding: 24px;
-  }
-  #lightbox.open { display: flex; }
-  #lightbox .box {
-    background: var(--bg-soft); border: 1px solid var(--gold);
-    border-radius: 12px; max-width: 760px; width: 100%;
-    max-height: 90vh; overflow-y: auto; padding: 0;
-  }
-  #lightbox img { width: 100%; max-height: 60vh; object-fit: contain; border-radius: 12px 12px 0 0; background:#000; display:block; }
-  #lightbox .caption { padding: 18px 22px 24px; }
-  #lightbox .caption .lb-date { color: var(--gold); font-size: 14px; font-weight: 600; }
-  #lightbox .caption .lb-title { color: #fff; font-size: 19px; font-weight: 600; margin: 4px 0 8px; }
-  #lightbox .caption .lb-body { color: var(--muted); font-size: 16px; }
-  #lightbox .close {
-    position: absolute; top: 18px; right: 24px; color: #fff; font-size: 30px;
-    cursor: pointer; line-height: 1; background: none; border: none;
-  }
-  #lightbox .close:hover { color: var(--gold-bright); }
-
-  @media (max-width: 600px) {
-    nav { justify-content: center; }
-    h1 { font-size: 29px; }
-    .news-item { flex-direction: column; gap: 2px; }
-  }
-
-:root{--bg:#080b0e;--bg-soft:#10171c;--text:#edf2f4;--muted:#adb9c3;--gold:#74edcd;--gold-bright:#afffea;--border:#253036;--gold-soft:#122822;--maxw:1420px}
-body{font:17px/1.65 Arial,sans-serif}
-header{background:#080b0ef5;border-color:#ffffff17}
-nav,main,footer{padding-inline:7%}
-nav{height:82px;padding-block:0}
-nav .brand{display:flex;align-items:center;gap:12px;font-size:19px;color:white;letter-spacing:-.6px}
-nav ul{gap:34px}nav ul a{font-size:15px;padding-bottom:9px}
-#home{padding:0}#home:before{display:none}
-.hero{min-height:580px;padding:76px 0;display:block}
-.hero .intro{width:55%;position:relative}
-.art{position:absolute;right:-7%;width:58%;top:50%;transform:translateY(-50%);mask-image:radial-gradient(ellipse closest-side,black 69%,transparent);pointer-events:none}
-.kicker{font:600 11px Arial;letter-spacing:2.3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:13px}
-.kicker:before{content:'';width:30px;height:1px;background:currentColor}
-#home h1,h2{font:normal clamp(49px,5.8vw,86px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;margin:20px 0;color:white}
-h2{font-size:54px;margin:0 0 28px}
-h1 small{font-size:.39em;color:var(--gold);letter-spacing:-.025em;font-style:italic}
-#home .intro>p{font-size:18px;line-height:1.64;color:#c3cdd4;max-width:550px}
-.identity{display:flex;align-items:center;gap:15px;margin:26px 0 32px}
-.hero .photo{width:55px;height:55px;border:1px solid #ffffff45}
-.hero .affil{font-size:14px;margin:0;line-height:1.55}
-.affil strong{color:white;font-size:15px}
-.social a{background:transparent;border-radius:30px;font-size:14px;padding:11px 19px;border-color:#38454e;gap:10px}
-.social a:first-child{background:var(--gold);color:#071813;border-color:transparent;font-weight:bold}
-.gold-fill{fill:currentColor}
-.social a:after,.area:after{content:'↗';font-size:17px;margin-left:4px}
-.social a:hover{background:#c6ffef;color:#071813}
-.areas{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--border);padding:32px 0}
-.area{display:flex;align-items:center;gap:16px;color:white;justify-content:center;padding:0 6%;font-size:clamp(15px,1.38vw,20px);letter-spacing:-.4px}
-.area+.area{border-left:1px solid var(--border)}
-.area img{width:25%;height:80px;object-fit:contain}
-.area small{display:block;color:var(--gold);text-transform:uppercase;font-size:10px;letter-spacing:1.9px;font-weight:bold}
-.area:after{color:#91a7ad;margin-left:auto}
-.area:hover{text-decoration:none;color:var(--gold)}
-footer{font-size:12px;color:#92a1ab}
-#about h3,#publications h3{color:var(--gold);font-size:20px;border:0}
-#about,#news,#publications{max-width:990px;margin:auto}
-.pub,.news-item{padding:22px 0;border-bottom:1px solid var(--border)}
-.pub .venue{color:var(--gold)}
-@media(max-width:970px){
-nav,main,footer{padding-inline:5%}nav ul{gap:19px}.area{padding:0 3%;gap:9px}.area:after{display:none}.hero{min-height:0;padding:54px 0}
-}
-@media(max-width:750px){
-nav{height:auto;justify-content:center;padding-block:13px;gap:12px}nav ul{width:100%;justify-content:space-between;gap:0}nav ul a{font-size:clamp(11px,3.4vw,15px);padding:0 0 5px}
-.hero{padding:37px 0 32px}.hero .intro{width:100%}
-.art{width:100%;right:0;top:101px;transform:none;height:228px;object-fit:contain}
-#home h1{font-size:clamp(38px,10.9vw,66px);margin:14px 0 240px}
-#home .intro>p{font-size:16px}.kicker{font-size:9px}
-.identity{margin:20px 0 24px}.hero .affil{font-size:12px}.affil strong{font-size:13px}
-.social{gap:8px}.social a{font-size:13px;padding:9px 13px;gap:6px}
-.areas{display:block;padding:0}.area{padding:14px 0;justify-content:start;gap:20px;font-size:18px}.area img{height:58px;width:75px}.area+.area{border:0;border-top:1px solid var(--border)}.area:after{display:block}
-section{padding-top:34px}h2{font-size:42px}body{font-size:16px}
-}
-body{overflow-x:clip;font-family:Arial,'Liberation Sans',sans-serif}
-#home h1{font-family:Georgia,'Times New Roman','Liberation Serif',serif;white-space:nowrap;font-size:min(5.55vw,79px)}
-@media(max-width:750px){#home h1{font-size:min(10.6vw,63px)}}
-@media(min-width:751px) and (max-width:970px){.art{right:-5%}}
-.specimen{display:block;background-image:url(assets/home-topics.png);background-repeat:no-repeat;mix-blend-mode:screen;flex-shrink:0}
-.mouse{--tone:#82ccff;}.specimen.mouse{background-size:280% auto;background-position:0 50%;clip-path:polygon(0 0,100% 0,100% 90%,97% 100%,0 100%)}
-.bug{--tone:#72efd6;}.specimen.bug{background-size:300% auto;background-position:53.2% 46%;clip-path:polygon(0 0,100% 0,100% 27%,89% 34%,89% 100%,0 100%)}
-.plant{--tone:#a0ed82;}.specimen.plant{background-size:307% auto;background-position:100% 51%;clip-path:polygon(11% 0,100% 0,100% 100%,0 100%,0 38%,11% 29%)}
-.area .specimen{width:24%;aspect-ratio: .74}
-.area small{color:var(--tone)}
-#research{padding-top:clamp(38px,5vw,80px)}
-.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--border)}
-.lead h2{font-size:clamp(42px,4.5vw,66px);line-height:1.02;margin:18px 0 0}
-.lead h2 em{color:var(--gold);font-weight:400}
-.lead p{font-size:clamp(17px,1.4vw,21px);line-height:1.58;color:#c5cfd5;margin:0;text-wrap:pretty}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 48px}
-.trio article{min-width:0;display:flex;flex-direction:column;padding-inline:clamp(20px,2.6vw,40px)}
-.trio article:first-child{padding-left:0}
-.trio article:last-child{padding-right:0}
-.trio article+article{border-left:1px solid var(--border)}
-.trio .specimen{height:clamp(200px,18vw,292px);margin:0 auto 22px;aspect-ratio:.73}
-.trio .mouse.specimen{aspect-ratio:1.16}
-.eyebrow{color:var(--tone);text-transform:uppercase;letter-spacing:2px;font:600 11px Arial;letter-spacing:2px}
-.trio h3{font:400 clamp(25px,2.12vw,34px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.036em;color:white;margin:14px 0 18px;min-height:2.32em;text-wrap:balance}
-.trio p{font-size:16px;line-height:1.65;color:#b9c5cd;margin-bottom:26px;text-wrap:pretty}
-.trio a{margin-top:auto;border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--tone);font-size:14px}
-.trio a b{font-size:20px;font-weight:400}
-.methods{border-block:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:22px;padding:25px 0}
-.methods p{margin:0;font-size:15px;color:#b9c5cd}
-.methods .kicker{flex-shrink:0}
-@media(max-width:1050px){.trio h3{min-height:3.48em}.trio p{font-size:15px}.trio .mouse.specimen{width:100%;background-size:280% auto}}
-@media(max-width:840px){
-.lead,.trio,.methods{display:block}.lead p,.methods p{margin-top:20px}.lead{padding-bottom:25px}.trio{margin:0}
-.trio article{padding:30px 0 32px;display:grid;grid-template-columns:30% 1fr;gap:0 5%;align-content:center}
-.trio article+article{border-left:0;border-top:1px solid var(--border)}
-.trio .specimen,.trio .mouse.specimen{grid-row:1/5;width:100%;height:auto;margin:auto}
-.trio h3{min-height:0;font-size:30px}
-}
-@media(max-width:580px){
-.trio article{display:flex}.trio .specimen,.trio .mouse.specimen{height:216px;width:auto;margin:0 auto 18px}
-.trio h3{font-size:29px;margin:12px 0}.trio p{font-size:16px;margin-bottom:18px}
-.area .specimen{height:76px;width:64px}.area .mouse.specimen{height:62px}
-}
-.trio article{scroll-margin-top:103px}.trio article,.area{background-color:var(--bg)}.trio .specimen{flex-shrink:0}/*Copyright 2013 The Carlito Project Authors (https://github.com/googlefonts/carlito), with Reserved Font Name "Carlito"
-
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-*/
-@font-face{font-family:Humanist;src:url(assets/carlito-regular.woff);font-weight:400;font-style:normal}
-@font-face{font-family:Humanist;src:url(assets/carlito-italic.woff);font-weight:400;font-style:italic}
-@font-face{font-family:Humanist;src:url(assets/carlito-bold.woff);font-weight:700;font-style:normal}
-@font-face{font-family:Humanist;src:url(assets/carlito-bold-italic.woff);font-weight:700;font-style:italic}
-
-
-:is(#research,#about,#publications,#news),:is(#research,#about,#publications,#news) *{font-family:Corbel,Humanist,sans-serif!important}
-#research{padding-top:48px}
-.lead h2{letter-spacing:-.042em;font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:400;margin-top:13px}
-.lead h2 em{font-style:normal}
-.lead p{font-size:clamp(18px,1.5vw,22px);line-height:1.45}
-.lead{padding-bottom:32px}
-.trio{margin:30px 0 40px}
-.trio article{--tone:#84e8cf;background:var(--bg)}
-.trio .mouse{--tone:#92d5fc}
-.trio .plant{--tone:#ace4ab}
-#research .specimen{background-image:url(assets/research.png);width:min(100%,218px);height:auto;aspect-ratio:1;clip-path:none;background-size:300% auto;margin:0 auto 25px;background-position:52.1% 49%;mix-blend-mode:screen}
-#research .specimen.mouse{background-position:1.9% 51%}
-#research .specimen.plant{background-position:100% 50%}
-.trio h3{font-weight:400;font-size:clamp(27px,2.3vw,35px);line-height:1.1;letter-spacing:-.028em;min-height:2.2em;margin:14px 0}
-.trio p{font-size:17px;line-height:1.52;color:#bcc7d0}
-.trio a{font-size:16px;line-height:1.32;padding-top:14px}
-.trio a small{display:block;font-size:12px;color:#a4b2bf;margin-bottom:4px;letter-spacing:.04em}
-.eyebrow{font-size:12px}
-.methods p{font-size:16px}
-@media(max-width:840px){#research .specimen{margin:auto}.trio h3{min-height:0}.trio{margin:0}}
-@media(max-width:580px){#research{padding-top:32px}#research .specimen{width:174px;margin:0 auto 20px}.trio h3{font-size:29px}.trio article{padding:24px 0}.trio p{margin-bottom:16px}}
-#research .specimen.bug{background:center/contain no-repeat url(assets/riptortus.png)}html{scroll-behavior:auto}
-nav{gap:18px;padding-inline:5%;max-width:1380px}
-nav ul{gap:clamp(14px,2vw,32px)}
-nav .brand{white-space:nowrap}
-.lang{display:flex;gap:12px;align-items:center;font-size:13px}
-.lang a{color:#abbac5;padding-block:9px}
-.lang [aria-current]{color:var(--gold);font-weight:bold}
-#contact,button,input,select,summary{font-family:Corbel,Humanist,Arial,sans-serif;color:inherit}
-button,summary,select{cursor:pointer}
-button,select,.pub-search{background:#10171b;border:1px solid #324047;border-radius:9px;font-size:16px;padding:10px 12px}
-button:hover,select:hover,summary:hover{color:var(--gold)}
-button[aria-pressed=true]{background:var(--gold);color:#081511;border-color:var(--gold);font-weight:bold}
-button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-nav a[aria-current]{color:var(--gold)}
-#about,#publications,#news,#contact{max-width:1020px;margin:auto}
-details{border-top:1px solid var(--border);padding:0 0 4px}
-summary{font-size:22px;list-style:none;padding:18px 0;color:#e8f3ef;display:flex;align-items:center;gap:14px;line-height:1.3}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';margin-left:auto;color:var(--gold)}
-details[open]>summary:after{content:'−'}
-summary small,.subtle{font-size:15px;color:var(--muted);font-weight:400}
-#about>p{max-width:840px;font-size:18px;color:#c8d3db}
-#about details:first-of-type{margin-top:34px}
-#about details[open]{padding-bottom:24px}
-#about .entry{margin:0 0 0 7px;padding:4px 0 24px 25px;border-left:1px solid #334748;position:relative}
-#about .entry:before{content:'';width:7px;height:7px;position:absolute;top:14px;left:-4px;border-radius:50%;background:var(--gold)}
-#about .entry:last-child{padding-bottom:6px}#about .deg,#about .yr{color:var(--gold)}
-#about .deg{display:inline-block;margin-right:7px}
-#about .award-item{margin-bottom:12px}
-#news details[open] summary{color:var(--gold)}
-#news .news-item{padding:14px 0}
-#news .role-tag{color:#aedcd0;background:#132824;border:0;font-size:13px}
-#contact .social{margin-top:32px}
-#contact p{font-size:19px;max-width:600px;color:#bdcbd2}
-#contact .addr{background:none;border:0;padding:0;font:inherit;color:var(--gold);cursor:pointer;display:inline-block;font-size:clamp(22px,4.5vw,50px);letter-spacing:-.03em;border-bottom:1px solid #45675e;margin:10px 0 28px}
-#contact h2{margin-top:18px}
-#publications h2{margin-bottom:16px}
-.switch,.filters{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-.switch button{border-radius:30px;padding-inline:19px}
-.filters{display:grid;grid-template-columns:repeat(5,1fr)}
-.filters>*{width:100%;min-width:0}
-#pubSearch{grid-column:1/-1;color:white;max-width:none;margin:0;background:#0f161a}
-.status{display:flex;justify-content:space-between;align-items:center;margin:18px 0;gap:14px}
-.status button{color:var(--gold);padding:2px 8px;border:0;background:none}
-#pubList .pub .title:before{content:none}
-#pubList .pub{padding:26px 0;border-top:1px solid var(--border);border-bottom:0;scroll-margin-top:115px}
-.pub .title{font-size:20px;line-height:1.3;margin:8px 0}
-.pub .authors,.pub .venue{margin:3px 0;line-height:1.48;font-size:16px}
-.pub .authors strong{color:#effefa;text-decoration-color:var(--gold);text-underline-offset:3px}
-.pub .venue{color:#9ae2cf;font-style:normal}
-.pub .paperMeta{font-size:14px;letter-spacing:.02em;color:#9db5be}
-.links{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:13px}
-.pub .links a,.links span.star{font-size:13px;color:#c4dadd;border:1px solid #314148;border-radius:20px;padding:3px 10px;font-weight:400}
-.links a:hover{border-color:var(--gold);color:white}
-.pub .links a:first-child{color:var(--gold)}
-.note{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:22px;margin:15px 0 12px;color:#cfdbdf;font-size:16px;line-height:1.48}
-.note svg{width:100%;color:#85e3cf}
-
-#pubList .pub{padding:30px 0}
-#pubList .title{font-size:23px}
-.discoveries{padding:48px 0 8px}
-.discoveries h3{font-size:30px;color:white;font-weight:400;letter-spacing:-.6px;margin:14px 0 24px}
-.find{display:grid;grid-template-columns:165px 1fr 235px;gap:22px;align-items:baseline;padding:19px 0;border-top:1px solid var(--border);color:#cbd5dc;font-size:17px}
-.find small{color:var(--gold);font-size:14px}
-.find a{text-align:right;font-size:15px}
-.trio article{scroll-margin-top:115px}
-@media(min-width:841px){.trio h3{min-height:3.3em}}
-@media(max-width:1050px){nav{height:auto;padding:12px 5%;justify-content:space-between;gap:5px}nav ul{order:3;width:100%;justify-content:space-between;gap:0}nav ul a{font-size:clamp(11px,3.1vw,15px);padding-bottom:5px}.find{grid-template-columns:120px 1fr}.find a{grid-column:2;text-align:left}.filters{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:620px){nav .brand{font-size:16px;gap:6px}nav .brand svg{width:25px}.lang{font-size:12px;gap:9px}#home .social{gap:6px}#home .social a{font-size:13px;padding:8px 10px;gap:5px}#home .social a:after{display:none}.find{display:flex;flex-direction:column;gap:6px}.filters{grid-template-columns:repeat(2,1fr)}.filters>*:last-child{grid-column:1/-1}select{padding:8px;font-size:15px}.switch button{font-size:15px;padding:9px 12px}.note{display:block}.note svg{width:110px;display:block;margin:6px 0 10px}.pub .title,#pubList .title{font-size:19px}.status{margin:8px 0}.trio h3{min-height:0}#contact .addr{font-size:clamp(20px,6.5vw,30px)}}
-:lang(ko) body,:lang(ja) body{line-break:strict}
-html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
-html:not([lang=en]) .intro>p,html:not([lang=en]) .trio p,html:not([lang=en]) .find{font-size:16px;line-height:1.75}
-html:not([lang=en]) .trio h3{font-size:clamp(22px,2vw,30px);line-height:1.35}
-html:not([lang=en]) .lead h2{font-size:clamp(34px,3.8vw,56px);line-height:1.2}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-#noResults:not([hidden]){display:block} [hidden]{display:none!important}
-nav .brand:hover{text-decoration:none}
- @media(min-width:1051px) and (max-width:1180px){nav ul{gap:14px}nav{padding-inline:4%}}
- @media(min-width:841px){html:not([lang=en]) .trio h3{min-height:4.05em}}
- html[lang=ja] .kicker,html[lang=ko] .kicker{letter-spacing:1.1px}
- html:not([lang=en]) #home .intro>p{font-size:17px}
- .lang a{display:inline-block}
- #publications .note svg{min-width:0}
- html:not([lang=en]) #about .entry .deg{display:block}
- @media(max-width:620px){.lang{gap:10px}html:not([lang=en]) .area{font-size:16px}html:not([lang=en]) .trio p{font-size:16px}html:not([lang=en]) #home .intro>p{font-size:15px}}
- nav .brand{text-decoration:none}#contact h2{font-family:Corbel,Humanist,sans-serif;font-size:clamp(28px,6.7vw,50px);letter-spacing:-.035em} #contact p{font-size:clamp(16px,2.5vw,19px)} .status{flex-wrap:wrap} .trio article:target .eyebrow{color:white} 
-#pubList .note{display:grid;grid-template-columns:clamp(182px,22vw,256px) 1fr;gap:clamp(18px,2.3vw,32px);margin:18px 0 20px;line-height:1.58;font-size:17px;align-items:center;color:#d3dfdf}
-.plate{display:block;width:100%;height:auto;aspect-ratio:512/380;object-fit:contain;border-radius:14px;background:#070b0e}
-#pubList .pub .title,.talkTitle,.pub .authors,.news-item [lang=en]{word-break:normal;overflow-wrap:anywhere;text-wrap:pretty}
-#pubList .note span{min-width:0;text-wrap:pretty}
-html:not([lang=en]) #pubList .note{font-size:16px;line-height:1.8}
-.talkTitle{font-size:17px;line-height:1.42;color:#edf5f8;display:block}
-.talkVenue{display:block;color:#aebfc9;font-size:14px;line-height:1.55;margin:6px 0 2px}
-#about .award-item:has(.talkTitle){display:grid;grid-template-columns:52px 1fr;row-gap:0}
-#about .talkVenue{grid-column:2}
-.news-item>span:last-child{min-width:0}
-@media(max-width:620px){
-#pubList .note{grid-template-columns:1fr;gap:13px;font-size:16px;margin:16px 0}
-.plate{width:min(100%,288px);justify-self:center}
-#about .award-item:has(.talkTitle){display:block}
-#about .talkTitle{margin-top:4px}
-}
-
-#home .area .specimen{width:clamp(64px,6vw,94px);height:auto;aspect-ratio:1;clip-path:none;background:url(assets/research.png) 1.9% 51%/300% auto no-repeat;filter:brightness(1.45)}
-#home .area .specimen.plant{background-position:100% 50%}
-#home .area .specimen.bug{background:center/contain no-repeat url(assets/riptortus.png)}
-
-nav .brand{gap:9px;letter-spacing:-.035em}
-nav .brand svg{width:36px;height:36px}
-#home .social a:after{content:none}
-#home .social a{min-height:44px;justify-content:center}
-#home .social a[href="#contact"] svg{width:17px;height:17px}
-#home .area:after{content:"";width:7px;height:7px;flex:none;border:solid #82959b;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 3px 0 auto}
-#home .area:is(:hover,:focus-visible):after{border-color:var(--tone);transform:translateX(3px) rotate(45deg)}
-@media(prefers-reduced-motion:no-preference){#home .area:after{transition:transform .18s ease,border-color .18s ease}}
-@media(max-width:620px){nav .brand{gap:7px}nav .brand svg{width:28px;height:28px}#home .social a{min-height:40px}}
-@media(max-width:370px){#home .social a{padding:7px 8px;font-size:12px}#home .social a[href="#contact"] svg{display:none}}
-</style>
-<link rel="alternate" hreflang="en" href="https://seonghan.org/"><link rel="alternate" hreflang="ja" href="https://seonghan.org/ja.html"><link rel="alternate" hreflang="ko" href="https://seonghan.org/ko.html"><link rel="alternate" hreflang="x-default" href="https://seonghan.org/"></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090e">
+  <title>Seonghan Jang | Host–microbe interactions</title>
+  <meta name="description" content="Seonghan Jang studies microbial symbiosis, immunity and disease across mammals, insects and plants at KRIBB in Daejeon, Korea.">
+  <link rel="canonical" href="https://seonghan.org/">
+  <link rel="icon" href="assets/mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seonghan Jang | Host–microbe interactions">
+  <meta property="og:description" content="Research on symbiosis, host immunity and the microbiome.">
+  <meta property="og:url" content="https://seonghan.org/">
+  <meta property="og:image" content="https://seonghan.org/assets/gut-micrograph.webp">
+  <meta property="og:image:alt" content="Fluorescence micrograph of insect gut tissue">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
 <body>
+  <picture class="micrograph">
+    <source type="image/avif" srcset="assets/gut-micrograph.avif">
+    <img src="assets/gut-micrograph.webp" width="1440" height="1440" alt="" fetchpriority="high">
+  </picture>
+  <header id="home">
+    <div class="cover">
+      <div class="title-block">
+        <h1>Host–microbe<br>interactions</h1>
+        <p>By <a href="#about">Seonghan Jang, Ph.D.</a></p>
+      </div>
+      <nav aria-label="Main">
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <footer>© <span id="year">2026</span> Seonghan Jang. All rights reserved.</footer>
+  </header>
 
-<header>
-  <nav>
-    <a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 40 40"><g fill="none" stroke-linecap="round" stroke-width="3.6"><path stroke="#75ebcc" d="M22.5 8.7C18 4.9 6.5 5.1 6.5 12.3C6.5 19.9 22.1 15.8 22.1 23.2C22.1 30.6 10 31.2 4.6 26.1"/><path stroke="#edf9f7" d="M31.8 14.2V24C31.8 31.3 27 35 19.6 35"/></g><circle cx="31.8" cy="6.9" r="2.45" fill="#75ebcc"/></svg>Seonghan Jang</a>
-    <ul>
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#news">News</a></li>
-    <li><a href="#contact">Contact</a></li></ul>
-  <div class="lang" aria-label="Language"><a href="ko.html" lang="ko" hreflang="ko">한국어</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a></div></nav>
-</header>
+  <main>
+    <section id="news" class="panel" aria-labelledby="news-title" tabindex="-1">
+      <a class="close" href="#home" aria-label="Close News and return home"></a>
+      <h2 id="news-title">News</h2>
+      <details open><summary>2026 <small>12</small></summary>
+<div class="news-item"><span class="date">2026</span><span><span class="role-tag award-tag">Award</span>Received <strong>Second Prize</strong> in the Research Achievement Competition for Postdoctoral Researchers at Government-Funded Research Institutes, organized by the <strong>National Research Council of Science and Technology (NST)</strong>.</span></div>
+<div class="news-item"><span class="date">2026.10</span><span><span class="role-tag">First author</span> Our paper, “<a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a>,” was published in <strong>The ISME Journal</strong>.</span></div>
+<div class="news-item"><span class="date">2026.09</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Microbes as architects of host biology: from symbiosis to disease modulation,” at the Department of Medicinal and Life Sciences, <strong>Hanyang University ERICA</strong>, Korea.</span></div>
+<div class="news-item"><span class="date">2026.08</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “From symbiosis to disease: how microbes shape host physiology and immunity,” at the <strong>AIST Hokkaido Center</strong> (Yoshitomo Kikuchi Group), Japan.</span></div>
+<div class="news-item"><span class="date">2026.06</span><span><span class="role-tag talk-tag">Poster</span>Presented “A Trojan horse cheater in the insect gut” at the <strong>Korean Society for Microbiology and Biotechnology (KMB) Annual Meeting</strong>, Gyeongju, Korea.</span></div>
+<div class="news-item"><span class="date">2026.06</span><span><span class="role-tag talk-tag">Poster</span>Presented at <strong>ASM Microbe 2026</strong> on gut commensals driving sepsis lethality via early cytokine storms.</span></div>
+<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">Co-author</span> Our paper, “Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <em>Zophobas atratus</em>,” was published in <strong>Journal of Advanced Research</strong>.</span></div>
+<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">Co-author</span> Our paper, “Soil pH as an external filter shaping insect-microbe gut symbiosis,” was published in <strong>Microbiome</strong>. <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260507/pr20260507.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “A Trojan horse pathogen breaking through partner choice barriers in the insect gut,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>A. baumannii</em>-induced hyperinflammatory sepsis,” was published in <strong>Nature Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">↗ Press coverage</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB research highlight</a></span></div>
+<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “Digital twins for plant–microbe interactions: gap finding and filling,” was published in <strong>Plant Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></span></div>
+<div class="news-item"><span class="date">2026.02</span><span><span class="role-tag">Co-author</span> Our paper, “Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection,” was published in <strong>EBioMedicine</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">↗ Press coverage</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB research highlight</a></span></div>
+</details>
+<details><summary>2025 <small>6</small></summary>
+<div class="news-item"><span class="date">2025.12</span><span><span class="role-tag award-tag">Award</span>Received the <strong>Outstanding Researcher Award</strong>, Korea Research Institute of Bioscience and Biotechnology (KRIBB).</span></div>
+<div class="news-item"><span class="date">2025.12</span><span><span class="role-tag">Co-author</span> Our paper, “Dual functionality of <em>Peribacillus frigoritolerans</em> in methane mitigation and rice immunity,” was published in <strong>Plant Stress</strong>.</span></div>
+<div class="news-item"><span class="date">2025.10</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>2025 Annual Meeting of the Microbiological Society of Korea</strong> on a Trojan horse cheater in the insect gut.</span></div>
+<div class="news-item"><span class="date">2025.09</span><span><span class="role-tag">First author</span> Our paper, “Beyond reductionism — the emerging holistic paradigm in indirect control of pathogen infection,” was published in <strong>Frontiers in Microbiology</strong>.</span></div>
+<div class="news-item"><span class="date">2025.07</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Rhizosphere <em>Burkholderia</em> enriching methanotrophs to reduce methane emissions” at the <strong>20th International Congress of the ISMPMI</strong>, receiving a <em>Travel Award</em>.</span></div>
+<div class="news-item"><span class="date">2025.04</span><span><span class="role-tag">First author</span> Our paper, “A new role for an old actor — plant small RNAs orchestrate the phytobiome,” was published in <strong>ISME Communications</strong>.</span></div>
+</details>
+<details><summary>2024 <small>12</small></summary>
+<div class="news-item"><span class="date">2024.11</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the Early-Career Scientist Seminar, School of Biological Sciences, <strong>Seoul National University</strong>, Korea.</span></div>
+<div class="news-item"><span class="date">2024.10</span><span><span class="role-tag">Co-author</span> Our paper, “Enzymatic oxidation of polyethylene by <em>Galleria mellonella</em> intestinal cytochrome P450s,” was published in <strong>Journal of Hazardous Materials</strong>.</span></div>
+<div class="news-item"><span class="date">2024.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the School of Biological Sciences, <strong>Seoul National University</strong>, Korea.</span></div>
+<div class="news-item"><span class="date">2024.09</span><span><span class="role-tag">First author</span> Our paper, “Novel weapon-aided plant protection in the underground battlefield,” was published in <strong>Plant Signaling &amp; Behavior</strong>.</span></div>
+<div class="news-item"><span class="date">2024.09</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>14th Asian Symposium on Microbial Ecology</strong>, Cheongju, Korea, on rhizosphere <em>Burkholderia</em> and methane mitigation.</span></div>
+<div class="news-item"><span class="date">2024.08</span><span><span class="role-tag">Co-first author</span> Our paper, “Plant-induced bacterial gene silencing — a novel control method for bacterial wilt disease,” was published in <strong>Frontiers in Plant Science</strong>.</span></div>
+<div class="news-item"><span class="date">2024.08</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>27th International Congress of Entomology (ICE 2024)</strong>, Kyoto, Japan, on ingested soil bacteria priming systemic immunity.</span></div>
+<div class="news-item"><span class="date">2024.07</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>39th Annual Meeting of the ISCE</strong>, Prague, Czechia, on ingested soil bacteria priming systemic immunity.</span></div>
+<div class="news-item"><span class="date">2024.06</span><span><span class="role-tag">Co-author</span> Our paper, “Hundreds of antimicrobial peptides create a selective barrier for insect gut symbionts,” was published in <strong>PNAS</strong>.</span></div>
+<div class="news-item"><span class="date">2024.05</span><span>Started as a <strong>Sejong Science Fellow</strong> (Principal Investigator) at the Infectious Disease Research Center, KRIBB.</span></div>
+<div class="news-item"><span class="date">2024.03</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect — selected as a <strong>highlight</strong> and featured in a commentary,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2024.02</span><span><span class="role-tag">Co-first author</span> Our paper, “Is plant acoustic communication fact or fiction?,” was published in <strong>New Phytologist</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></span></div>
+</details>
+<details><summary>2023 <small>8</small></summary>
+<div class="news-item"><span class="date">2023.10</span><span><span class="role-tag">First author</span> Our paper, “History of a model plant growth-promoting rhizobacterium, <em>Bacillus velezensis</em> GB03,” was published in <strong>Frontiers in Plant Science</strong>.</span></div>
+<div class="news-item"><span class="date">2023.10</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation, “Trojan horse in insect–microbe symbiosis,” at the <strong>Annual Meeting of the Korean Society of Applied Entomology</strong>, Pyeongchang, Korea, receiving an <em>Oral Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2023.06</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Hymenobacter canadensis</em> sp. nov,” was published in <strong>Int. J. of Systematic and Evolutionary Microbiology</strong>.</span></div>
+<div class="news-item"><span class="date">2023.06</span><span><span class="role-tag talk-tag">Poster</span>Presented “Ingested soil bacteria stimulate systemic immunity” at the <strong>Korean Society for Microbiology and Biotechnology</strong> (50th Annual Meeting), Gyeongju, Korea.</span></div>
+<div class="news-item"><span class="date">2023.04</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “A symbiont-like cheater genocides a pest insect” at <strong>The Korean Society of Plant Pathology</strong>, Gyeongju, receiving a <em>Poster Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2023.02</span><span>Joined the Infectious Disease Research Center, <strong>KRIBB</strong>, as a Postdoctoral Researcher.</span></div>
+<div class="news-item"><span class="date">2023.01</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Symbiont coordinates stem cell proliferation, apoptosis, and morphogenesis of the gut symbiotic organ,” was published in <strong>Frontiers in Physiology</strong>.</span></div>
+<div class="news-item"><span class="date">2023.01</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Bean bug — an emerging model system for studying insect–bacteria symbiosis,” at the Infectious Disease Research Center, <strong>KRIBB</strong>, Daejeon, Korea.</span></div>
+</details>
+<details><summary>2022 <small>6</small></summary>
+<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">Corresponding author</span> Our paper, “Obligate gut symbiotic association with <em>Caballeronia</em> in the mulberry seed bug,” was published in <strong>Microbial Ecology</strong>.</span></div>
+<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Polymorphobacter megasporae</em> sp. nov., from an Antarctic lichen,” was published in <strong>Int. J. of Systematic and Evolutionary Microbiology</strong>.</span></div>
+<div class="news-item"><span class="date">2022.07</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation, “Break the barrier — ingested soil bacteria breach gut epithelia and stimulate immunity,” at the <strong>10th Congress of the International Symbiosis Society</strong>, Lyon, France.</span></div>
+<div class="news-item"><span class="date">2022.07</span><span><span class="role-tag talk-tag">Poster</span>Presented work on the bacteriobiome of polar lichens at the <strong>10th Congress of the International Symbiosis Society</strong>, Lyon, France.</span></div>
+<div class="news-item"><span class="date">2022.04</span><span><span class="role-tag talk-tag">Poster</span>Presented work on the bacteriobiome of polar lichens at the <strong>12th Asian Symposium on Microbial Ecology</strong>, Jeju, Korea.</span></div>
+<div class="news-item"><span class="date">2022.01</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the <strong>Korea Polar Research Institute</strong>, Incheon, Korea.</span></div>
+</details>
+<details><summary>2021 <small>8</small></summary>
+<div class="news-item"><span class="date">2021.11</span><span>Joined the Korea Polar Research Institute (<strong>KOPRI</strong>) as a Postdoctoral Researcher.</span></div>
+<div class="news-item"><span class="date">2021.11</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticide resistance by a host–symbiont reciprocal detoxification,” was published in <strong>Nature Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2021.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the <strong>Korea Society for Parasitology and Tropical Medicine</strong> (online).</span></div>
+<div class="news-item"><span class="date">2021.08</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Amazing morphological change of the symbiotic organ (Homeobox gene)” at the <strong>23rd Japanese Society of Evolutionary Studies</strong>, receiving a <em>Best Poster Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Amazing morphological change of the symbiotic organ (Homeobox gene)” at the <strong>65th Japanese Society of Applied Entomology &amp; Zoology</strong>, receiving a <em>Poster Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticide resistance governed by gut symbiosis in a rice pest, <em>Cletus punctiger</em>,” was published in <strong>Biology Letters</strong>.</span></div>
+<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">First author</span> Our paper, “Dual oxidase enables insect gut symbiosis by mediating respiratory network formation,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2021.03</span><span>Completed Ph.D. at <strong>Hokkaido University</strong>, Sapporo, Japan.</span></div>
+</details>
+<details><summary>2020 <small>6</small></summary>
+<div class="news-item"><span class="date">2020.09</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Re-opening of the symbiont sorting organ with aging in <em>Riptortus pedestris</em>,” was published in <strong>J. of Asia-Pacific Entomology</strong>.</span></div>
+<div class="news-item"><span class="date">2020.06</span><span><span class="role-tag">First author</span> Our paper, “Impact of the insect gut microbiota on ecology, evolution, and industry,” was published in <strong>Current Opinion in Insect Science</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></span></div>
+<div class="news-item"><span class="date">2020.05</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Bean bug — an emerging model system,” at the School of Medicine, <strong>Kyungpook National University</strong>, Daegu, Korea.</span></div>
+<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag talk-tag">Poster</span>Presented “Duox determines insect gut symbiosis by stabilizing the respiratory network” at the <strong>64th Annual Meeting of the JSAEZ</strong>, Nagoya, Japan.</span></div>
+<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Burkholderia insecticola</em> triggers midgut closure in the bean bug — recommended by <strong>F1000</strong>,” was published in <strong>The ISME Journal</strong>.</span></div>
+<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">Co-author</span> Our paper, “Complete genome sequence of <em>Burkholderia</em> sp. strain THE68,” was published in <strong>Microbiology Resource Announcements</strong>.</span></div>
+</details>
+<details><summary>2019 <small>8</small></summary>
+<div class="news-item"><span class="date">2019.12</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Understanding of insect–bacteria symbioses,” at the Institute of Integrative Biology of the Cell, <strong>CNRS</strong>, Gif-sur-Yvette, France.</span></div>
+<div class="news-item"><span class="date">2019.11</span><span><span class="role-tag">Co-author</span> Our paper, “Particulate state of the cell envelope in <em>Staphylococcus aureus</em> and host defense responses,” was published in <strong>Infection and Immunity</strong>.</span></div>
+<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag">Co-first author</span> Our paper, “Host–symbiont specificity determined by microbe–microbe competition — recommended by <strong>F1000</strong>,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">↗ AIST Press release</a></span></div>
+<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on host–symbiont specificity at the <strong>Korean Society of Applied Entomology</strong> annual meeting, Pyeongchang, Korea.</span></div>
+<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag talk-tag">Poster</span>Presented “Gut commensal bacteria contribute to insect healthcare by immune enhancement” at the <strong>Korean Society of Applied Entomology</strong>, Pyeongchang, Korea.</span></div>
+<div class="news-item"><span class="date">2019.08</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation on DUOX and the respiratory network at the <strong>21st Japanese Society of Evolutionary Studies (JSES)</strong>, receiving an <em>Excellence English Oral Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2019.04</span><span>Awarded a <strong>JSPS Doctoral Research Fellowship</strong> (DC2) at Hokkaido University.</span></div>
+<div class="news-item"><span class="date">2019.03</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on gut symbionts and the respiratory network at the <strong>63rd Japanese Society of Applied Entomology &amp; Zoology (JSAEZ)</strong>, Tsukuba, Japan.</span></div>
+</details>
+<details><summary>2018 <small>5</small></summary>
+<div class="news-item"><span class="date">2018.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Dual Oxidase (Duox) as a pivotal symbiosis factor in bean bug–<em>Burkholderia</em> symbiosis,” at the Tropical Biosphere Research Center, <strong>University of the Ryukyus</strong>, Okinawa, Japan.</span></div>
+<div class="news-item"><span class="date">2018.04</span><span>Began Ph.D. studies at the Graduate School of Agriculture, <strong>Hokkaido University</strong>, Japan.</span></div>
+<div class="news-item"><span class="date">2018.02</span><span>Completed M.S. at <strong>Pusan National University</strong>, Busan, Korea.</span></div>
+<div class="news-item"><span class="date">2018</span><span><span class="role-tag talk-tag">Poster</span>Presented “Duox is pivotal to maintain the bean bug–<em>Burkholderia</em> gut symbiosis” at the <strong>46th Naito Conference</strong>, Sapporo, Japan.</span></div>
+<div class="news-item"><span class="date">2018</span><span><span class="role-tag award-tag">Award</span><strong>Best Thesis Award</strong>, Pusan National University.</span></div>
+</details>
+<details><summary>2017 <small>6</small></summary>
+<div class="news-item"><span class="date">2017.11</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticidal activity of the metalloprotease AprA via suppression of host immunity,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
+<div class="news-item"><span class="date">2017.10</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation on PhaR-mediated colonization of <em>Burkholderia</em> gut symbiont at the <strong>Korean Society of Applied Entomology</strong>, receiving a <em>Best Oral Presentation Award</em>.</span></div>
+<div class="news-item"><span class="date">2017.09</span><span><span class="role-tag">Co-first author</span> Our paper, “The roles of antimicrobial peptide rip-thanatin in the midgut of <em>Riptortus pedestris</em>,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
+<div class="news-item"><span class="date">2017.07</span><span><span class="role-tag talk-tag">Poster</span>Presented “PhaR regulates colonization of <em>Burkholderia</em> gut symbiont” at the <strong>Gordon Conference: Animal–Microbe Symbioses</strong>, Vermont, USA.</span></div>
+<div class="news-item"><span class="date">2017.05</span><span><span class="role-tag">First author</span> Our paper, “PhaR modulates colonization of a <em>Burkholderia</em> gut symbiont — selected as an <strong>AEM spotlight</strong> paper,” was published in <strong>Applied and Environmental Microbiology</strong>.</span></div>
+<div class="news-item"><span class="date">2017.04</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on AprA-mediated killing of the host insect at the <strong>PNU-AIST GRL Annual Meeting</strong>, Busan, Korea.</span></div>
+</details>
+<details><summary>2016 <small>5</small></summary>
+<div class="news-item"><span class="date">2016.12</span><span><span class="role-tag">Co-author</span> Our paper, “Gut symbiotic bacteria stimulate insect growth and egg production,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
+<div class="news-item"><span class="date">2016.10</span><span><span class="role-tag talk-tag">Poster</span>Presented “PhaR affects colonization of <em>Burkholderia</em> gut symbiont” at the <strong>2nd Asian Invertebrate Immunity Symposium</strong>, Hangzhou, China.</span></div>
+<div class="news-item"><span class="date">2016.03</span><span>Began M.S. studies in Manufacturing Pharmacy at <strong>Pusan National University</strong>, Korea.</span></div>
+<div class="news-item"><span class="date">2016.02</span><span>Graduated with a B.S. from <strong>Hanyang University ERICA</strong>, Ansan, Korea.</span></div>
+<div class="news-item"><span class="date">2016</span><span><span class="role-tag award-tag">Award</span><strong>Academic Excellence Award</strong>, Hanyang University.</span></div>
+</details>
+    </section>
 
-<main>
+    <section id="research" class="panel" aria-labelledby="research-title" tabindex="-1">
+      <a class="close" href="#home" aria-label="Close Research and return home"></a>
+      <h2 id="research-title">Research</h2>
+      <div class="lead"><p><strong>Microbes as architects of host biology.</strong><br>I study how microbes shape immunity and disease in mammals, sustain symbiosis in insects, and influence plant health and soil ecology.</p></div>
+      <div class="areas"><a href="#topic-mouse" data-topic="mouse" class="area mouse"><span class="specimen mouse" aria-hidden="true"></span><span><small>Mammals</small>Immunity &amp; disease</span></a><a href="#topic-bug" data-topic="bug" class="area bug"><span class="specimen bug" aria-hidden="true"></span><span><small>Insects</small>Symbiosis &amp; evolution</span></a><a href="#topic-plant" data-topic="plant" class="area plant"><span class="specimen plant" aria-hidden="true"></span><span><small>Plants</small>Physiology &amp; ecology</span></a></div>
+      <p>Why do some microbes form lasting partnerships with a host? I study what brings them together and how these relationships affect health, from the mammalian and insect gut to plant roots.</p>
+      <div class="trio">
+        <article class="mouse" id="topic-mouse"><span class="specimen mouse" aria-hidden="true"></span><div class="eyebrow">01 &nbsp; / &nbsp; Mammals</div><h3>How do gut microbes shape immunity?</h3><p>I study why some gut bacteria protect against disease while others amplify inflammation. My work on sepsis, colitis, and cancer asks how individual strains and microbial communities alter immune responses.</p><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener" title="A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent Acinetobacter baumannii-induced hyperinflammatory sepsis"><span><small>Selected publication</small>Nature Communications · 2026</span>&nbsp;<b>↗</b></a></article>
+        <article class="bug" id="topic-bug"><span class="specimen bug" role="img" aria-label="Adult bean bug, Riptortus pedestris"></span><div class="eyebrow">02 &nbsp; / &nbsp; Insects</div><h3>How do insects and microbes sustain mutualism?</h3><p>I study how the bean bug <i>Riptortus pedestris</i> sustains bacteria in a specialized gut organ and how those bacteria, in turn, shape the organ as it develops.</p><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener" title="A Trojan horse pathogen breaking through partner choice barriers in the insect gut"><span><small>Selected publication</small>PNAS · 2026</span>&nbsp;<b>↗</b></a></article>
+        <article class="plant" id="topic-plant"><span class="specimen plant" aria-hidden="true"></span><div class="eyebrow">03 &nbsp; / &nbsp; Plants</div><h3>How do root microbes influence plants and soil?</h3><p>I study how root microbes help plants resist disease and cope with stress. In rice paddies, I also investigate how those microbes interact with bacteria that consume methane.</p><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener" title="Silicate fertilizer mitigates methane emissions from rice paddies by enriching Burkholderia to modulate microbial interactions"><span><small>Selected publication</small>The ISME Journal · 2026</span>&nbsp;<b>↗</b></a></article></div>
+      <div class="discoveries"><h3>What we found</h3>
+        <div class="find"><small>Mammals</small><span>Gut community composition influenced the severity of inflammation in a mouse model of sepsis.</span><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">Nature Communications · 2026 ↗</a></div>
+        <div class="find"><small>Insects</small><span>Competition between bacteria helped determine which symbiont persisted in the insect gut.</span><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">PNAS · 2019 ↗</a></div>
+        <div class="find"><small>Insects</small><span>Dual oxidase supported symbiosis by helping the host build a respiratory network.</span><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">PNAS · 2021 ↗</a></div>
+        <div class="find"><small>Insects</small><span>Host and symbiont contributed complementary steps in insecticide detoxification.</span><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Nature Communications · 2021 ↗</a></div>
+        <div class="find"><small>Plants</small><span>Changes in the rice root microbiome linked silicate fertilization to lower methane emissions.</span><a href="https://doi.org/10.1093/ismejo/wrag255" target="_blank" rel="noopener">The ISME Journal · 2026 ↗</a></div></div>
+      <div class="methods"><h3>Approach</h3><p>I combine molecular biology, microbiology, and immunology with microbial ecology, multi-omics, and bioinformatics.</p></div>
+    </section>
 
-  <!-- ============ HOME ============ -->
-  <section id="home" class="active-section">
-    <div class="hero">
-      <img class="art" alt="" src="assets/microbes.webp">
-      <div class="intro">
-        <div class="kicker">Host–microbe interactions</div>
-<h1>Seonghan Jang <small>Ph.D.</small></h1>
-<p><strong style="color:white">Microbes as architects of host biology.</strong><br>I study how microbes shape immunity and disease in mammals, sustain symbiosis in insects, and influence plant health and soil ecology.</p>
-<div class="identity"><img src="assets/portrait.webp" alt="Seonghan Jang" class="photo"
-           onerror="this.outerHTML='&lt;div class=&quot;photo-fallback&quot;&gt;Add assets/portrait.webp&lt;br&gt;to this folder&lt;/div&gt;'"><p class="affil"><strong>Infectious Disease Research Center</strong><br>Korea Research Institute of Bioscience and Biotechnology (KRIBB)<br>Daejeon, Korea</p></div><div class="social">
+    <section id="about" class="panel" aria-labelledby="about-title" tabindex="-1">
+      <a class="close" href="#home" aria-label="Close About and return home"></a>
+      <h2 id="about-title">About</h2>
+      <div class="profile">
+        <div class="identity"><img src="assets/portrait.webp" alt="Seonghan Jang" class="photo" width="195" height="260" loading="lazy"><div><h3>Seonghan Jang, Ph.D.</h3><p class="affil"><strong>Infectious Disease Research Center</strong><br>Korea Research Institute of Bioscience and Biotechnology (KRIBB)<br>Daejeon, Korea</p></div></div>
+        <div class="social">
           <a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ&hl=ko&oi=ao" target="_blank" rel="noopener" aria-label="Google Scholar">
             <svg viewBox="0 0 24 24" class="gold-fill"><path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zM5 13.18v3.5L12 20l7-3.32v-3.5L12 17l-7-3.82z"/></svg>
             Google Scholar
@@ -588,11 +193,7 @@ nav .brand svg{width:36px;height:36px}
           </a>
         <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="m3 6.5 9 7 9-7"/></svg>Email</a></div>
       </div>
-    </div>
-  <div class="areas"><a href="#topic-mouse" data-topic="mouse" class="area mouse"><span class="specimen mouse" aria-hidden="true"></span><span><small>Mammals</small>Immunity &amp; disease</span></a><a href="#topic-bug" data-topic="bug" class="area bug"><span class="specimen bug" aria-hidden="true"></span><span><small>Insects</small>Symbiosis &amp; evolution</span></a><a href="#topic-plant" data-topic="plant" class="area plant"><span class="specimen plant" aria-hidden="true"></span><span><small>Plants</small>Physiology &amp; ecology</span></a></div></section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about"><h2>About</h2><p>I am a Sejong Science Fellow at the Infectious Disease Research Center at KRIBB in Daejeon, Korea. I study how hosts and microbes establish lasting partnerships and why those partnerships sometimes contribute to disease.</p><details open><summary>Academic appointments <small>5</small></summary>
+      <p>I am a Sejong Science Fellow at the Infectious Disease Research Center at KRIBB in Daejeon, Korea. I study how hosts and microbes establish lasting partnerships and why those partnerships sometimes contribute to disease.</p><details open><summary>Academic appointments <small>5</small></summary>
 <div class="entry"><span class="deg">May 2024–present</span> &nbsp;Sejong Science Fellow, Infectious Disease Research Center, <span class="inst">Korea Research Institute of Bioscience and Biotechnology (KRIBB)</span>, Daejeon, Korea</div>
     <div class="entry"><span class="deg">Feb 2023–Apr 2024</span> &nbsp;Postdoctoral Researcher, Infectious Disease Research Center, <span class="inst">Korea Research Institute of Bioscience and Biotechnology (KRIBB)</span>, Daejeon, Korea</div>
     <div class="entry"><span class="deg">2021–2023</span> &nbsp;Postdoctoral Researcher, Division of Life Sciences, <span class="inst">Korea Polar Research Institute (KOPRI)</span>, Incheon, Korea</div>
@@ -671,20 +272,27 @@ nav .brand svg{width:36px;height:36px}
     <div class="award-item"><span class="yr">2017</span>PhaR protein regulates colonization of <em>Burkholderia</em> gut symbiont in the midgut of the host insect. 2017 Gordon Conference: Animal–Microbe Symbioses, Vermont, USA.</div>
     <div class="award-item"><span class="yr">2016</span>PhaR related to regulation of PHA surface protein affects colonization of <em>Burkholderia</em> gut symbiont. 2nd Asian Invertebrate Immunity Symposium, Hangzhou, China.</div>
 </details>
-</section>
+    </section>
 
-  <!-- ============ RESEARCH ============ -->
-  <section id="research"><div class="lead"><div><div class="kicker">Research</div><h2>Host–microbe<br><em>interactions</em></h2></div><p>Why do some microbes form lasting partnerships with a host? I study what brings them together and how these relationships affect health, from the mammalian and insect gut to plant roots.</p></div><div class="trio"><article class="mouse" id="topic-mouse"><span class="specimen mouse" aria-hidden="true"></span><div class="eyebrow">01 &nbsp; / &nbsp; Mammals</div><h3>How do gut microbes shape immunity?</h3><p>I study why some gut bacteria protect against disease while others amplify inflammation. My work on sepsis, colitis, and cancer asks how individual strains and microbial communities alter immune responses.</p><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener" title="A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent Acinetobacter baumannii-induced hyperinflammatory sepsis"><span><small>Selected publication</small>Nature Communications · 2026</span> <b>↗</b></a></article><article class="bug" id="topic-bug"><span class="specimen bug" role="img" aria-label="Adult bean bug, Riptortus pedestris"></span><div class="eyebrow">02 &nbsp; / &nbsp; Insects</div><h3>How do insects and microbes sustain mutualism?</h3><p>I study how the bean bug <i>Riptortus pedestris</i> sustains bacteria in a specialized gut organ and how those bacteria, in turn, shape the organ as it develops.</p><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener" title="A Trojan horse pathogen breaking through partner choice barriers in the insect gut"><span><small>Selected publication</small>PNAS · 2026</span> <b>↗</b></a></article><article class="plant" id="topic-plant"><span class="specimen plant" aria-hidden="true"></span><div class="eyebrow">03 &nbsp; / &nbsp; Plants</div><h3>How do root microbes influence plants and soil?</h3><p>I study how root microbes help plants resist disease and cope with stress. In rice paddies, I also investigate how those microbes interact with bacteria that consume methane.</p><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener" title="Silicate fertilizer mitigates methane emissions from rice paddies by enriching Burkholderia to modulate microbial interactions"><span><small>Selected publication</small>The ISME Journal · 2026</span> <b>↗</b></a></article></div><div class="discoveries"><div class="kicker">Key discoveries</div><h3>What we found</h3><div class="find"><small>Mammals</small><span>Gut community composition influenced the severity of inflammation in a mouse model of sepsis.</span><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">Nature Communications · 2026 ↗</a></div><div class="find"><small>Insects</small><span>Competition between bacteria helped determine which symbiont persisted in the insect gut.</span><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">PNAS · 2019 ↗</a></div><div class="find"><small>Insects</small><span>Dual oxidase supported symbiosis by helping the host build a respiratory network.</span><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">PNAS · 2021 ↗</a></div><div class="find"><small>Insects</small><span>Host and symbiont contributed complementary steps in insecticide detoxification.</span><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Nature Communications · 2021 ↗</a></div><div class="find"><small>Plants</small><span>Changes in the rice root microbiome linked silicate fertilization to lower methane emissions.</span><a href="https://doi.org/10.1093/ismejo/wrag255" target="_blank" rel="noopener">The ISME Journal · 2026 ↗</a></div></div><div class="methods"><span class="kicker">Approach</span><p>I combine molecular biology, microbiology, and immunology with microbial ecology, multi-omics, and bioinformatics.</p></div></section>
-
-  <!-- ============ PUBLICATIONS ============ -->
-  <section id="publications">
-    <h2>Publications</h2><div class="switch"><button aria-pressed="true">Selected · 16</button><button aria-pressed="false">All · 35</button></div><div class="filters"><input type="search" class="pub-search" id="pubSearch" aria-label="Search publications" placeholder="Search by title, author, journal, DOI or year…"><select aria-label="Research area"><option value="">All areas</option><option value="m">Mammals</option><option value="i">Insects</option><option value="p">Plants</option><option value="o">Other</option></select><select aria-label="Author role"><option value="">All roles</option><option value="f">First / co-first</option><option value="c">Corresponding</option><option value="a">Co-author</option></select><select aria-label="Publication type"><option value="">All types</option><option value="r">Research</option><option value="v">Reviews & commentary</option><option value="b">Book chapter</option></select><select aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select><select aria-label="Sort by year"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div><div class="status"><span class="subtle">* Co-first author · † Corresponding author</span><output id="count" aria-live="polite"></output><button id="reset">Reset</button></div><p id="noResults" hidden>No matching publications.</p><div id="pubList" class="selected"><article class="pub" id="paper-0" data-year="2026" data-area="p" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · First author</div><p class="title"><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a> </p><div class="note"><img class="plate" src="assets/pencil/0.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How does silicate fertilizer reduce methane emissions from rice paddies? We found that it favors <i>Burkholderia vietnamiensis</i> around rice roots. Compounds released by this bacterium help methane-consuming bacteria grow.</span></div><p class="authors"><strong>S Jang</strong>, H Yang, SY Lee, PJ Kim, BS Yun, D Kim†, CM Ryu†</p><p class="venue">The ISME Journal, 20(1), wrag255</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ismejo/wrag255">DOI ↗</a> </div></article>
+    <section id="publications" class="panel" aria-labelledby="publications-title" tabindex="-1">
+      <a class="close" href="#home" aria-label="Close Publications and return home"></a>
+      <h2 id="publications-title">Publications</h2>
+      <div class="switch" role="group" aria-label="Publication list"><button aria-pressed="true">Selected · 16</button><button aria-pressed="false">All · 35</button></div>
+      <div class="filters"><input type="search" class="pub-search" id="pubSearch" aria-label="Search publications" placeholder="Title, author, journal, DOI or year">
+        <select aria-label="Research area"><option value="">All areas</option><option value="m">Mammals</option><option value="i">Insects</option><option value="p">Plants</option><option value="o">Other</option></select>
+        <select aria-label="Author role"><option value="">All roles</option><option value="f">First / co-first</option><option value="c">Corresponding</option><option value="a">Co-author</option></select>
+        <select aria-label="Publication type"><option value="">All types</option><option value="r">Research</option><option value="v">Reviews & commentary</option><option value="b">Book chapter</option></select>
+        <select aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option></select>
+        <select aria-label="Sort by year"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div>
+      <div class="status"><span class="subtle">* Co-first author · † Corresponding author</span><output id="count" aria-live="polite"></output><button id="reset">Reset</button></div><p id="noResults" hidden>No matching publications.</p>
+      <div id="pubList">
+<article class="pub" id="paper-0" data-year="2026" data-area="p" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · First author</div><p class="title"><a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a> </p><div class="note"><img class="plate" src="assets/pencil/0.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How does silicate fertilizer reduce methane emissions from rice paddies? We found that it favors <i>Burkholderia vietnamiensis</i> around rice roots. Compounds released by this bacterium help methane-consuming bacteria grow.</span></div><p class="authors"><strong>S Jang</strong>, H Yang, SY Lee, PJ Kim, BS Yun, D Kim†, CM Ryu†</p><p class="venue">The ISME Journal, 20(1), wrag255</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ismejo/wrag255">DOI ↗</a> </div></article>
 <article class="pub" id="paper-1" data-year="2026" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · Co-author</div><p class="title"><a href="https://www.sciencedirect.com/science/article/pii/S2090123226004194" target="_blank" rel="noopener">Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <em>Zophobas atratus</em></a> </p><div class="note"><img class="plate" src="assets/pencil/1.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>In the gut of <i>Zophobas atratus</i> larvae, two sources of enzymes contribute to plastic oxidation. Both the beetle and its gut microbes produce enzymes that act on polyethylene and polystyrene.</span></div><p class="authors">JS Son*, GD Chang*, <strong>S Jang</strong>, S Lee, Y Sim, JH Song†, J Jeong†, CM Ryu†</p><p class="venue">Journal of Advanced Research</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jare.2026.05.024">DOI ↗</a> </div></article>
-<article class="pub" id="paper-2" data-year="2026" data-area="m" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>Acinetobacter baumannii</em>-induced hyperinflammatory sepsis</a> </p><div class="note"><img class="plate" src="assets/pencil/2.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Genetically matched mice differed in their susceptibility to sepsis caused by <i>Acinetobacter baumannii</i>. Mice with a gut microbiota rich in Muribaculaceae developed a more severe inflammatory response through TLR4 signaling.</span></div><p class="authors"><strong>S Jang*</strong>, YJ Kim*, J Park, D Kim, TH Kim, S Lee, DJ Kim†, CM Ryu†, HW Seo†</p><p class="venue">Nature Communications, 17, 5985</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-026-72435-3">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">↗ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB 성과</a></div></article>
-<article class="pub" id="paper-3" data-year="2026" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener">A Trojan horse pathogen breaking through partner choice barriers in the insect gut</a> </p><div class="note"><img class="plate" src="assets/pencil/3.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Bean bugs have several ways to screen the bacteria they acquire from soil. We found a pathogen that passes these checks like a mutualist but causes a fatal infection once inside the host.</span></div><p class="authors">K Ishigami*†, <strong>S Jang*</strong>, A Yoshioka*, H Morimura, A Yokota, L Moulin, AO Lirette, K Takeshita, D Nakane, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 123(18), e2533244123</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2533244123">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
-<article class="pub" id="paper-4" data-year="2026" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1016/j.xplc.2026.101871" target="_blank" rel="noopener">Digital twins for plant–microbe interactions: gap finding and filling</a> </p><div class="note"><img class="plate" src="assets/pencil/4.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A digital twin of a plant should help predict how it will respond to changes in its environment. We discuss how to incorporate microbial activity into these models and test their predictions against observations.</span></div><p class="authors"><strong>S Jang*</strong>, SK Kim*, JS Son, CM Ryu</p><p class="venue">Plant Communications, 101871</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.xplc.2026.101871">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-2" data-year="2026" data-area="m" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1038/s41467-026-72435-3" target="_blank" rel="noopener">A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>Acinetobacter baumannii</em>-induced hyperinflammatory sepsis</a> </p><div class="note"><img class="plate" src="assets/pencil/2.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Genetically matched mice differed in their susceptibility to sepsis caused by <i>Acinetobacter baumannii</i>. Mice with a gut microbiota rich in Muribaculaceae developed a more severe inflammatory response through TLR4 signaling.</span></div><p class="authors"><strong>S Jang*</strong>, YJ Kim*, J Park, D Kim, TH Kim, S Lee, DJ Kim†, CM Ryu†, HW Seo†</p><p class="venue">Nature Communications, 17, 5985</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-026-72435-3">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">↗ Press coverage</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB research highlight</a></div></article>
+<article class="pub" id="paper-3" data-year="2026" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2533244123" target="_blank" rel="noopener">A Trojan horse pathogen breaking through partner choice barriers in the insect gut</a> </p><div class="note"><img class="plate" src="assets/pencil/3.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Bean bugs have several ways to screen the bacteria they acquire from soil. We found a pathogen that passes these checks like a mutualist but causes a fatal infection once inside the host.</span></div><p class="authors">K Ishigami*†, <strong>S Jang*</strong>, A Yoshioka*, H Morimura, A Yokota, L Moulin, AO Lirette, K Takeshita, D Nakane, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 123(18), e2533244123</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2533244123">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
+<article class="pub" id="paper-4" data-year="2026" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2026 · Co-first author</div><p class="title"><a href="https://doi.org/10.1016/j.xplc.2026.101871" target="_blank" rel="noopener">Digital twins for plant–microbe interactions: gap finding and filling</a> </p><div class="note"><img class="plate" src="assets/pencil/4.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A digital twin of a plant should help predict how it will respond to changes in its environment. We discuss how to incorporate microbial activity into these models and test their predictions against observations.</span></div><p class="authors"><strong>S Jang*</strong>, SK Kim*, JS Son, CM Ryu</p><p class="venue">Plant Communications, 101871</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.xplc.2026.101871">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></div></article>
 <article class="pub" id="paper-5" data-year="2026" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · Co-author</div><p class="title"><a href="https://link.springer.com/article/10.1186/s40168-026-02402-z" target="_blank" rel="noopener">Soil pH as an external filter shaping insect-microbe gut symbiosis</a> </p><div class="note"><img class="plate" src="assets/pencil/5.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Which bacteria can a stink bug acquire from soil? Soil pH helps determine which potential partners are available, narrowing the field before selection begins inside the gut.</span></div><p class="authors">H Itoh†, H Shimoji, D Nakane, <strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Microbiome, 14, 129</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1186/s40168-026-02402-z">DOI ↗</a>  <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260507/pr20260507.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
-<article class="pub" id="paper-6" data-year="2026" data-area="m" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · Co-author</div><p class="title"><a href="https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00024-1/fulltext" target="_blank" rel="noopener">Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection</a> </p><div class="note"><img class="plate" src="assets/pencil/6.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>In mouse models, the sugar-based surfactant DDM primed innate immune defenses. We observed protection against several bacterial infections and lower viral loads in a viral infection model.</span></div><p class="authors">J Park, J Yang, <strong>S Jang</strong>, TW Kim, S Heo, J Seo, S Byun, CM Ryu†, HW Seo†</p><p class="venue">EBioMedicine, 124</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.ebiom.2026.106143">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">↗ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB 성과</a></div></article>
+<article class="pub" id="paper-6" data-year="2026" data-area="m" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2026 · Co-author</div><p class="title"><a href="https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00024-1/fulltext" target="_blank" rel="noopener">Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection</a> </p><div class="note"><img class="plate" src="assets/pencil/6.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>In mouse models, the sugar-based surfactant DDM primed innate immune defenses. We observed protection against several bacterial infections and lower viral loads in a viral infection model.</span></div><p class="authors">J Park, J Yang, <strong>S Jang</strong>, TW Kim, S Heo, J Seo, S Byun, CM Ryu†, HW Seo†</p><p class="venue">EBioMedicine, 124</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.ebiom.2026.106143">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">↗ Press coverage</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">↗ KRIBB research highlight</a></div></article>
 <article class="pub" id="paper-7" data-year="2025" data-area="p" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2025 · Co-author</div><p class="title"><a href="https://doi.org/10.1016/j.stress.2025.101174" target="_blank" rel="noopener">Dual functionality of <em>Peribacillus frigoritolerans</em> in methane mitigation and rice immunity</a> </p><div class="note"><img class="plate" src="assets/pencil/7.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>One rice root bacterium, <i>Peribacillus frigoritolerans</i>, helped reduce methane emissions and stimulated rice immunity. We traced both effects in part to L-alanine, a compound that also supports the growth of methane-consuming bacteria.</span></div><p class="authors">H Yang, <strong>S Jang</strong>, SY Lee, SH Park, SG Lee, D Kim, CM Ryu†</p><p class="venue">Plant Stress, 101174</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.stress.2025.101174">DOI ↗</a> </div></article>
 <article class="pub" id="paper-8" data-year="2025" data-area="m i p" data-kind="v" data-role="f" hidden><div class="paperMeta">2025 · First author</div><p class="title"><a href="https://doi.org/10.3389/fmicb.2025.1638634" target="_blank" rel="noopener">Beyond reductionism: the emerging holistic paradigm in indirect control of pathogen infection</a> </p><div class="note"><img class="plate" src="assets/pencil/8.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A pathogen can depend on other microbes for nutrients or protection. We review how disrupting those partnerships could help prevent disease in plants and animals.</span></div><p class="authors"><strong>S Jang</strong>, D Kim, HW Seo†, CM Ryu†</p><p class="venue">Frontiers in Microbiology, 16, 1638634</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fmicb.2025.1638634">DOI ↗</a> </div></article>
 <article class="pub" id="paper-9" data-year="2025" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2025 · First author</div><p class="title"><a href="https://doi.org/10.1093/ismeco/ycaf060" target="_blank" rel="noopener">A new role for an old actor: plant small RNAs orchestrate the phytobiome</a> </p><div class="note"><img class="plate" src="assets/pencil/9.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Small RNAs regulate gene expression inside plants. We explore how some of these molecules can also influence gene expression in microbes and shape the communities around roots.</span></div><p class="authors"><strong>S Jang</strong>, CM Ryu†</p><p class="venue">ISME Communications, ycaf060</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1093/ismeco/ycaf060">DOI ↗</a> </div></article>
@@ -692,138 +300,34 @@ nav .brand svg{width:36px;height:36px}
 <article class="pub" id="paper-11" data-year="2024" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2024 · First author</div><p class="title"><a href="https://doi.org/10.1080/15592324.2024.2404808" target="_blank" rel="noopener">Novel weapon-aided plant protection in the underground battlefield</a> </p><div class="note"><img class="plate" src="assets/pencil/11.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How can we protect roots from bacterial wilt? We compare three approaches that use sound to stimulate plant defenses, chemicals to interrupt bacterial signaling, or predatory protists to consume the pathogen.</span></div><p class="authors"><strong>S Jang</strong>, JS Son, AE Schmelz, CM Ryu†</p><p class="venue">Plant Signaling &amp; Behavior, 19(1), 2404808</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1080/15592324.2024.2404808">DOI ↗</a> </div></article>
 <article class="pub" id="paper-12" data-year="2024" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2024 · Co-first author</div><p class="title"><a href="https://doi.org/10.3389/fpls.2024.1411837" target="_blank" rel="noopener">Plant-induced bacterial gene silencing: a novel control method for bacterial wilt disease</a> </p><div class="note"><img class="plate" src="assets/pencil/12.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Can a plant silence genes in a bacterium that infects it? In <i>Nicotiana benthamiana</i>, plant-induced gene silencing reduced the expression of bacterial virulence genes and alleviated wilt symptoms.</span></div><p class="authors"><strong>S Jang*</strong>, D Kim*, S Lee, CM Ryu†</p><p class="venue">Frontiers in Plant Science, 5, 1411837</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fpls.2024.1411837">DOI ↗</a> </div></article>
 <article class="pub" id="paper-13" data-year="2024" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2024 · Co-author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2401802121" target="_blank" rel="noopener">Hundreds of antimicrobial peptides create a selective barrier for insect gut symbionts</a> </p><div class="note"><img class="plate" src="assets/pencil/13.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>The bean bug produces hundreds of antimicrobial peptides in the part of its gut that houses symbionts. Resident symbionts tolerate these peptides better than many other bacteria, helping the host maintain a selective habitat.</span></div><p class="authors">J Lachat*, G Lextrait*, R Jouan*, A Boukherissa, A Yokota, <strong>S Jang</strong>, K Ishigami, et al., Y Kikuchi†, P Mergaert†</p><p class="venue">PNAS, 121(25), e2401802121</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2401802121">DOI ↗</a> </div></article>
-<article class="pub" id="paper-14" data-year="2024" data-area="i" data-kind="r" data-role="f c" data-pick="1"><div class="paperMeta">2024 · First author · Corresponding author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2315540121" target="_blank" rel="noopener">Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect</a> </p><div class="note"><img class="plate" src="assets/pencil/14.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Some soil bacteria ingested by bean bugs crossed the gut lining without causing disease. This encounter primed the insect’s systemic immune defenses and helped it withstand a later infection.</span></div><p class="authors"><strong>S Jang†</strong>, K Ishigami, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 121(11), e2315540121</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2315540121">DOI ↗</a>  <span class="star">↗ PNAS highlight</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
-<article class="pub" id="paper-15" data-year="2024" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2024 · Co-first author</div><p class="title"><a href="https://doi.org/10.1111/nph.19648" target="_blank" rel="noopener">Is plant acoustic communication fact or fiction?</a> </p><div class="note"><img class="plate" src="assets/pencil/15.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Plants can respond to vibrations. Does that mean they use sound to communicate? We examine why current evidence falls short of showing that one plant sends an acoustic signal that another receives and acts on.</span></div><p class="authors">JS Son*, <strong>S Jang*</strong>, N Mathevon†, CM Ryu†</p><p class="venue">New Phytologist, 242(5), 1876-1880</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1111/nph.19648">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-14" data-year="2024" data-area="i" data-kind="r" data-role="f c" data-pick="1"><div class="paperMeta">2024 · First author · Corresponding author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2315540121" target="_blank" rel="noopener">Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect</a> </p><div class="note"><img class="plate" src="assets/pencil/14.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Some soil bacteria ingested by bean bugs crossed the gut lining without causing disease. This encounter primed the insect’s systemic immune defenses and helped it withstand a later infection.</span></div><p class="authors"><strong>S Jang†</strong>, K Ishigami, P Mergaert, Y Kikuchi†</p><p class="venue">PNAS, 121(11), e2315540121</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2315540121">DOI ↗</a>  <span class="star">↗ PNAS highlight</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
+<article class="pub" id="paper-15" data-year="2024" data-area="p" data-kind="v" data-role="f" data-pick="1"><div class="paperMeta">2024 · Co-first author</div><p class="title"><a href="https://doi.org/10.1111/nph.19648" target="_blank" rel="noopener">Is plant acoustic communication fact or fiction?</a> </p><div class="note"><img class="plate" src="assets/pencil/15.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Plants can respond to vibrations. Does that mean they use sound to communicate? We examine why current evidence falls short of showing that one plant sends an acoustic signal that another receives and acts on.</span></div><p class="authors">JS Son*, <strong>S Jang*</strong>, N Mathevon†, CM Ryu†</p><p class="venue">New Phytologist, 242(5), 1876-1880</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1111/nph.19648">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></div></article>
 <article class="pub" id="paper-16" data-year="2023" data-area="p" data-kind="v" data-role="f" hidden><div class="paperMeta">2023 · First author</div><p class="title"><a href="https://doi.org/10.3389/fpls.2023.1279896" target="_blank" rel="noopener">History of a model plant growth-promoting rhizobacterium, <em>Bacillus velezensis</em> GB03: from isolation to commercialization</a> </p><div class="note"><img class="plate" src="assets/pencil/16.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>We trace the history of <i>Bacillus velezensis</i> GB03 from its isolation to its use in commercial products. Decades of research reveal how this root-associated bacterium promotes plant growth and helps crops resist disease.</span></div><p class="authors"><strong>S Jang</strong>, SK Choi, H Zhang, S Zhang†, CM Ryu†, J Kloepper†</p><p class="venue">Frontiers in Plant Science, 14, 1279896</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fpls.2023.1279896">DOI ↗</a> </div></article>
 <article class="pub" id="paper-17" data-year="2023" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2023 · Co-author</div><p class="title"><a href="https://doi.org/10.1099/ijsem.0.005913" target="_blank" rel="noopener">Hymenobacter canadensis sp. nov., isolated from freshwater of the pond in Cambridge Bay, Canada</a> </p><div class="note"><img class="plate" src="assets/pencil/17.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A red bacterium from a freshwater pond in Cambridge Bay, Canada, proved distinct from its closest relatives. Based on its genome and cellular traits, we proposed the name <i>Hymenobacter canadensis</i>.</span></div><p class="authors">W Kim, <strong>S Jang</strong>, N Chae, M Kim, JY Yeh, S Kim, YM Lee†</p><p class="venue">Int. Journal of Systematic and Evolutionary Microbiology, 73(6), 005913</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1099/ijsem.0.005913">DOI ↗</a> </div></article>
 <article class="pub" id="paper-18" data-year="2023" data-area="i" data-kind="r" data-role="f c" hidden><div class="paperMeta">2023 · First author · Corresponding author</div><p class="title"><a href="https://doi.org/10.3389/fphys.2022.1071987" target="_blank" rel="noopener">Symbiont coordinates stem cell proliferation, apoptosis, and morphogenesis of gut symbiotic organ in the stinkbug–<em>Caballeronia</em> symbiosis</a> </p><div class="note"><img class="plate" src="assets/pencil/18.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>In the bean bug, <i>Caballeronia</i> promotes stem cell division at the base of gut crypts and reduces cell death at their tips. Together, these changes allow the crypts that house the bacteria to grow.</span></div><p class="authors"><strong>S Jang†</strong>, Y Matsuura, K Ishigami, P Mergaert, Y Kikuchi†</p><p class="venue">Frontiers in Physiology, 13, 1071987</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fphys.2022.1071987">DOI ↗</a> </div></article>
 <article class="pub" id="paper-19" data-year="2022" data-area="i" data-kind="r" data-role="c" hidden><div class="paperMeta">2022 · Corresponding author</div><p class="title"><a href="https://doi.org/10.1007/s00248-022-02117-2" target="_blank" rel="noopener">Obligate gut symbiotic association with <em>Caballeronia</em> in the mulberry seed bug <em>Paradieuches dissimilis</em></a> </p><div class="note"><img class="plate" src="assets/pencil/19.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>The mulberry seed bug acquires <i>Caballeronia</i> from soil after hatching. In our study, none of the insects that grew up without these bacteria survived to adulthood.</span></div><p class="authors">K Ishigami, <strong>S Jang†</strong>, H Itoh, Y Kikuchi</p><p class="venue">Microbial Ecology, 86, 1307-1318</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1007/s00248-022-02117-2">DOI ↗</a> </div></article>
 <article class="pub" id="paper-20" data-year="2022" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2022 · Co-author</div><p class="title"><a href="https://www.microbiologyresearch.org/content/journal/ijsem/10.1099/ijsem.0.005535" target="_blank" rel="noopener">Polymorphobacter megasporae sp. nov., isolated from an Antarctic lichen</a> </p><div class="note"><img class="plate" src="assets/pencil/20.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>An Antarctic lichen, <i>Megaspora verrucosa</i>, harbored an orange bacterium. Genome comparisons and physiological tests distinguished it from known species, leading us to propose <i>Polymorphobacter megasporae</i>.</span></div><p class="authors">HJ Noh, Y Park, J Yang, <strong>S Jang</strong>, H Lee, YM Lee†</p><p class="venue">Int. Journal of Systematic and Evolutionary Microbiology, 72(9), 00553</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1099/ijsem.0.005535">DOI ↗</a> </div></article>
-<article class="pub" id="paper-21" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · Co-first author</div><p class="title"><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Insecticide resistance by a host-symbiont reciprocal detoxification</a> </p><div class="note"><img class="plate" src="assets/pencil/21.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A gut symbiont breaks down an insecticide that threatens its host, but the breakdown product harms the bacterium. The bean bug removes that by-product, protecting the symbiont that protects it.</span></div><p class="authors">Y Sato*, <strong>S Jang*</strong>, K Takeshita, H Itoh, H Koike, K Tago, M Hayatsu, T Hori, Y Kikuchi†</p><p class="venue">Nature Communications, 12, 6432</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-021-26649-2">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
+<article class="pub" id="paper-21" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · Co-first author</div><p class="title"><a href="https://doi.org/10.1038/s41467-021-26649-2" target="_blank" rel="noopener">Insecticide resistance by a host-symbiont reciprocal detoxification</a> </p><div class="note"><img class="plate" src="assets/pencil/21.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>A gut symbiont breaks down an insecticide that threatens its host, but the breakdown product harms the bacterium. The bean bug removes that by-product, protecting the symbiont that protects it.</span></div><p class="authors">Y Sato*, <strong>S Jang*</strong>, K Takeshita, H Itoh, H Koike, K Tago, M Hayatsu, T Hori, Y Kikuchi†</p><p class="venue">Nature Communications, 12, 6432</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41467-021-26649-2">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
 <article class="pub" id="paper-22" data-year="2021" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2021 · Co-first author</div><p class="title"><a href="https://doi.org/10.1098/rsbl.2020.0780" target="_blank" rel="noopener">Insecticide resistance governed by gut symbiosis in a rice pest, <em>Cletus punctiger</em>, under laboratory conditions</a> </p><div class="note"><img class="plate" src="assets/pencil/22.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>In laboratory experiments, the rice pest <i>Cletus punctiger</i> became more resistant to fenitrothion after acquiring gut bacteria that break down this insecticide.</span></div><p class="authors">K Ishigami*, <strong>S Jang*</strong>, H Itoh, Y Kikuchi†</p><p class="venue">Biology Letters, 18, 20200780</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1098/rsbl.2020.0780">DOI ↗</a> </div></article>
-<article class="pub" id="paper-23" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · First author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">Dual oxidase enables insect gut symbiosis by mediating respiratory network formation</a> </p><div class="note"><img class="plate" src="assets/pencil/23.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How does a dense population of gut symbionts get enough oxygen? The host enzyme dual oxidase helps build and stabilize the network of air tubes that supplies oxygen to the symbiotic organ.</span></div><p class="authors"><strong>S Jang</strong>, P Mergaert†, T Ohbayashi, K Ishigami, S Shigenobu, H Itoh, Y Kikuchi†</p><p class="venue">PNAS, 118(10), e2020922118</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2020922118">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
+<article class="pub" id="paper-23" data-year="2021" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2021 · First author</div><p class="title"><a href="https://doi.org/10.1073/pnas.2020922118" target="_blank" rel="noopener">Dual oxidase enables insect gut symbiosis by mediating respiratory network formation</a> </p><div class="note"><img class="plate" src="assets/pencil/23.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How does a dense population of gut symbionts get enough oxygen? The host enzyme dual oxidase helps build and stabilize the network of air tubes that supplies oxygen to the symbiotic organ.</span></div><p class="authors"><strong>S Jang</strong>, P Mergaert†, T Ohbayashi, K Ishigami, S Shigenobu, H Itoh, Y Kikuchi†</p><p class="venue">PNAS, 118(10), e2020922118</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.2020922118">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
 <article class="pub" id="paper-24" data-year="2020" data-area="i" data-kind="r" data-role="f c" hidden><div class="paperMeta">2020 · First author · Corresponding author</div><p class="title"><a href="https://doi.org/10.1016/j.aspen.2020.09.005" target="_blank" rel="noopener">Re-opening of the symbiont sorting organ with aging in <em>Riptortus pedestris</em></a> </p><div class="note"><img class="plate" src="assets/pencil/24.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>As bean bugs aged, the narrow passage that controls access to the symbiotic organ reopened. Even then, food and bacteria stopped in the next gut region, M4B, before reaching the resident symbionts.</span></div><p class="authors"><strong>S Jang†</strong>, Y Kikuchi</p><p class="venue">Journal of Asia-Pacific Entomology, 23, 1089-1095</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.aspen.2020.09.005">DOI ↗</a> </div></article>
-<article class="pub" id="paper-25" data-year="2020" data-area="i" data-kind="v" data-role="f" hidden><div class="paperMeta">2020 · First author</div><p class="title"><a href="https://doi.org/10.1016/j.cois.2020.06.004" target="_blank" rel="noopener">Impact of the insect gut microbiota on ecology, evolution, and industry</a> </p><div class="note"><img class="plate" src="assets/pencil/25.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How do gut microbes expand what insects can eat? We review their roles in detoxifying plant compounds and digesting wood, and explore potential applications of microbial plastic degradation.</span></div><p class="authors"><strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Current Opinion in Insect Science, 41, 33-39</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cois.2020.06.004">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a></div></article>
+<article class="pub" id="paper-25" data-year="2020" data-area="i" data-kind="v" data-role="f" hidden><div class="paperMeta">2020 · First author</div><p class="title"><a href="https://doi.org/10.1016/j.cois.2020.06.004" target="_blank" rel="noopener">Impact of the insect gut microbiota on ecology, evolution, and industry</a> </p><div class="note"><img class="plate" src="assets/pencil/25.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How do gut microbes expand what insects can eat? We review their roles in detoxifying plant compounds and digesting wood, and explore potential applications of microbial plastic degradation.</span></div><p class="authors"><strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Current Opinion in Insect Science, 41, 33-39</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.cois.2020.06.004">DOI ↗</a>  <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a></div></article>
 <article class="pub" id="paper-26" data-year="2020" data-area="i" data-kind="r" data-role="a" data-pick="1"><div class="paperMeta">2020 · Co-author</div><p class="title"><a href="https://doi.org/10.1038/s41396-020-0633-3" target="_blank" rel="noopener"><em>Burkholderia insecticola</em> triggers midgut closure in the bean bug <em>Riptortus pedestris</em> to prevent secondary bacterial infections</a> </p><div class="note"><img class="plate" src="assets/pencil/26.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Once the first symbionts reach the bean bug’s symbiotic organ, a narrow passage in the midgut closes. This change in gut structure limits the entry of bacteria that arrive later.</span></div><p class="authors">Y Kikuchi†, T Ohbayashi, <strong>S Jang</strong>, P Mergaert</p><p class="venue">The ISME Journal, 14, 1627-1638</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1038/s41396-020-0633-3">DOI ↗</a>  <span class="star">↗ F1000</span></div></article>
 <article class="pub" id="paper-27" data-year="2020" data-area="i" data-kind="r" data-role="a" hidden><div class="paperMeta">2020 · Co-author</div><p class="title"><a href="https://doi.org/10.1128/MRA.00041-20" target="_blank" rel="noopener">Complete genome sequence of <em>Burkholderia</em> sp. strain THE68, a bacterial symbiont isolated from midgut crypts of the seed bug <em>Togo hemipterus</em></a> </p><div class="note"><img class="plate" src="assets/pencil/27.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>We report the complete genome of <i>Burkholderia</i> strain THE68, a symbiont from the midgut crypts of <i>Togo hemipterus</i>. The sequence provides a reference for comparing symbionts across insect hosts.</span></div><p class="authors">K Takeshita, <strong>S Jang</strong>, Y Kikuchi†</p><p class="venue">Microbiology Resource Announcements, 9(10), e00041-20</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/MRA.00041-20">DOI ↗</a> </div></article>
 <article class="pub" id="paper-28" data-year="2019" data-area="o" data-kind="r" data-role="a" hidden><div class="paperMeta">2019 · Co-author</div><p class="title"><a href="https://doi.org/10.1128/IAI.00674-19" target="_blank" rel="noopener">In <em>Staphylococcus aureus</em>, the particulate state of cell envelope is required for the efficient induction of host defense responses</a> </p><div class="note"><img class="plate" src="assets/pencil/28.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>The physical form of the <i>Staphylococcus aureus</i> cell envelope mattered. In mice, particles recruited more immune cells and induced greater release of the antimicrobial protein calprotectin than soluble material did.</span></div><p class="authors">B Kim, TT Jiang, JH Bae, HS Yun, <strong>SH Jang</strong>, et al., BL Lee†</p><p class="venue">Infection and Immunity, 87(12), e00674-19</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/IAI.00674-19">DOI ↗</a> </div></article>
-<article class="pub" id="paper-29" data-year="2019" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2019 · Co-first author</div><p class="title"><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">Host-symbiont specificity determined by microbe-microbe competition in an insect gut</a> </p><div class="note"><img class="plate" src="assets/pencil/29.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Several bacterial species can occupy the bean bug’s symbiotic organ when introduced alone. When they compete, the native symbiont wins, helping explain why the insect usually associates with one particular partner.</span></div><p class="authors">H Itoh*, <strong>S Jang*</strong>, K Takeshita, T Ohbayashi, N Ohnishi, XY Meng, Y Mitani, Y Kikuchi†</p><p class="venue">PNAS, 116(45), 22673-22682</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1912397116">DOI ↗</a>  <span class="star">↗ F1000</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">↗ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
+<article class="pub" id="paper-29" data-year="2019" data-area="i" data-kind="r" data-role="f" data-pick="1"><div class="paperMeta">2019 · Co-first author</div><p class="title"><a href="https://doi.org/10.1073/pnas.1912397116" target="_blank" rel="noopener">Host-symbiont specificity determined by microbe-microbe competition in an insect gut</a> </p><div class="note"><img class="plate" src="assets/pencil/29.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Several bacterial species can occupy the bean bug’s symbiotic organ when introduced alone. When they compete, the native symbiont wins, helping explain why the insect usually associates with one particular partner.</span></div><p class="authors">H Itoh*, <strong>S Jang*</strong>, K Takeshita, T Ohbayashi, N Ohnishi, XY Meng, Y Mitani, Y Kikuchi†</p><p class="venue">PNAS, 116(45), 22673-22682</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1073/pnas.1912397116">DOI ↗</a>  <span class="star">↗ F1000</span> <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">↗ BRIC Hanbitsa</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">↗ AIST Press release</a></div></article>
 <article class="pub" id="paper-30" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · Co-first author</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2017.11.014" target="_blank" rel="noopener">Insecticidal activity of the metalloprotease AprA occurs through suppression of host cellular and humoral immunity</a> </p><div class="note"><img class="plate" src="assets/pencil/30.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Insects rely on both immune cells and antimicrobial peptides for defense. This study links the effects of the bacterial enzyme AprA on both defenses to disease in insects.</span></div><p class="authors">SA Lee*, <strong>SH Jang*</strong>, BH Kim, T Shibata, J Yoo, Y Jung, SI Kawabata, BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 81, 116-126</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2017.11.014">DOI ↗</a> </div></article>
 <article class="pub" id="paper-31" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · Co-first author</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2017.09.009" target="_blank" rel="noopener">The roles of antimicrobial peptide, rip-thanatin, in the midgut of <em>Riptortus pedestris</em></a> </p><div class="note"><img class="plate" src="assets/pencil/31.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>The bean bug produces an antimicrobial peptide called rip-thanatin. During infection, this peptide also helps keep the population of resident gut symbionts in check.</span></div><p class="authors">KE Park*, <strong>SH Jang*</strong>, J Lee, SA Lee, Y Kikuchi, YS Seo, BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 78, 83-90</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2017.09.009">DOI ↗</a> </div></article>
 <article class="pub" id="paper-32" data-year="2017" data-area="i" data-kind="r" data-role="f" hidden><div class="paperMeta">2017 · First author</div><p class="title"><a href="https://doi.org/10.1128/AEM.00459-17" target="_blank" rel="noopener">PhaR, a negative regulator of PhaP, modulates the colonization of a <em>Burkholderia</em> gut symbiont in the midgut of the host insect, <em>Riptortus pedestris</em></a> </p><div class="note"><img class="plate" src="assets/pencil/32.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>How does a bacterium’s energy storage system affect its host? We found that PhaR, a regulator of proteins on bacterial storage granules, helps <i>Burkholderia</i> establish itself in the bean bug gut.</span></div><p class="authors"><strong>SH Jang</strong>, HA Jang, J Lee, JU Kim, SA Lee, KE Park, BH Kim, YH Jo, BL Lee†</p><p class="venue">Applied and Environmental Microbiology, 83(11), e00459-17</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1128/AEM.00459-17">DOI ↗</a>  <span class="star">↗ AEM spotlight</span></div></article>
 <article class="pub" id="paper-33" data-year="2016" data-area="i" data-kind="r" data-role="a" hidden><div class="paperMeta">2016 · Co-author</div><p class="title"><a href="https://doi.org/10.1016/j.dci.2016.11.019" target="_blank" rel="noopener">Gut symbiotic bacteria stimulate insect growth and egg production by modulating hexamerin and vitellogenin gene expression</a> </p><div class="note"><img class="plate" src="assets/pencil/33.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>Gut symbionts helped bean bugs grow and produce eggs. Their presence altered when and how strongly the insects expressed genes for two proteins, hexamerin and vitellogenin.</span></div><p class="authors">JB Lee, KE Park, SA Lee, <strong>SH Jang</strong>, HJ Eo, HA Jang, et al., BL Lee†</p><p class="venue">Developmental &amp; Comparative Immunology, 69, 12-22</p><div class="links"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.dci.2016.11.019">DOI ↗</a> </div></article>
 <article class="pub" id="paper-34" data-year="2026" data-area="p" data-kind="b" data-role="c" hidden><div class="paperMeta">2026 · Co-corresponding author · Book chapter</div><p class="title"><a href="https://doi.org/10.1201/9781003639541-2" target="_blank" rel="noopener">Chemical Dialogues between Plants and the Rhizosphere Microbiome</a></p><div class="note"><img class="plate" src="assets/pencil/34.webp" alt="" loading="lazy" decoding="async" width="512" height="380"><span>This book chapter explores chemical communication between plant roots and the microbial communities in the surrounding soil.</span></div><p class="authors">JS Son, <strong>S Jang†</strong>, CM Ryu</p><p class="venue">Plant Microbiomes, Chapter 2, CRC Press, 2026</p><div class="links"><a href="https://doi.org/10.1201/9781003639541-2" target="_blank" rel="noopener">DOI ↗</a></div></article>
-</div><p style="margin-top:22px"><a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></p></section>
+</div><p class="more"><a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></p>
+    </section>
 
-  <!-- ============ NEWS ============ -->
-  <section id="news">
-    <h2>News</h2><details open><summary>2026 <small>12</small></summary>
-<div class="news-item"><span class="date">2026</span><span><span class="role-tag award-tag">Award</span>Received <strong>Second Prize</strong> in the Research Achievement Competition for Postdoctoral Researchers at Government-Funded Research Institutes, organized by the <strong>National Research Council of Science and Technology (NST)</strong>.</span></div>
-<div class="news-item"><span class="date">2026.10</span><span><span class="role-tag">First author</span> Our paper, “<a href="https://academic.oup.com/ismej/advance-article/doi/10.1093/ismejo/wrag255/8914322" target="_blank" rel="noopener">Silicate fertilizer mitigates methane emissions from rice paddies by enriching <em>Burkholderia</em> to modulate microbial interactions</a>,” was published in <strong>The ISME Journal</strong>.</span></div>
-<div class="news-item"><span class="date">2026.09</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Microbes as architects of host biology: from symbiosis to disease modulation,” at the Department of Medicinal and Life Sciences, <strong>Hanyang University ERICA</strong>, Korea.</span></div>
-<div class="news-item"><span class="date">2026.08</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “From symbiosis to disease: how microbes shape host physiology and immunity,” at the <strong>AIST Hokkaido Center</strong> (Yoshitomo Kikuchi Group), Japan.</span></div>
-<div class="news-item"><span class="date">2026.06</span><span><span class="role-tag talk-tag">Poster</span>Presented “A Trojan horse cheater in the insect gut” at the <strong>Korean Society for Microbiology and Biotechnology (KMB) Annual Meeting</strong>, Gyeongju, Korea.</span></div>
-<div class="news-item"><span class="date">2026.06</span><span><span class="role-tag talk-tag">Poster</span>Presented at <strong>ASM Microbe 2026</strong> on gut commensals driving sepsis lethality via early cytokine storms.</span></div>
-<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">Co-author</span> Our paper, “Polyethylene and polystyrene oxidation by host and microbial oxidoreductases in <em>Zophobas atratus</em>,” was published in <strong>Journal of Advanced Research</strong>.</span></div>
-<div class="news-item"><span class="date">2026.05</span><span><span class="role-tag">Co-author</span> Our paper, “Soil pH as an external filter shaping insect-microbe gut symbiosis,” was published in <strong>Microbiome</strong>. <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260507/pr20260507.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “A Trojan horse pathogen breaking through partner choice barriers in the insect gut,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101531&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260514/pr20260514.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “A Muribaculaceae-enriched microbiota exacerbates TLR4-dependent <em>A. baumannii</em>-induced hyperinflammatory sepsis,” was published in <strong>Nature Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101573&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="news-badge" href="https://www.etnews.com/20260522000360" target="_blank" rel="noopener">★ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=35208&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">★ KRIBB 성과</a></span></div>
-<div class="news-item"><span class="date">2026.04</span><span><span class="role-tag">Co-first author</span> Our paper, “Digital twins for plant–microbe interactions: gap finding and filling,” was published in <strong>Plant Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=101572&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
-<div class="news-item"><span class="date">2026.02</span><span><span class="role-tag">Co-author</span> Our paper, “Innate immune priming by n-dodecyl-β-D-maltoside in murine models of bacterial and viral infection,” was published in <strong>EBioMedicine</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/han-interview.do?mode=view&id=100309&authorId=51353#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="news-badge" href="https://www.newsis.com/view/NISX20260211_0003511977" target="_blank" rel="noopener">★ 뉴스</a> <a class="kribb-badge" href="https://www.kribb.re.kr/kor/sub05/sub05_01_01_view.jsp?b_idx=34960&keyWord=%BC%AD%C8%D6%BF%F8&keyField=b_title&page=1&nowBlock=0&category=" target="_blank" rel="noopener">★ KRIBB 성과</a></span></div>
-</details>
-<details><summary>2025 <small>6</small></summary>
-<div class="news-item"><span class="date">2025.12</span><span><span class="role-tag award-tag">Award</span>Received the <strong>Outstanding Researcher Award</strong>, Korea Research Institute of Bioscience and Biotechnology (KRIBB).</span></div>
-<div class="news-item"><span class="date">2025.12</span><span><span class="role-tag">Co-author</span> Our paper, “Dual functionality of <em>Peribacillus frigoritolerans</em> in methane mitigation and rice immunity,” was published in <strong>Plant Stress</strong>.</span></div>
-<div class="news-item"><span class="date">2025.10</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>2025 Annual Meeting of the Microbiological Society of Korea</strong> on a Trojan horse cheater in the insect gut.</span></div>
-<div class="news-item"><span class="date">2025.09</span><span><span class="role-tag">First author</span> Our paper, “Beyond reductionism — the emerging holistic paradigm in indirect control of pathogen infection,” was published in <strong>Frontiers in Microbiology</strong>.</span></div>
-<div class="news-item"><span class="date">2025.07</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Rhizosphere <em>Burkholderia</em> enriching methanotrophs to reduce methane emissions” at the <strong>20th International Congress of the ISMPMI</strong>, receiving a <em>Travel Award</em>.</span></div>
-<div class="news-item"><span class="date">2025.04</span><span><span class="role-tag">First author</span> Our paper, “A new role for an old actor — plant small RNAs orchestrate the phytobiome,” was published in <strong>ISME Communications</strong>.</span></div>
-</details>
-<details><summary>2024 <small>12</small></summary>
-<div class="news-item"><span class="date">2024.11</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the Early-Career Scientist Seminar, School of Biological Sciences, <strong>Seoul National University</strong>, Korea.</span></div>
-<div class="news-item"><span class="date">2024.10</span><span><span class="role-tag">Co-author</span> Our paper, “Enzymatic oxidation of polyethylene by <em>Galleria mellonella</em> intestinal cytochrome P450s,” was published in <strong>Journal of Hazardous Materials</strong>.</span></div>
-<div class="news-item"><span class="date">2024.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the School of Biological Sciences, <strong>Seoul National University</strong>, Korea.</span></div>
-<div class="news-item"><span class="date">2024.09</span><span><span class="role-tag">First author</span> Our paper, “Novel weapon-aided plant protection in the underground battlefield,” was published in <strong>Plant Signaling &amp; Behavior</strong>.</span></div>
-<div class="news-item"><span class="date">2024.09</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>14th Asian Symposium on Microbial Ecology</strong>, Cheongju, Korea, on rhizosphere <em>Burkholderia</em> and methane mitigation.</span></div>
-<div class="news-item"><span class="date">2024.08</span><span><span class="role-tag">Co-first author</span> Our paper, “Plant-induced bacterial gene silencing — a novel control method for bacterial wilt disease,” was published in <strong>Frontiers in Plant Science</strong>.</span></div>
-<div class="news-item"><span class="date">2024.08</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>27th International Congress of Entomology (ICE 2024)</strong>, Kyoto, Japan, on ingested soil bacteria priming systemic immunity.</span></div>
-<div class="news-item"><span class="date">2024.07</span><span><span class="role-tag talk-tag">Poster</span>Presented at the <strong>39th Annual Meeting of the ISCE</strong>, Prague, Czechia, on ingested soil bacteria priming systemic immunity.</span></div>
-<div class="news-item"><span class="date">2024.06</span><span><span class="role-tag">Co-author</span> Our paper, “Hundreds of antimicrobial peptides create a selective barrier for insect gut symbionts,” was published in <strong>PNAS</strong>.</span></div>
-<div class="news-item"><span class="date">2024.05</span><span>Started as a <strong>Sejong Science Fellow</strong> (Principal Investigator) at the Infectious Disease Research Center, KRIBB.</span></div>
-<div class="news-item"><span class="date">2024.03</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Ingested soil bacteria breach gut epithelia and prime systemic immunity in an insect — selected as a <strong>highlight</strong> and featured in a commentary,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92691&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2024/pr20240305/pr20240305.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2024.02</span><span><span class="role-tag">Co-first author</span> Our paper, “Is plant acoustic communication fact or fiction?,” was published in <strong>New Phytologist</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=92657&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
-</details>
-<details><summary>2023 <small>8</small></summary>
-<div class="news-item"><span class="date">2023.10</span><span><span class="role-tag">First author</span> Our paper, “History of a model plant growth-promoting rhizobacterium, <em>Bacillus velezensis</em> GB03,” was published in <strong>Frontiers in Plant Science</strong>.</span></div>
-<div class="news-item"><span class="date">2023.10</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation, “Trojan horse in insect–microbe symbiosis,” at the <strong>Annual Meeting of the Korean Society of Applied Entomology</strong>, Pyeongchang, Korea, receiving an <em>Oral Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2023.06</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Hymenobacter canadensis</em> sp. nov,” was published in <strong>Int. J. of Systematic and Evolutionary Microbiology</strong>.</span></div>
-<div class="news-item"><span class="date">2023.06</span><span><span class="role-tag talk-tag">Poster</span>Presented “Ingested soil bacteria stimulate systemic immunity” at the <strong>Korean Society for Microbiology and Biotechnology</strong> (50th Annual Meeting), Gyeongju, Korea.</span></div>
-<div class="news-item"><span class="date">2023.04</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “A symbiont-like cheater genocides a pest insect” at <strong>The Korean Society of Plant Pathology</strong>, Gyeongju, receiving a <em>Poster Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2023.02</span><span>Joined the Infectious Disease Research Center, <strong>KRIBB</strong>, as a Postdoctoral Researcher.</span></div>
-<div class="news-item"><span class="date">2023.01</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Symbiont coordinates stem cell proliferation, apoptosis, and morphogenesis of the gut symbiotic organ,” was published in <strong>Frontiers in Physiology</strong>.</span></div>
-<div class="news-item"><span class="date">2023.01</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Bean bug — an emerging model system for studying insect–bacteria symbiosis,” at the Infectious Disease Research Center, <strong>KRIBB</strong>, Daejeon, Korea.</span></div>
-</details>
-<details><summary>2022 <small>6</small></summary>
-<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">Corresponding author</span> Our paper, “Obligate gut symbiotic association with <em>Caballeronia</em> in the mulberry seed bug,” was published in <strong>Microbial Ecology</strong>.</span></div>
-<div class="news-item"><span class="date">2022.09</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Polymorphobacter megasporae</em> sp. nov., from an Antarctic lichen,” was published in <strong>Int. J. of Systematic and Evolutionary Microbiology</strong>.</span></div>
-<div class="news-item"><span class="date">2022.07</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation, “Break the barrier — ingested soil bacteria breach gut epithelia and stimulate immunity,” at the <strong>10th Congress of the International Symbiosis Society</strong>, Lyon, France.</span></div>
-<div class="news-item"><span class="date">2022.07</span><span><span class="role-tag talk-tag">Poster</span>Presented work on the bacteriobiome of polar lichens at the <strong>10th Congress of the International Symbiosis Society</strong>, Lyon, France.</span></div>
-<div class="news-item"><span class="date">2022.04</span><span><span class="role-tag talk-tag">Poster</span>Presented work on the bacteriobiome of polar lichens at the <strong>12th Asian Symposium on Microbial Ecology</strong>, Jeju, Korea.</span></div>
-<div class="news-item"><span class="date">2022.01</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the <strong>Korea Polar Research Institute</strong>, Incheon, Korea.</span></div>
-</details>
-<details><summary>2021 <small>8</small></summary>
-<div class="news-item"><span class="date">2021.11</span><span>Joined the Korea Polar Research Institute (<strong>KOPRI</strong>) as a Postdoctoral Researcher.</span></div>
-<div class="news-item"><span class="date">2021.11</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticide resistance by a host–symbiont reciprocal detoxification,” was published in <strong>Nature Communications</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=72527&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20211110/pr20211110.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2021.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk on <em>Riptortus pedestris</em> as an emerging model system at the <strong>Korea Society for Parasitology and Tropical Medicine</strong> (online).</span></div>
-<div class="news-item"><span class="date">2021.08</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Amazing morphological change of the symbiotic organ (Homeobox gene)” at the <strong>23rd Japanese Society of Evolutionary Studies</strong>, receiving a <em>Best Poster Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag talk-tag">Poster</span><span class="role-tag award-tag">Award</span>Presented “Amazing morphological change of the symbiotic organ (Homeobox gene)” at the <strong>65th Japanese Society of Applied Entomology &amp; Zoology</strong>, receiving a <em>Poster Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticide resistance governed by gut symbiosis in a rice pest, <em>Cletus punctiger</em>,” was published in <strong>Biology Letters</strong>.</span></div>
-<div class="news-item"><span class="date">2021.03</span><span><span class="role-tag">First author</span> Our paper, “Dual oxidase enables insect gut symbiosis by mediating respiratory network formation,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/researcher.do?mode=treatise-view&id=68259&authorId=31085&pager.offset=0&pagerLimit=10&srAuthorId=31085&beforemode=view#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2021/pr20210302/pr20210302.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2021.03</span><span>Completed Ph.D. at <strong>Hokkaido University</strong>, Sapporo, Japan.</span></div>
-</details>
-<details><summary>2020 <small>6</small></summary>
-<div class="news-item"><span class="date">2020.09</span><span><span class="role-tag">First / corresponding author</span> Our paper, “Re-opening of the symbiont sorting organ with aging in <em>Riptortus pedestris</em>,” was published in <strong>J. of Asia-Pacific Entomology</strong>.</span></div>
-<div class="news-item"><span class="date">2020.06</span><span><span class="role-tag">First author</span> Our paper, “Impact of the insect gut microbiota on ecology, evolution, and industry,” was published in <strong>Current Opinion in Insect Science</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=90802&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a></span></div>
-<div class="news-item"><span class="date">2020.05</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Bean bug — an emerging model system,” at the School of Medicine, <strong>Kyungpook National University</strong>, Daegu, Korea.</span></div>
-<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag talk-tag">Poster</span>Presented “Duox determines insect gut symbiosis by stabilizing the respiratory network” at the <strong>64th Annual Meeting of the JSAEZ</strong>, Nagoya, Japan.</span></div>
-<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">Co-author</span> Our paper, “<em>Burkholderia insecticola</em> triggers midgut closure in the bean bug — recommended by <strong>F1000</strong>,” was published in <strong>The ISME Journal</strong>.</span></div>
-<div class="news-item"><span class="date">2020.03</span><span><span class="role-tag">Co-author</span> Our paper, “Complete genome sequence of <em>Burkholderia</em> sp. strain THE68,” was published in <strong>Microbiology Resource Announcements</strong>.</span></div>
-</details>
-<details><summary>2019 <small>8</small></summary>
-<div class="news-item"><span class="date">2019.12</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Understanding of insect–bacteria symbioses,” at the Institute of Integrative Biology of the Cell, <strong>CNRS</strong>, Gif-sur-Yvette, France.</span></div>
-<div class="news-item"><span class="date">2019.11</span><span><span class="role-tag">Co-author</span> Our paper, “Particulate state of the cell envelope in <em>Staphylococcus aureus</em> and host defense responses,” was published in <strong>Infection and Immunity</strong>.</span></div>
-<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag">Co-first author</span> Our paper, “Host–symbiont specificity determined by microbe–microbe competition — recommended by <strong>F1000</strong>,” was published in <strong>PNAS</strong>. <a class="hanbitsa" href="https://www.ibric.org/bric/hanbitsa/treatise.do?mode=treatise-view&id=59864&authorId=31085#!/list" target="_blank" rel="noopener">★ 한빛사</a> <a class="star" href="https://www.aist.go.jp/aist_j/press_release/pr2019/pr20191022/pr20191022.html" target="_blank" rel="noopener">★ AIST Press release</a></span></div>
-<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on host–symbiont specificity at the <strong>Korean Society of Applied Entomology</strong> annual meeting, Pyeongchang, Korea.</span></div>
-<div class="news-item"><span class="date">2019.10</span><span><span class="role-tag talk-tag">Poster</span>Presented “Gut commensal bacteria contribute to insect healthcare by immune enhancement” at the <strong>Korean Society of Applied Entomology</strong>, Pyeongchang, Korea.</span></div>
-<div class="news-item"><span class="date">2019.08</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation on DUOX and the respiratory network at the <strong>21st Japanese Society of Evolutionary Studies (JSES)</strong>, receiving an <em>Excellence English Oral Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2019.04</span><span>Awarded a <strong>JSPS Doctoral Research Fellowship</strong> (DC2) at Hokkaido University.</span></div>
-<div class="news-item"><span class="date">2019.03</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on gut symbionts and the respiratory network at the <strong>63rd Japanese Society of Applied Entomology &amp; Zoology (JSAEZ)</strong>, Tsukuba, Japan.</span></div>
-</details>
-<details><summary>2018 <small>5</small></summary>
-<div class="news-item"><span class="date">2018.10</span><span><span class="role-tag talk-tag">Invited talk</span>Gave an invited talk, “Dual Oxidase (Duox) as a pivotal symbiosis factor in bean bug–<em>Burkholderia</em> symbiosis,” at the Tropical Biosphere Research Center, <strong>University of the Ryukyus</strong>, Okinawa, Japan.</span></div>
-<div class="news-item"><span class="date">2018.04</span><span>Began Ph.D. studies at the Graduate School of Agriculture, <strong>Hokkaido University</strong>, Japan.</span></div>
-<div class="news-item"><span class="date">2018.02</span><span>Completed M.S. at <strong>Pusan National University</strong>, Busan, Korea.</span></div>
-<div class="news-item"><span class="date">2018</span><span><span class="role-tag talk-tag">Poster</span>Presented “Duox is pivotal to maintain the bean bug–<em>Burkholderia</em> gut symbiosis” at the <strong>46th Naito Conference</strong>, Sapporo, Japan.</span></div>
-<div class="news-item"><span class="date">2018</span><span><span class="role-tag award-tag">Award</span><strong>Best Thesis Award</strong>, Pusan National University.</span></div>
-</details>
-<details><summary>2017 <small>6</small></summary>
-<div class="news-item"><span class="date">2017.11</span><span><span class="role-tag">Co-first author</span> Our paper, “Insecticidal activity of the metalloprotease AprA via suppression of host immunity,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
-<div class="news-item"><span class="date">2017.10</span><span><span class="role-tag talk-tag">Oral</span><span class="role-tag award-tag">Award</span>Gave an oral presentation on PhaR-mediated colonization of <em>Burkholderia</em> gut symbiont at the <strong>Korean Society of Applied Entomology</strong>, receiving a <em>Best Oral Presentation Award</em>.</span></div>
-<div class="news-item"><span class="date">2017.09</span><span><span class="role-tag">Co-first author</span> Our paper, “The roles of antimicrobial peptide rip-thanatin in the midgut of <em>Riptortus pedestris</em>,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
-<div class="news-item"><span class="date">2017.07</span><span><span class="role-tag talk-tag">Poster</span>Presented “PhaR regulates colonization of <em>Burkholderia</em> gut symbiont” at the <strong>Gordon Conference: Animal–Microbe Symbioses</strong>, Vermont, USA.</span></div>
-<div class="news-item"><span class="date">2017.05</span><span><span class="role-tag">First author</span> Our paper, “PhaR modulates colonization of a <em>Burkholderia</em> gut symbiont — selected as an <strong>AEM spotlight</strong> paper,” was published in <strong>Applied and Environmental Microbiology</strong>.</span></div>
-<div class="news-item"><span class="date">2017.04</span><span><span class="role-tag talk-tag">Oral</span>Gave an oral presentation on AprA-mediated killing of the host insect at the <strong>PNU-AIST GRL Annual Meeting</strong>, Busan, Korea.</span></div>
-</details>
-<details><summary>2016 <small>5</small></summary>
-<div class="news-item"><span class="date">2016.12</span><span><span class="role-tag">Co-author</span> Our paper, “Gut symbiotic bacteria stimulate insect growth and egg production,” was published in <strong>Developmental &amp; Comparative Immunology</strong>.</span></div>
-<div class="news-item"><span class="date">2016.10</span><span><span class="role-tag talk-tag">Poster</span>Presented “PhaR affects colonization of <em>Burkholderia</em> gut symbiont” at the <strong>2nd Asian Invertebrate Immunity Symposium</strong>, Hangzhou, China.</span></div>
-<div class="news-item"><span class="date">2016.03</span><span>Began M.S. studies in Manufacturing Pharmacy at <strong>Pusan National University</strong>, Korea.</span></div>
-<div class="news-item"><span class="date">2016.02</span><span>Graduated with a B.S. from <strong>Hanyang University ERICA</strong>, Ansan, Korea.</span></div>
-<div class="news-item"><span class="date">2016</span><span><span class="role-tag award-tag">Award</span><strong>Academic Excellence Award</strong>, Hanyang University.</span></div>
-</details>
-</section>
-
-<section id="contact"><div class="kicker">Contact</div><h2>Seonghan Jang, Ph.D.</h2><p>For research collaborations, seminar invitations or questions about my publications, please email me.</p><button class="addr" type="button">symbiosis0628[@]gmail.com</button><p>Infectious Disease Research Center<br>Korea Research Institute of Bioscience and Biotechnology (KRIBB)<br>Daejeon, Republic of Korea</p><div class="social">
+    <section id="contact" class="panel" aria-labelledby="contact-title" tabindex="-1">
+      <a class="close" href="#home" aria-label="Close Contact and return home"></a>
+      <h2 id="contact-title">Contact</h2>
+      <h3>Seonghan Jang, Ph.D.</h3><p>For research collaborations, seminar invitations or questions about my publications, please email me.</p><button class="addr" type="button">symbiosis0628[@]gmail.com</button><p>Infectious Disease Research Center<br>Korea Research Institute of Bioscience and Biotechnology (KRIBB)<br>Daejeon, Republic of Korea</p><div class="social">
           <a href="https://scholar.google.com/citations?user=4PURJCkAAAAJ&hl=ko&oi=ao" target="_blank" rel="noopener" aria-label="Google Scholar">
             <svg viewBox="0 0 24 24" class="gold-fill"><path d="M12 2L1 8l11 6 9-4.91V17h2V8L12 2zM5 13.18v3.5L12 20l7-3.32v-3.5L12 17l-7-3.82z"/></svg>
             Google Scholar
@@ -839,49 +343,8 @@ nav .brand svg{width:36px;height:36px}
             </svg>
             ORCID
           </a>
-        </div></section></main>
-<footer>
-  © <span id="year"></span> Seonghan Jang · Infectious Disease Research Center, Korea Research Institute of Bioscience and Biotechnology (KRIBB)
-</footer>
-
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-$('#year').textContent=new Date().getFullYear();
-const title=document.title, list=$('#pubList'), records=[...list.children], fields=$$('.filters>*');
-let selected=true;
-function filter(){
- const [q,area,role,type,year,order]=fields.map(x=>x.value.trim().toLowerCase());
- const visible=records.filter(el=>{
-  const d=el.dataset;
-  el.hidden=!!((selected&&!d.pick)||(area&&!d.area.split(' ').includes(area))||(role&&!d.role.split(' ').includes(role))||(type&&d.kind!==type)||(year&&d.year!==year)||!(el.textContent+' '+(el.querySelector('.links a')?.href||'')).toLowerCase().includes(q));
-  return !el.hidden
- });
- [...records].sort((a,b)=>(a.dataset.year-b.dataset.year)*(order==='asc'?1:-1)).forEach(el=>list.append(el));
- list.classList.toggle('selected',selected);
- $('#count').textContent=visible.length+' / '+(selected?records.filter(e=>e.dataset.pick).length:records.length);
- $('#noResults').hidden=!!visible.length;
-
- $$('.switch button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0?selected:!selected)));
-}
-function reset(sel){selected=sel;fields.forEach(e=>e.tagName==='SELECT'?e.selectedIndex=0:e.value='');filter()}
-$$('.switch button').forEach((b,i)=>b.onclick=()=>reset(!i));
-$('#reset').onclick=()=>reset(selected);
-fields.forEach(e=>e.addEventListener('input',filter));filter();
-function route(){
- const key=location.hash.slice(1),target=document.getElementById(key),section=target?.closest('main section')||$('#home');
- $$('main section').forEach(e=>e.classList.toggle('active-section',e===section));
- $$('nav ul a').forEach(a=>{const on=a.hash==='#'+section.id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=section.id==='home'?title:document.querySelector('nav ul a[href="#'+section.id+'"]').textContent+' | Seonghan Jang';
- $$('.lang a').forEach(a=>a.hash=location.hash);
- if(target?.classList.contains('pub'))reset(false);
- if(target&&target!==section&&section.contains(target))target.scrollIntoView({block:'start'});else window.scrollTo(0,0)
-}
-document.querySelector('#contact .addr').addEventListener('click',function(){
-  location.href = 'mailto:' + this.textContent.replace('[@]', '@');
-});
-addEventListener('hashchange',route);
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hash===location.hash){e.preventDefault();route()}}));
-route();
-</script>
-
-</body></html>
+        </div>
+    </section>
+  </main>
+</body>
+</html>
