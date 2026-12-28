@@ -13,20 +13,16 @@ const publications = document.querySelector("#publications");
 const list = publications.querySelector("#pubList");
 const records = [...list.children];
 const fields = [...publications.querySelectorAll(".filters > *")];
-const switches = [...publications.querySelectorAll(".switch button")];
-const selectedCount = records.filter(paper => paper.dataset.pick).length;
 const searchable = new Map(records.map(paper => [
   paper, [paper.textContent, ...[...paper.querySelectorAll("a:not(.plate)")].map(link => link.href)].join(" ").toLowerCase()
 ]));
-let selected = true;
 
 function filterPapers() {
   const [query, area, role, type, year, order] = fields.map(field => field.value.trim().toLowerCase());
   let count = 0;
   for (const paper of records) {
     const data = paper.dataset;
-    const show = (!selected || data.pick)
-      && (!area || data.area.split(" ").includes(area))
+    const show = (!area || data.area.split(" ").includes(area))
       && (!role || data.role.split(" ").includes(role))
       && (!type || data.kind === type)
       && (!year || data.year === year)
@@ -41,13 +37,11 @@ function filterPapers() {
     list.append(...sorted);
     list.dataset.order = order;
   }
-  publications.querySelector("#count").textContent = count + " / " + (selected ? selectedCount : records.length);
+  publications.querySelector("#count").textContent = count + " / " + records.length;
   publications.querySelector("#noResults").hidden = count !== 0;
-  switches.forEach((button, i) => button.setAttribute("aria-pressed", String(selected === (i === 0))));
 }
 
-function resetPapers(picks) {
-  selected = picks;
+function resetPapers() {
   fields.forEach(field => {
     if (field.tagName === "SELECT") field.selectedIndex = 0;
     else field.value = "";
@@ -55,8 +49,7 @@ function resetPapers(picks) {
   filterPapers();
 }
 
-switches.forEach((button, i) => button.addEventListener("click", () => resetPapers(i === 0)));
-publications.querySelector("#reset").addEventListener("click", () => resetPapers(selected));
+publications.querySelector("#reset").addEventListener("click", resetPapers);
 fields.forEach(field => field.addEventListener("input", filterPapers));
 filterPapers();
 
@@ -101,7 +94,7 @@ function route() {
   }
 
   document.title = panel.querySelector("h2").textContent + " | Seonghan Jang";
-  if (target.classList.contains("pub")) resetPapers(false);
+  if (target.classList.contains("pub")) resetPapers();
   const article = target.closest("article");
   if (article) {
     article.tabIndex = -1;
